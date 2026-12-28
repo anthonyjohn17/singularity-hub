@@ -171,3 +171,10 @@ body #hubSearch form button {
     height: 44px;
   }
 }
+@media (min-width: 641px) and (max-width: 768px) {
+  #top header #nav {
+    padding-block: 4px;
+    margin-block: -4px;
+    min-height: 44px;
+  }
+}

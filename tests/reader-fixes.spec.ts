@@ -210,6 +210,7 @@ test('Edition details share and copy the canonical URL with either supported slu
     });
   }, entry);
   await page.route('**/rest/v1/hub_entries?*', (route) => route.fulfill({ json: [entry] }));
+  await page.route('**/rest/v1/hub_poll_totals?*', (route) => route.fulfill({ json: [] }));
   const expected = new URL('/#Edition/1004', baseURL).href;
   for (const path of ['/#Edition?slug=1004', '/#Edition/1004']) {
     await page.goto(path);
