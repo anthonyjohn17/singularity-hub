@@ -16,6 +16,15 @@ const parts = [
 ];
 const hosted = process.env.NEXT_PUBLIC_HUB_APP_URL;
 
+export const feedbackMinimum = 10;
+export const feedbackHint = `Use at least ${feedbackMinimum} characters, excluding spaces at either end.`;
+
+// Count Unicode code points as Postgres does, before adding links or contextual labels.
+export function feedbackDetail(form: FormData) {
+  const text = String(form.get('message') || '').trim();
+  return Array.from(text).length >= feedbackMinimum ? text : '';
+}
+
 export function ReaderFeedback({ route }: { route: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [context, show] = useState<Context | null>(null);
@@ -70,9 +79,9 @@ export function ReaderFeedback({ route }: { route: string }) {
     event.preventDefault();
     if (!context || busy) return;
     const form = new FormData(event.currentTarget);
-    const detail = String(form.get('message') || '').trim();
+    const detail = feedbackDetail(form);
     const source = String(form.get('source') || '').trim();
-    if (!detail) return notify('Please add a few details.');
+    if (!detail) return notify(feedbackHint);
     if (source && !/^https?:\/\//i.test(source))
       return notify('Use a link starting with https:// or http://.');
     const message = [context.profile && 'Profile field · ' + form.get('part'), detail, source]
@@ -150,8 +159,16 @@ export function ReaderFeedback({ route }: { route: string }) {
                 )}
                 <label>
                   {context.correction ? 'What should we correct?' : 'What could we improve?'}
-                  <textarea name="message" rows={5} required maxLength={context.profile ? 1700 : 2000} />
+                  <textarea
+                    name="message"
+                    rows={5}
+                    required
+                    minLength={feedbackMinimum}
+                    maxLength={context.profile ? 1700 : 2000}
+                    aria-describedby="reader-message-hint"
+                  />
                 </label>
+                <small id="reader-message-hint">{feedbackHint}</small>
                 {context.correction && (
                   <label>
                     Source link (optional)
