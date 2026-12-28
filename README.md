@@ -1,49 +1,42 @@
 # Singularity Hub
 
-An AI intelligence archive — a temporal knowledge base, editorial CMS, and forecast tracking platform.
+Singularity Hub connects AI research, people, ideas, interviews and dated forecasts. This private Next.js preview uses a searchable editorial snapshot through December 27, 2026 and a dedicated Supabase backend.
 
-**Status: Configuration approved; implementation awaiting final go-ahead.** No application code, database resources, deployment, or automated ingestion has been started.
+[Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) · [Specifications](docs/00-project-index.md) · [Design workspace](https://www.figma.com/design/I4yoLkbaQsq5NTWHlGrBUh) · [Acceptance report](docs/09-preview.md)
 
-## Project workspace
+## Run locally
 
-- [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) — living product specification, tasks, decisions, and architecture.
-- [GitHub repository](https://github.com/anthonyjohn17/singularity-hub) — private source control, engineering documentation and future implementation.
+Use Node.js 22 or 24 and npm. From a fresh clone run the following commands.
 
-The Notion project is the planning source of truth. The `docs/` directory contains dated Markdown snapshots of its eight core specifications for reproducibility and agent context. Changes are synchronized intentionally; no live Notion–GitHub sync is configured.
+```sh
+npm ci
+npm run dev
+```
 
-- [Figma Design HQ](https://www.figma.com/design/I4yoLkbaQsq5NTWHlGrBUh) — editable baseline and asset intake workspace; original captures pending.
+Open http://localhost:3000. Without service configuration the site uses the bundled catalog and browser storage. The local Studio preview can save revisions on the same device. It has no access to the hosted database. A published preview must set both browser variables in the hosting environment.
 
-## Product scope
+To use the dedicated project, copy .env.example to .env.local, set the project URL and publishable key and restart Next.js. Keep administrator credentials outside the application. The preview uses Supabase Auth, public reads and per-user row policies. An administrator must assign an existing verified user in hub_editors before that account can publish. User registration alone grants no editorial rights.
 
-- People, organizations, career histories and publications
-- Ideas, research, interviews and timestamped chapters
-- Model releases, technology timelines and daily intelligence
-- Forecast tracking (priority), evidence, resolutions and real voting
-- Library, global search and personalized collections
-- Authenticated editorial CMS and evidence-grounded intelligence workflows
-- Authorized reference fidelity, original asset preservation, and rigorous visual/functional QA
+## Verify
 
-## Architecture target
+```sh
+npm run assets:verify
+npm run typecheck
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
 
-Next.js, React, TypeScript, Tailwind CSS, PostgreSQL/Supabase, Zod, pgvector where appropriate, Playwright, GitHub and Vercel. This is the approved stack; no application has been installed.
+The browser suite starts a production server on loopback. BASE_URL selects an existing server instead. PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH selects an existing Chromium executable. The tests intercept service requests and block external writes. Live database access and editorial verification are separate checks.
 
-## Specifications
+## Architecture
 
-- [01 · Product Audit & Functional Specification](docs/01-product-audit.md)
-- [02 · Pixel-Perfect Design, Assets & Visual QA](docs/02-design-assets-visual-qa.md)
-- [03 · Engineering Architecture & Supabase Data Model](docs/03-engineering-architecture.md)
-- [04 · Forecast Tracker & Temporal Intelligence](docs/04-forecast-tracker.md)
-- [05 · Content, Editorial CMS & Agentic Intelligence](docs/05-editorial-agentic-intelligence.md)
-- [06 · One-Day Build Roadmap, Execution & QA](docs/06-build-roadmap.md)
-- [07 · Infrastructure, Connectors, Budget & Decisions](docs/07-infrastructure-decisions.md)
-- [08 · Source Brief, Project Evolution & Strategic Vision](docs/08-source-brief-and-vision.md)
+- App Router serves the homepage, named routes and 2,549 preserved deep links. Fragment navigation keeps shared record links working. Try /people/sam-altman, /predictions/36 and /library.
+- Typed React modules in components cover research, interviews, people, the forecast tracker, reading history and editorial tools. Global visual rules live in public/design/editorial.css and app/hub.css. Most large catalogs load with their respective route.
+- Public editorial snapshots in data preserve attribution and original source URLs. Search ranks exact titles before title and body matches. Source records link to their publishers. Hosted editions, forecast changes, submitted evidence and user preferences are separate from the snapshot.
+- Five versioned migrations under supabase/migrations describe the hosted schema. To reproduce on an empty isolated database, apply them in timestamp order, then run `node supabase/seed-catalog.mjs ./build/seed` and apply the generated SQL files in numerical order. Compare catalog-manifest.json with the versioned manifest. Never import a seed into a database with unreviewed editorial changes.
+- Local media and data are inventoried in [asset-manifest.json](docs/asset-manifest.json). Run `npm run assets` only after reviewing a deliberate change to authorized input files.
 
-## Getting started (planning stage)
+## Review boundaries
 
-1. Review the Notion HQ and versioned specifications.
-2. Follow the approved configuration in [Infrastructure & decisions](docs/07-infrastructure-decisions.md).
-3. Complete authorized screen/asset intake and five-viewport baselines in [Figma](https://www.figma.com/design/I4yoLkbaQsq5NTWHlGrBUh).
-4. Scaffold the app only after explicit build authorization; configure credentials through environment variables or approved secret storage.
-5. Follow the [build roadmap](docs/06-build-roadmap.md), [visual QA](docs/02-design-assets-visual-qa.md) and [agent instructions](AGENTS.md).
-
-There are deliberately no install/build commands yet because app dependencies and code have not been initialized. No license is granted by this private planning repository; asset provenance and applicable licenses must be preserved.
+Use protected previews only. Production release, public asset distribution, email campaigns, recurring ingestion, paid models and billing changes remain outside this build. The original specification snapshots retain their historical planning language. See the acceptance report for the implementation status.

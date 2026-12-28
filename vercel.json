@@ -1,0 +1,5 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "node scripts/preview-guard.mjs && npm run build",
+  "git": { "deploymentEnabled": { "main": false } }
+}
