@@ -1,15 +1,15 @@
 # Project instructions
 
 ## Mission and scope
-Develop an authorized, high-fidelity AI intelligence archive in the chosen architecture. Follow the [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) and [versioned specs](docs/). Forecast tracking is a first-class priority.
+Develop Singularity Hub, a high-fidelity AI intelligence and temporal knowledge platform. Use the independent Singularity Hub branding throughout. Follow the [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) and [versioned specs](docs/). Forecast tracking is a first-class priority.
 
 ## Current phase
-Planning repository only. Do not scaffold application code, provision services, deploy, transfer reference assets, enable billing, or start automated ingestion until the project lead explicitly authorizes implementation and relevant resource changes. Existing GitHub creation authorization covers this repository and planning files only.
+Configuration approved. Design intake and planning are authorized; do not scaffold application code, provision backend or deploy until explicit implementation go-ahead. Thereafter use a dedicated free-tier Supabase project, controlled Vercel staging and parallel cloud agents. Never enable billing or public publication without explicit approval.
 
 ## Workstream conventions
-- Review the applicable specification and pending decisions before changing anything.
+- Review the applicable specification and approved decision register before changing anything.
 - Keep the knowledge model normalized and temporal; preserve claim provenance, sources, editorial interpretation, dates and revisions.
-- Use only authorized reference assets and content, with source, rights and checksum manifests. Do not misrepresent placeholders as completed modules.
+- Use only authorized non-brand assets and content, with rights, evidence provenance and checksum manifests. All user-facing branding is Singularity Hub. Do not misrepresent placeholders as completed modules.
 - Confirm database project, inspect schema, version migrations and implement RLS before production data or user access.
 - Use typed contracts, reusable UI components, and clear module boundaries. Avoid premature microservices.
 - Keep secrets out of code, logs, documentation and commits. Use environment placeholders; do not commit runtime credentials.

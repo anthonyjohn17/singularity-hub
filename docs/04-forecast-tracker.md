@@ -1,14 +1,14 @@
 # 04 · Forecast Tracker & Temporal Intelligence
 
-> Planning snapshot from [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) on 2026-12-28. [Open source document](https://app.notion.com/p/4446d16635bc81c2b14edd733dbc7224). Notion remains the living project reference. Only repository creation status has been reconciled in the infrastructure and roadmap snapshots; implementation is not started.
+> Planning snapshot from [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) on 2026-12-28. [Open source document](https://app.notion.com/p/4446d16635bc81c2b14edd733dbc7224). Notion remains the living project reference. Branding and configuration approvals are reconciled as of December 28, 2026; implementation has not started.
 
 **Priority module specification · Real persistence required**
 
 # Product purpose
 
-The [Forecast Tracker](https://singularityarchive.io/#Forecasts) is one of the most valuable modules. It records attributable statements about the future and provides ways to revisit them as evidence changes.
+The Forecast Tracker is one of the most valuable modules. It records attributable statements about the future and provides ways to revisit them as evidence changes.
 
-# Observed reference interface
+# Forecast interface requirements
 
 The public tracker displayed 36 archive predictions and included:
 

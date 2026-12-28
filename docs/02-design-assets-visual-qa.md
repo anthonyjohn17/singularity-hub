@@ -1,12 +1,12 @@
 # 02 · Pixel-Perfect Design, Assets & Visual QA
 
-> Planning snapshot from [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) on 2026-12-28. [Open source document](https://app.notion.com/p/4446d16635bc8182869ecbc0f9b142bd). Notion remains the living project reference. Only repository creation status has been reconciled in the infrastructure and roadmap snapshots; implementation is not started.
+> Planning snapshot from [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) on 2026-12-28. [Open source document](https://app.notion.com/p/4446d16635bc8182869ecbc0f9b142bd). Notion remains the living project reference. Branding and configuration approvals are reconciled as of December 28, 2026; implementation has not started.
 
 **Visual acceptance specification · Approved objective; detailed measurements pending**
 
-# Reference visual design
+# Singularity Hub visual design
 
-The most compelling feature is the site's distinctive editorial aesthetic. Its design language combines:
+The Singularity Hub editorial design language combines:
 
 - Large classical serif headings.
 - Highly readable sans-serif interface text.
@@ -90,7 +90,7 @@ Original authorized assets take precedence over replacements. User explicitly re
 | Asset category | Approach |
 | --- | --- |
 | Portrait illustrations | Download and preserve original files |
-| Brand logo | Preserve authorized original artwork |
+| Brand logo | Use independent Singularity Hub wordmark; preserve other authorized assets |
 | Book illustrations | Preserve authorized files |
 | Company symbols | Preserve existing assets with appropriate licensing |
 | Scientific diagrams | Preserve authorized illustrations and associated labels |
@@ -119,7 +119,7 @@ Every collected asset will have a record resembling:
 
 This allows verification that the asset was transferred successfully, the correct version is used, images are not inadvertently compressed or altered, file dimensions and aspect ratios remain correct, unnecessary external hotlink dependencies are removed, and reproduction and redistribution rights are tracked.
 
-A source-code or content export from the creator would accelerate the work enormously. Otherwise, work from material legitimately accessible through the public site. Public accessibility of an image or article does not automatically confer the right to redistribute it.
+An authorized asset or content export would accelerate acquisition. Use legitimately accessible material within confirmed permissions; public accessibility does not itself confer redistribution rights.
 
 # Visual verification process
 
@@ -148,4 +148,8 @@ A successful audit must cover full pages and interactive states, not merely the 
 - [ ] Accessibility and cross-browser test results.
 - [ ] Documented exceptions and approval criteria.
 
-No numerical screenshot-difference threshold has been approved. Agree on threshold and acceptable dynamic-content differences before claiming pixel-perfect fidelity.
+No numerical screenshot-difference threshold has been approved. Agree on threshold and acceptable dynamic-content differences before claiming pixel-perfect fidelity. Singularity Hub branding is an intentional difference; other authorized visual assets must match verified baselines.
+
+## Figma design workspace
+
+[Singularity Hub — Design System & UI Baselines](https://www.figma.com/design/I4yoLkbaQsq5NTWHlGrBUh) is initialized with a screen/viewport matrix, asset inventory, token/component, forecast tracker, editorial CMS and visual-QA pages. Actual screen capture and original image import remain pending; do not treat the inventory as a verified design baseline.

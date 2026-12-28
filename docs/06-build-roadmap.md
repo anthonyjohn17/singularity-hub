@@ -1,6 +1,6 @@
 # 06 · One-Day Build Roadmap, Execution & QA
 
-> Planning snapshot from [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) on 2026-12-28. [Open source document](https://app.notion.com/p/4446d16635bc81e28b21cc0270225767). Notion remains the living project reference. Only repository creation status has been reconciled in the infrastructure and roadmap snapshots; implementation is not started.
+> Planning snapshot from [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) on 2026-12-28. [Open source document](https://app.notion.com/p/4446d16635bc81e28b21cc0270225767). Notion remains the living project reference. Branding and configuration approvals are reconciled as of December 28, 2026; implementation has not started.
 
 **Execution plan · Day-one ambition, not a guaranteed completion timeline**
 
@@ -18,7 +18,7 @@ Three distinctions:
 
 | Phase | Scope | Preliminary effort |
 | --- | --- | --- |
-| 01 Reference audit and product specification | Page inventory, responsive states, feature requirements, asset permissions and acceptance criteria | 2–3 days |
+| 01 Visual baseline audit and product specification | Page inventory, responsive states, feature requirements, asset permissions and acceptance criteria | 2–3 days |
 | 02 Frontend foundation | Repository, design system, routing, reusable layouts and core homepage | 3–5 days |
 | 03 Knowledge exploration MVP | People, ideas, interviews, companies, library, forecasts and releases | 1–2 weeks |
 | 04 Knowledge database and editorial CMS | Normalized schema, relationships, search, ingestion interfaces and editorial administration | 1–2 weeks |
@@ -99,8 +99,8 @@ This is the project's initial execution checklist. It is not a claim that tasks 
 - [x] Establish design reproduction permission.
 - [x] Complete preliminary reference audit.
 - [x] Verify core connector access.
-- [ ] Confirm project configuration and authorized resource provisioning.
-- [ ] Confirm exact REA repository, if available.
+- [x] Configuration approved: private GitHub, dedicated Supabase, controlled Vercel staging, authorized assets/content, free tiers, parallel agents and browser QA.
+- [ ] Optional: confirm exact REA repository to accelerate evidence-driven capture.
 - [ ] Obtain source/assets/data export if available.
 
 ## Gate 1 — reference baselines
@@ -113,10 +113,11 @@ This is the project's initial execution checklist. It is not a claim that tasks 
 ## Gate 2 — engineering foundation
 
 - [x] Create private GitHub repository.
+- [x] Initialize [Figma design workspace](https://www.figma.com/design/I4yoLkbaQsq5NTWHlGrBUh) and screen/asset intake matrix; actual capture pending.
 - [ ] Finalize and enforce branch strategy.
 - [ ] Scaffold Next.js, TypeScript and styling.
 - [ ] Create reusable layouts, components and routes.
-- [ ] Provision dedicated Supabase project after approval.
+- [ ] Provision dedicated Supabase project at build start after free-tier availability is verified.
 - [ ] Apply normalized schema, migrations, RLS and authentication.
 - [ ] Define typed contracts and seed data.
 

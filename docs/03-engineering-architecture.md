@@ -1,12 +1,12 @@
 # 03 · Engineering Architecture & Supabase Data Model
 
-> Planning snapshot from [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) on 2026-12-28. [Open source document](https://app.notion.com/p/4446d16635bc8170a0c9ccd8c94e2c5c). Notion remains the living project reference. Only repository creation status has been reconciled in the infrastructure and roadmap snapshots; implementation is not started.
+> Planning snapshot from [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) on 2026-12-28. [Open source document](https://app.notion.com/p/4446d16635bc8170a0c9ccd8c94e2c5c). Notion remains the living project reference. Branding and configuration approvals are reconciled as of December 28, 2026; implementation has not started.
 
-**Technical proposal · Next.js + Supabase · Architecture recommendations, not verified reference internals**
+**Technical proposal · Next.js + Supabase · Approved architecture target; implementation pending**
 
 # Knowledge architecture
 
-Astra Vault is predominantly a document catalog. Singularity Archive is an **interconnected, temporal knowledge system.** Instead of duplicating information across different pages, maintain normalized entities and their relationships.
+Astra Vault is predominantly a document catalog. Singularity Hub is an **interconnected, temporal knowledge system.** Instead of duplicating information across different pages, maintain normalized entities and their relationships.
 
 ```txt
 Person

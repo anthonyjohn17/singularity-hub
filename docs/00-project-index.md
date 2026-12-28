@@ -1,8 +1,8 @@
 # Project index and status
 
 **Source of truth:** [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b)
-**Source repository:** [anthonyjohn17/singularity-archive](https://github.com/anthonyjohn17/singularity-archive) (private, main)
-**Phase:** Private repository initialized; implementation authorization pending.
+**Source repository:** [anthonyjohn17/singularity-hub](https://github.com/anthonyjohn17/singularity-hub) (private, main)
+**Phase:** Configuration approved; implementation start pending.
 
 ## Documentation hierarchy
 - [01 · Product Audit & Functional Specification](01-product-audit.md) — [Notion](https://app.notion.com/p/4446d16635bc8115a2f5ea9b141ac9a9)
@@ -20,8 +20,13 @@
 - Forecast tracker priority and cloud-first execution.
 - Private source repository created.
 
+## Approved configuration
+- Independent Singularity Hub branding; private GitHub, dedicated new Supabase project and controlled Vercel staging.
+- Authorized accessible content and non-brand assets, free tiers first; approval before paid commitments.
+- Parallel cloud agents and integrated cloud-browser QA; priority frontend, knowledge exploration, forecast tracker and editorial CMS.
+- [Figma design workspace](https://www.figma.com/design/I4yoLkbaQsq5NTWHlGrBUh) initialized; actual capture pending.
+
 ## Pending
-- Final branding, dedicated backend and cost, precise content acquisition/export, deployment visibility, spending limits, exact REA repository as applicable.
 - Implementation authorization, full route/state and asset inventory, five-viewport capture, application scaffold, Supabase migrations and deployment.
 
 No runtime project is initialized; Notion and GitHub are cross-linked manually. Keep changes synchronized by reviewing the living specifications and updating the dated snapshots when substantive decisions change.

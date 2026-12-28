@@ -1,6 +1,6 @@
 # 05 · Content, Editorial CMS & Agentic Intelligence
 
-> Planning snapshot from [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) on 2026-12-28. [Open source document](https://app.notion.com/p/4446d16635bc81eca79ad73d1b7754ef). Notion remains the living project reference. Only repository creation status has been reconciled in the infrastructure and roadmap snapshots; implementation is not started.
+> Planning snapshot from [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) on 2026-12-28. [Open source document](https://app.notion.com/p/4446d16635bc81eca79ad73d1b7754ef). Notion remains the living project reference. Branding and configuration approvals are reconciled as of December 28, 2026; implementation has not started.
 
 **Data acquisition and orchestration specification · Proposed**
 
@@ -8,7 +8,7 @@
 
 This will be more time-consuming than building the frontend. The site contains hundreds of curated records, and that corpus is an asset in its own right.
 
-For the authorized recreation, collect the original, legitimately accessible reference records and assets within the confirmed permissions. For an independently developed or expanded corpus, build from attributable sources.
+Collect authorized accessible records and non-brand visual assets within confirmed permissions. Build and expand the corpus from attributable sources.
 
 | Source category | Acquisition strategy |
 | --- | --- |
@@ -21,7 +21,7 @@ For the authorized recreation, collect the original, legitimately accessible ref
 | Policy developments | Government and institutional publications |
 | Forecasts | Dated and directly attributable public statements |
 
-Reference site's methodology: [Sources & method](https://singularityarchive.io/#Method). The site identifies AI-assisted editorial summaries, source references, timestamped interview chapters, metadata from publishers, OpenAlex and arXiv, and a verification proposal. The site states that it does not republish full transcripts. It reports that the future MCP feed is currently off and that independent model checks and human sign-offs are not claimed for its initial signature idea source check. These are statements from the reference, not independent verification of its operations.
+Editorial methodology: AI-assisted original summaries, evidence references, timestamped interview chapters and publisher/OpenAlex/arXiv metadata. Do not republish full transcripts without rights. Independently verify sources and route consequential claims to human editorial review; do not represent unimplemented workflows as operational.
 
 # Agentic AI orchestration architecture
 
@@ -48,7 +48,7 @@ Verified Knowledge Repository
 Web archive | Daily brief | MCP / API
 ```
 
-The reference site's methodology describes a prospective multi-model verification workflow using Gemini and Perplexity, followed by human review before claims can enter a future MCP feed. The site states that this feed is currently off.
+Design a prospective multi-model verification workflow using independent models or corroborating retrieval, followed by human review before claims enter any future MCP feed. No feed is operational yet.
 
 Verification must be a foundational architecture principle from the beginning.
 

@@ -1,8 +1,8 @@
 # 01 · Product Audit & Functional Specification
 
-> Planning snapshot from [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) on 2026-12-28. [Open source document](https://app.notion.com/p/4446d16635bc8115a2f5ea9b141ac9a9). Notion remains the living project reference. Only repository creation status has been reconciled in the infrastructure and roadmap snapshots; implementation is not started.
+> Planning snapshot from [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) on 2026-12-28. [Open source document](https://app.notion.com/p/4446d16635bc8115a2f5ea9b141ac9a9). Notion remains the living project reference. Branding and configuration approvals are reconciled as of December 28, 2026; implementation has not started.
 
-**Reference:** [singularityarchive.io](https://singularityarchive.io/) · **Audit date:** December 28, 2026 · **Status:** Initial public experience reviewed; implementation pending.
+**Audit date:** December 28, 2026 · **Status:** Initial public experience reviewed; implementation pending.
 
 # Product thesis
 
@@ -42,7 +42,7 @@ The platform revolves around six fundamental questions:
 | Releases | 51 |
 | Books | 12 |
 
-Counts displayed by the reference website during the review on December 28, 2026. The collections overlap, and some homepage and directory counts differ. Homepage library count was 588 sources; library view displayed 631 items. Do not sum the collections or assume they represent unique entities.
+Preliminary content-inventory counts recorded on December 28, 2026; these are planning targets, not verified imported Singularity Hub records. The collections overlap, and some homepage and directory counts differ. Homepage library count was 588 sources; library view displayed 631 items. Do not sum the collections or assume they represent unique entities.
 
 # Information architecture
 
@@ -86,7 +86,7 @@ The homepage functions as an institutional editorial front page rather than a ma
 
 ## People — the central entity system
 
-[People directory](https://singularityarchive.io/#People). It is the backbone of the platform. Featured personalities include Jensen Huang, Elon Musk, Dario Amodei, Sam Altman, Demis Hassabis and Andrej Karpathy.
+People directory. It is the backbone of the platform. Featured personalities include Jensen Huang, Elon Musk, Dario Amodei, Sam Altman, Demis Hassabis and Andrej Karpathy.
 
 Each person is much more than a biographical record. The individual profile acts as a **living intellectual dossier** containing:
 
@@ -110,7 +110,7 @@ Observed profile sections: Overview, Works, Discussions, Ideas, Predictions, Int
 
 ## Ideas — intellectual knowledge graph
 
-[Ideas](https://singularityarchive.io/#Ideas) combines short editorial summaries, major concepts, sourced explanations and comparative intellectual analysis.
+Ideas combines short editorial summaries, major concepts, sourced explanations and comparative intellectual analysis.
 
 Four discovery modes: Latest ideas, Most thought-provoking, Signature ideas, and Topics.
 
@@ -132,7 +132,7 @@ Observed interactive example: Jensen Huang's AI infrastructure stack, with layer
 
 ## Interviews — structured media intelligence
 
-[Interviews](https://singularityarchive.io/#Listen) contains more than a video gallery. Core capabilities include:
+Interviews contains more than a video gallery. Core capabilities include:
 
 - Featured interviews.
 - List and gallery views.
@@ -151,7 +151,7 @@ Full videos and transcripts should remain with their original publishers unless 
 
 ## Forecast tracker
 
-[Forecast tracker](https://singularityarchive.io/#Forecasts). Dedicated specification in the Forecast Tracker & Temporal Intelligence document.
+Forecast tracker. Dedicated specification in the Forecast Tracker & Temporal Intelligence document.
 
 ## Companies and releases
 
@@ -165,7 +165,7 @@ A release system can connect technological developments with competitive positio
 
 ## Library and research system
 
-[Library](https://singularityarchive.io/#Library) combines a bibliographic repository and curated bookshelf: research papers, interviews, books, essays, blog posts, lectures, keynotes, company announcements and institutional reports.
+Library combines a bibliographic repository and curated bookshelf: research papers, interviews, books, essays, blog posts, lectures, keynotes, company announcements and institutional reports.
 
 Filters: people, formats, publication years and sorting. The site's methodology identifies OpenAlex, arXiv and publisher feeds as bibliographic sources.
 
@@ -189,7 +189,7 @@ This preserves intellectual integrity and prevents AI-generated synthesis from b
 
 ## Catch-up, personalization and community
 
-Observed [Catch up](https://singularityarchive.io/#CatchUp): dated feed, all/latest/following/interviews/social/writing/ideas/forecasts/releases/community filters, mark-all-caught-up affordance, notification and follow management. The reference states that account state syncs across devices and forecast alerts are separately unread.
+Observed Catch up: dated feed, all/latest/following/interviews/social/writing/ideas/forecasts/releases/community filters, mark-all-caught-up affordance, notification and follow management. Account state should sync across devices, with forecast alerts tracked separately as unread.
 
 Personal workspace: save ideas, books, research and interviews; organize content into collections; follow researchers, companies and topics; receive relevant notifications; resume research across devices; track new activity since the last visit; export curated intelligence; create custom research briefs.
 
@@ -201,9 +201,9 @@ Production requires authentication, database-level access controls, rate limitin
 
 # Audit limitation
 
-Initial live product and visual review completed for major public-facing experiences. Authenticated features, exact CSS properties, original backend and five-viewport screenshot audit have not been fully verified. The proposed implementation is not a claim about the source website's internal technology. No application has been created.
+Preliminary product and visual requirements are documented. Authenticated features, exact CSS properties, backend implementation and five-viewport screenshot audit have not been validated. No application has been created.
 
-# Product vision beyond the reference
+# Product vision and expansion
 
 The archive is a platform for organizing and discovering intelligence. An eventual Polymath OS — Intelligence Archive could combine AI intelligence, future intelligence, market intelligence, knowledge intelligence, agent intelligence and personal intelligence.
 
