@@ -22,7 +22,7 @@ const basePath = process.env.PAGES_BASE_PATH ?? '/singularity-hub';
 if (basePath !== '' && !/^\/[A-Za-z0-9_-]+$/.test(basePath)) {
   throw new Error('PAGES_BASE_PATH must be a single project path or the empty string.');
 }
-const appURL = 'https://singularity-hub-japa-projects.vercel.app';
+const appURL = 'https://singularity-hub.vercel.app';
 
 const work = mkdtempSync(join(tmpdir(), 'hub-pages-'));
 const output = resolve(root, 'dist/pages');

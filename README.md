@@ -1,5 +1,7 @@
 # Singularity Hub
 
+[Open the full application](https://singularity-hub.vercel.app/) · [Explore on GitHub Pages](https://anthonyjohn17.github.io/singularity-hub/) · [Forecast tracker](https://singularity-hub.vercel.app/forecasts)
+
 Singularity Hub connects AI research, people, ideas, interviews and dated forecasts. The Next.js application uses a searchable editorial snapshot through December 27, 2026 and a dedicated Supabase backend.
 
 [Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) · [Specifications](docs/00-project-index.md) · [Design workspace](https://www.figma.com/design/I4yoLkbaQsq5NTWHlGrBUh) · [Acceptance report](docs/09-preview.md)
