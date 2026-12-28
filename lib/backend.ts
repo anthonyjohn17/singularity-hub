@@ -2,14 +2,39 @@
 
 import { createClient, type User } from '@supabase/supabase-js';
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { authError, authFetch, expiredLink } from './auth';
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 export const configured = !!(url && key);
+let callback: 'recovery' | 'login' | null = null;
+function detectCallback(url: URL, params: Record<string, string>) {
+  if (
+    url.searchParams.get('auth') !== 'account' &&
+    !/^#(?:access_token|refresh_token|token_type|expires_in|expires_at|type|error|error_code|error_description)=/.test(
+      url.hash,
+    )
+  )
+    return false;
+  if (
+    !params.access_token &&
+    !params.refresh_token &&
+    !params.error &&
+    !params.error_code &&
+    !params.error_description
+  )
+    return false;
+  // The SDK has parsed the fragment. Replace it before the SDK clears the hash, so Back
+  // cannot return to a token-bearing URL. Retain only the public account route.
+  callback = params.type === 'recovery' ? 'recovery' : 'login';
+  window.history.replaceState(window.history.state, '', '/?auth=account');
+  return true;
+}
 export const client =
   typeof window !== 'undefined' && url && key
     ? createClient(url, key, {
-        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: detectCallback },
+        global: { fetch: authFetch },
       })
     : null;
 
@@ -99,6 +124,8 @@ type Store = {
   user: User | null;
   editor: boolean;
   loading: boolean;
+  sessionLoading: boolean;
+  callbackError: string;
   error: string;
   recovery: boolean;
   prefs: Record<Collection, string[]>;
@@ -113,6 +140,8 @@ const blank = (): Store => ({
   user: null,
   editor: false,
   loading: true,
+  sessionLoading: true,
+  callbackError: '',
   error: '',
   recovery: false,
   prefs: { save: [], follow: [], think: [], read: [], alert: [] },
@@ -134,24 +163,48 @@ function change(values: Partial<Store>) {
   current = { ...current, ...values };
   listeners.forEach((fn) => fn());
 }
+
+// The confirmation event can fire before React hydrates. Use the SDK's cached
+// initialization result and validated session, never the URL alone, to enter recovery.
+async function startAuth(auth: NonNullable<typeof client>['auth']) {
+  // Next may restore the original URL once during hydration. Update its history
+  // entry too, before waiting on a potentially slow token validation request.
+  if (callback) window.history.replaceState(null, '', '/?auth=account');
+  const { error } = await auth.initialize();
+  if (callback && error) change({ callbackError: error.status === 0 ? authError(error) : expiredLink });
+  let timer: ReturnType<typeof setTimeout>;
+  let accountId: string | undefined;
+  auth.onAuthStateChange((event, session) => {
+    if (event === 'TOKEN_REFRESHED') return;
+    const user = session?.user ?? null;
+    if (event === 'INITIAL_SESSION') {
+      let recovery = !!user && !error && callback === 'recovery';
+      try {
+        if (user && !callback) recovery = sessionStorage.getItem('hub:recovery') === user.id;
+        if (recovery && user) sessionStorage.setItem('hub:recovery', user.id);
+        else sessionStorage.removeItem('hub:recovery');
+      } catch {
+        // Session storage is optional. Recovery still works on the current page.
+      }
+      change({ recovery });
+    } else if (event === 'SIGNED_OUT' || accountId !== user?.id) {
+      endRecovery();
+      clearCallbackError();
+    }
+    accountId = user?.id;
+    // Keep the auth callback synchronous. Avoid duplicate loads for adjacent
+    // INITIAL_SESSION and SIGNED_IN events and do all queries outside the SDK lock.
+    clearTimeout(timer);
+    timer = setTimeout(() => void load(user), 0);
+  });
+}
+
 function subscribe(fn: () => void) {
   listeners.add(fn);
   if (!started) {
     started = true;
-    if (client) {
-      client.auth.onAuthStateChange((event, session) => {
-        if (event === 'TOKEN_REFRESHED') return;
-        if (event === 'PASSWORD_RECOVERY') {
-          change({ recovery: true });
-          window.location.hash = 'Account';
-        }
-        if (event === 'SIGNED_OUT') change({ recovery: false });
-        // Run queries after the auth callback has released the session lock.
-        setTimeout(() => {
-          void load(session?.user ?? null);
-        }, 0);
-      });
-    } else void load(null);
+    if (client) void startAuth(client.auth);
+    else void load(null);
     window.addEventListener('storage', (e) => {
       if (!current.user && e.key?.startsWith('hub:')) void load(null);
     });
@@ -169,8 +222,11 @@ async function load(user: User | null) {
   const id = ++generation;
   const initial = blank();
   initial.user = user;
+  initial.sessionLoading = false;
+  initial.callbackError = current.callbackError;
   initial.recovery = current.recovery;
   if (current.user?.id !== user?.id) change(initial);
+  else if (current.sessionLoading) change({ sessionLoading: false });
   const local = !client || !user;
   if (local) {
     initial.prefs = { ...initial.prefs, ...readLocal('prefs', {}) };
@@ -230,20 +286,31 @@ async function load(user: User | null) {
       initial.error = errorText(e);
     }
   }
-  if (id === generation) change({ ...initial, loading: false });
+  if (id === generation)
+    change({ ...initial, loading: false, recovery: current.recovery, callbackError: current.callbackError });
 }
 export async function refreshData() {
   await load(current.user);
 }
 export function endRecovery() {
+  try {
+    sessionStorage.removeItem('hub:recovery');
+  } catch {
+    // Storage may be disabled.
+  }
   change({ recovery: false });
 }
+export function clearCallbackError() {
+  if (current.callbackError) change({ callbackError: '' });
+}
 export function useAccount() {
-  const { user, editor, loading, error, recovery } = useStore();
+  const { user, editor, loading, sessionLoading, callbackError, error, recovery } = useStore();
   return {
     user,
     editor,
     loading,
+    sessionLoading,
+    callbackError,
     error,
     recovery,
     configured,
@@ -251,8 +318,7 @@ export function useAccount() {
       if (client) {
         const { error } = await client.auth.signOut({ scope: 'local' });
         if (error) throw error;
-      }
-      await load(null);
+      } else void load(null);
     },
   };
 }
@@ -447,8 +513,7 @@ export function useDiscussion(id: string) {
   }, [key, id, local, authLoading, user?.id, counter]);
   async function post(body: string, displayName = 'Reader') {
     const values = { body: body.trim(), display_name: displayName.trim() || 'Reader', item_id: id };
-    if (!values.body || values.body.length > 2000)
-      throw new Error('Use 1–2,000 characters for the comment.');
+    if (!values.body || values.body.length > 2000) throw new Error('Use 1–2,000 characters for the comment.');
     if (client && user) {
       const { error } = await client.from('hub_comments').insert(values);
       if (error) {

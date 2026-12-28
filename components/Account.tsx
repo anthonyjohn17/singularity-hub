@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
-import { client, endRecovery, errorText, useAccount, useCollection } from '../lib/backend';
+import { clearCallbackError, client, endRecovery, useAccount, useCollection } from '../lib/backend';
+import { authError, isRateLimited, retryDeadline } from '../lib/auth';
 import './studio.css';
 
 type Mode = 'password' | 'new' | 'forgot' | 'link' | 'reset';
@@ -15,8 +16,19 @@ const options: Record<Mode, [string, string]> = {
 function readParams(route: string) {
   return new URLSearchParams(route.split('?')[1] || '');
 }
-function AccountForm({ route }: { route: string }) {
-  const { user, editor, configured, loading, recovery, error: accountError, signOut } = useAccount();
+let emailRetryAt = 0;
+export default function Account({ route = 'Account' }: { route?: string } = {}) {
+  const {
+    user,
+    editor,
+    configured,
+    sessionLoading,
+    loading,
+    recovery,
+    callbackError,
+    error: accountError,
+    signOut,
+  } = useAccount();
   const { ids: saves } = useCollection('save');
   const { ids: follows } = useCollection('follow');
   const [error, setError] = useState('');
@@ -24,6 +36,7 @@ function AccountForm({ route }: { route: string }) {
   const [busy, setBusy] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [retryAt, setRetryAt] = useState(0);
   const params = readParams(route);
   const method = params.get('method');
   const mode: Mode = recovery
@@ -32,20 +45,56 @@ function AccountForm({ route }: { route: string }) {
       ? method
       : 'password';
   const requested = params.get('next') || '';
-  const next = ['Studio', 'Predict', 'Saved', 'Inbox', 'Saved?view=following', 'Readers', 'Request'].includes(
-    requested,
-  )
+  const next = [
+    'Studio',
+    'Predict',
+    'Saved',
+    'Inbox',
+    'Saved?view=following',
+    'Readers',
+    'Request',
+    'Updates',
+    'Unsubscribe',
+  ].includes(requested)
     ? requested
     : 'Account';
   const go = (m: Mode) => '#Account?method=' + m + '&next=' + encodeURIComponent(next);
+  const sendsEmail = mode === 'forgot' || mode === 'link' || mode === 'new';
+  useEffect(() => {
+    if (sendsEmail && emailRetryAt > Date.now()) setRetryAt(emailRetryAt);
+    return clearCallbackError;
+  }, [sendsEmail]);
+  useEffect(() => {
+    if (!retryAt) return;
+    const timer = window.setTimeout(() => setRetryAt(0), Math.max(0, retryAt - Date.now()));
+    return () => window.clearTimeout(timer);
+  }, [retryAt]);
+  async function logout() {
+    setBusy(true);
+    setError('');
+    setNote('');
+    setPassword('');
+    try {
+      await signOut();
+    } catch (e) {
+      setError(authError(e));
+    } finally {
+      setBusy(false);
+    }
+  }
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!client || busy) return;
+    if (!client || busy || retryAt) return;
+    clearCallbackError();
     setError('');
     setNote('');
     setBusy(true);
     const emailRedirectTo = window.location.origin + '/?auth=account';
     try {
+      if (!navigator.onLine) {
+        setError('You are offline. Reconnect and try again.');
+        return;
+      }
       if (mode === 'reset') {
         const { error } = await client.auth.updateUser({ password });
         if (error) throw error;
@@ -75,7 +124,11 @@ function AccountForm({ route }: { route: string }) {
       }
       setPassword('');
     } catch (e) {
-      setError(errorText(e));
+      if (isRateLimited(e)) {
+        const deadline = retryDeadline();
+        if (sendsEmail) emailRetryAt = deadline;
+        setRetryAt(deadline);
+      } else setError(authError(e));
     } finally {
       setBusy(false);
     }
@@ -85,24 +138,22 @@ function AccountForm({ route }: { route: string }) {
       <a className="hub-account-brand" href="#Home" aria-label="Singularity Hub home">
         Singularity <span>Hub</span>
       </a>
-      {loading ? (
-        <p aria-live="polite">Checking your session…</p>
+      {sessionLoading ? (
+        <p role="status">Checking your session…</p>
       ) : user && !recovery ? (
         <>
           <h1>Your account</h1>
           <p>{user.email}</p>
           <div className="hub-account-links">
-            <a href="#Saved">{saves.length} saved</a>
-            <a href="#Saved?view=following">{follows.length} following</a>
+            <a href="#Saved">{loading || accountError ? 'Saved items' : saves.length + ' saved'}</a>
+            <a href="#Saved?view=following">
+              {loading || accountError ? 'Following' : follows.length + ' following'}
+            </a>
+            <a href="#Updates">Manage email preferences</a>
+            <a href="#Unsubscribe">Unsubscribe</a>
             {editor && <a href="#Studio">Editorial studio</a>}
           </div>
-          <button
-            onClick={() => {
-              setError('');
-              setNote('');
-              void signOut().catch((e) => setError(errorText(e)));
-            }}
-          >
+          <button disabled={busy} onClick={logout}>
             Sign out
           </button>
         </>
@@ -152,10 +203,15 @@ function AccountForm({ route }: { route: string }) {
                   </label>
                 )}
                 {(mode === 'new' || mode === 'reset') && <small>Use at least eight characters.</small>}
-                <button type="submit" disabled={busy}>
+                <button type="submit" disabled={busy || !!retryAt}>
                   {busy ? 'Please wait…' : options[mode][1]}
                 </button>
               </form>
+              {mode === 'reset' && (
+                <button disabled={busy} onClick={logout}>
+                  Cancel and sign out
+                </button>
+              )}
               {mode === 'password' && (
                 <div className="hub-account-links">
                   <a href={go('forgot')}>Forgot password?</a>
@@ -177,9 +233,15 @@ function AccountForm({ route }: { route: string }) {
           )}
         </>
       )}
-      {(error || accountError) && (
+      {(error || callbackError || accountError || !!retryAt) && (
         <p className="hub-error" role="alert">
-          {error || accountError}
+          {retryAt
+            ? sendsEmail
+              ? 'Too many email requests. Check your inbox and spam folder for a recent link, or try again later.'
+              : 'Too many attempts. Please wait before trying again.'
+            : error ||
+              callbackError ||
+              'Some account details could not load. Check your connection and reload.'}
         </p>
       )}
       {note && <p role="status">{note}</p>}
@@ -188,15 +250,4 @@ function AccountForm({ route }: { route: string }) {
       </p>
     </div>
   );
-}
-
-export default function Account({ route }: { route?: string } = {}) {
-  const [hash, setHash] = useState(route ?? 'Account');
-  useEffect(() => {
-    const update = () => setHash(window.location.hash.slice(1));
-    update();
-    window.addEventListener('hashchange', update);
-    return () => window.removeEventListener('hashchange', update);
-  }, []);
-  return <AccountForm key={hash} route={hash} />;
 }
