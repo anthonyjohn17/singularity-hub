@@ -1,0 +1,31 @@
+# Dependencies / build output
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.turbo/
+.vercel/
+*.tsbuildinfo
+# Local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Local databases / transient data
+*.sqlite
+*.sqlite3
+*.db
+supabase/.temp/
+supabase/.branches/
+# Test artifacts (approved baselines should be tracked separately)
+playwright-report/
+test-results/
+blob-report/
+# Logs / OS / IDE
+*.log
+.DS_Store
+.idea/
+.vscode/
