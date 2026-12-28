@@ -1036,7 +1036,14 @@ function Tracker({
   const deck = useRef<HTMLDivElement>(null);
   const read = (key: string) => params.get(key) || '';
   const { filtered, methods, idea, spicy, list } = filterForecasts(rows, params, totals);
-  const [more, setMore] = useState(!!(read('horizon') || read('status')));
+  const horizonFilter = read('horizon');
+  const statusFilter = read('status');
+  const [more, setMore] = useState(!!(horizonFilter || statusFilter));
+  useEffect(() => {
+    // Reveal active filters on a deep link or history traversal, but keep the
+    // panel open while a reader clears or combines individual filters.
+    if (horizonFilter || statusFilter) setMore(true);
+  }, [horizonFilter, statusFilter]);
   const count = filtered.length;
   const index = Math.max(
     0,

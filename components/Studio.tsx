@@ -21,6 +21,7 @@ import {
   type Reply,
   type Submission,
 } from '../lib/backend';
+import { useShareLink } from './KnowledgeFolio';
 import './studio.css';
 
 const labels: Record<Entry['kind'], string> = {
@@ -78,6 +79,7 @@ const href = (row: Entry) =>
 export function PublishedEntry({ slug }: { slug?: string }) {
   const { entries, error, loading } = usePublished();
   const { ids, toggle, error: saveError, local } = useCollection('save');
+  const { share, copy, status } = useShareLink('/#Edition/' + encodeURIComponent(slug || ''));
   const [query, setQuery] = useState('');
   const [filter, select] = useState('');
   if (loading) return <p role="status">Loading editions…</p>;
@@ -125,10 +127,19 @@ export function PublishedEntry({ slug }: { slug?: string }) {
             </a>
           </p>
         )}
-        <button className="hub-ctl" aria-pressed={ids.includes(key)} onClick={() => void toggle(key)}>
-          {ids.includes(key) ? 'Saved' : 'Save'}
-          {local ? ' on this device' : ''}
-        </button>
+        <div className="hub-actions">
+          <button className="hub-ctl" aria-pressed={ids.includes(key)} onClick={() => void toggle(key)}>
+            {ids.includes(key) ? 'Saved' : 'Save'}
+            {local ? ' on this device' : ''}
+          </button>
+          <button type="button" className="hub-ctl" onClick={() => void share(row.title)}>
+            Share
+          </button>
+          <button type="button" className="hub-ctl" onClick={() => void copy()}>
+            Copy link
+          </button>
+        </div>
+        <div role="status">{status}</div>
         {saveError && <p role="alert">{saveError}</p>}
       </article>
     );

@@ -56,6 +56,11 @@ const hosted = new Set([
 function hostedPage(route: string) {
   return !!appURL && hosted.has(route.split(/[?/]/)[0]);
 }
+function technologyTimeline(route: string) {
+  return (
+    route.startsWith('Timeline?') && new URLSearchParams(route.split('?')[1]).get('view') === 'technology'
+  );
+}
 function Page({ route }: { route: string }) {
   const [name, query] = route.split('?'),
     q = new URLSearchParams(query);
@@ -149,14 +154,18 @@ export default function Hub({ initialRoute = 'Home' }: { initialRoute?: string }
   const page = route.split('?')[0];
   const alerts = useCollection('alert');
   useEffect(() => {
-    let previous = initialRoute;
+    let previous = '';
     const sync = () => {
       const hash = location.hash.slice(1);
       const next =
-        /^(?:access_token|error|type|refresh_token)=/.test(hash) ||
+        /^(?:access_token|refresh_token|token_type|expires_in|expires_at|type|error|error_code|error_description)=/.test(
+          hash,
+        ) ||
         (new URLSearchParams(location.search).get('auth') === 'account' && !hash)
           ? 'Account'
           : hash || initialRoute;
+      // Some browsers send both popstate and hashchange for a single navigation.
+      if (previous === next) return;
       if (hostedPage(next)) {
         window.location.replace(appURL + '/#' + next);
         return;
@@ -167,11 +176,17 @@ export default function Hub({ initialRoute = 'Home' }: { initialRoute?: string }
         previous.split('?')[0] === 'Forecasts' &&
         next.startsWith('Forecasts?') &&
         new URLSearchParams(next.split('?')[1]).has('pick');
-      if (!stayOnCard) window.scrollTo(0, 0);
+      if (!stayOnCard && !(technologyTimeline(previous) && technologyTimeline(next))) window.scrollTo(0, 0);
       previous = next;
       document.title =
         (next === 'Home' ? '' : next.split(/[/?]/)[0].replace(/([a-z])([A-Z])/g, '$1 $2') + ' · ') +
         'Singularity Hub';
+    };
+    // History API edits may change sections without emitting hashchange. Leave
+    // same-section URL updates (such as chapter seeking) to their own controls.
+    const navigation = (window as Window & { navigation?: EventTarget }).navigation;
+    const entryChange = () => {
+      if (location.hash.slice(1).split('?')[0] !== previous.split('?')[0]) sync();
     };
     const click = (e: MouseEvent) => {
       const el = e.target as Element;
@@ -180,17 +195,44 @@ export default function Hub({ initialRoute = 'Home' }: { initialRoute?: string }
       if (el.closest('a')?.getAttribute('href') === location.hash) window.scrollTo(0, 0);
     };
     const key = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !menu.current?.hidden) {
+      const panel = menu.current;
+      const button = toggle.current;
+      if (!panel || panel.hidden || !button) return;
+      if (e.key === 'Escape') {
         setOpen(false);
-        toggle.current?.focus();
+        button.focus();
+      }
+      if (e.key === 'Tab') {
+        // The fixed panel sits outside the nav in the DOM. Bridge its boundaries
+        // in both directions, leaving ordinary link traversal to the browser.
+        const links = panel.querySelectorAll('a');
+        if (e.target === button && !e.shiftKey) {
+          e.preventDefault();
+          links[0]?.focus();
+        } else if (e.target === links[0] && e.shiftKey) {
+          e.preventDefault();
+          button.focus();
+        } else if (e.target === links[links.length - 1] && !e.shiftKey) {
+          e.preventDefault();
+          setOpen(false);
+          document.querySelector<HTMLAnchorElement>('#nav .bell45')?.focus();
+        } else if (e.target === button && e.shiftKey) {
+          setOpen(false);
+        }
       }
     };
     void sync();
     window.addEventListener('hashchange', sync);
+    window.addEventListener('popstate', sync);
+    window.addEventListener('pageshow', sync);
+    navigation?.addEventListener('currententrychange', entryChange);
     document.addEventListener('click', click);
     document.addEventListener('keydown', key);
     return () => {
       window.removeEventListener('hashchange', sync);
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('pageshow', sync);
+      navigation?.removeEventListener('currententrychange', entryChange);
       document.removeEventListener('click', click);
       document.removeEventListener('keydown', key);
     };
@@ -202,7 +244,10 @@ export default function Hub({ initialRoute = 'Home' }: { initialRoute?: string }
         rect = toggle.current?.getBoundingClientRect();
       if (!el || !rect) return;
       el.style.left =
-        Math.max(11, Math.min(innerWidth - el.offsetWidth - 11, rect.left - el.offsetWidth / 2)) + 'px';
+        Math.max(
+          11,
+          Math.min(document.body.clientWidth - el.offsetWidth - 11, rect.left - el.offsetWidth / 2),
+        ) + 'px';
       el.style.top = rect.bottom + 6 + 'px';
       el.style.maxHeight = 'calc(100dvh - ' + (rect.bottom + 18) + 'px)';
     };
@@ -287,7 +332,7 @@ export default function Hub({ initialRoute = 'Home' }: { initialRoute?: string }
         </section>
       </div>
       <main id="out">
-        <Page route={route} key={route} />
+        <Page route={route} key={page === 'Forecasts' || technologyTimeline(route) ? page : route} />
       </main>
       <ReaderFeedback route={route} key={route} />
       <footer>

@@ -6,6 +6,20 @@
 .tracker19 button.resetControl {
   margin-left: auto;
 }
+@media (max-width: 768px) {
+  .tracker19 .resetControl,
+  .tracker19 .bar50 > div > a {
+    position: relative;
+  }
+  .tracker19 .resetControl::before,
+  .tracker19 .bar50 > div > a::before {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    transform: translateY(-50%);
+    height: 44px;
+  }
+}
 .forecast11 > small {
   letter-spacing: 1.04px;
 }

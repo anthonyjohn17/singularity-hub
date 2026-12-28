@@ -135,3 +135,39 @@ body #hubSearch form button {
   #top header .brand { font-size: 19px; }
   #top header .brand #seal { width: 32px; }
 }
+
+/* Keep the popover solid from the first frame, including on pages with a scrollbar. */
+#top #morePanel:not([hidden]) {
+  width: min(600px, calc(100% - 22px));
+  background: #fff;
+  animation: none;
+}
+@media (max-width: 379px) {
+  #top #morePanel:not([hidden]),
+  #top #morePanel > div:last-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #top #morePanel > div:last-child,
+  #top #morePanel > div:last-child small {
+    grid-column: 1 / -1;
+  }
+  #top #morePanel a {
+    overflow-wrap: normal;
+  }
+}
+@media (max-width: 768px) {
+  /* Grow the hit area without shifting the header or changing the active pill. */
+  #top #nav > a:not(.notify),
+  #top #nav > #moreNav {
+    position: relative;
+  }
+  #top #nav > a::before,
+  #top #nav > #moreNav::before {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    transform: translateY(-50%);
+    height: 44px;
+  }
+}

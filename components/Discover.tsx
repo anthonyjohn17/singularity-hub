@@ -351,26 +351,36 @@ function ProviderMark({ name }: { name: string }) {
   );
 }
 function Events({ q }: { q: URLSearchParams }) {
-  const [company, setCompany] = useState(q.get('provider') || ''),
-    [kind, setKind] = useState(q.get('type') || ''),
-    [reverse, rev] = useState(['desc', 'Newest first'].includes(q.get('order') || '')),
-    [pos, seek] = useState(Math.max(0, Math.trunc(Number(q.get('event'))) || 0));
+  const company = q.get('provider') || '',
+    kind = q.get('type') || '',
+    reverse = ['desc', 'Newest first'].includes(q.get('order') || ''),
+    pos = Math.max(0, Math.trunc(Number(q.get('event'))) || 0);
   const rows = milestones
     .filter((m) => (!company || lab(m[4]) === company) && (!kind || m[1] === kind))
     .sort((a, b) => (reverse ? -1 : 1) * a[0].localeCompare(b[0]));
   const max = Math.max(0, rows.length - 1),
     i = Math.min(pos, max),
     [d, k, h, b, c, url] = rows[i] || [];
-  const { share, status } = useShareLink(
-    '#Timeline?' +
-      new URLSearchParams({
-        view: 'technology',
-        event: String(i),
-        order: reverse ? 'desc' : 'asc',
-        provider: company,
-        type: kind,
-      }),
-  );
+  function timelineLink(provider: string, type: string, descending: boolean, index: number) {
+    const next = new URLSearchParams({ view: 'technology' });
+    if (provider) next.set('provider', provider);
+    if (type) next.set('type', type);
+    if (descending) next.set('order', 'desc');
+    if (index) next.set('event', String(index));
+    return '#Timeline?' + next;
+  }
+  const { share, status, setStatus } = useShareLink(timelineLink(company, kind, reverse, i));
+  function filter(provider: string, type: string, descending: boolean, index = 0) {
+    setStatus('');
+    location.hash = timelineLink(provider, type, descending, index);
+  }
+  function seek(index: number) {
+    // Dragging the slider shouldn't produce a history entry for each event.
+    setStatus('');
+    const oldURL = location.href;
+    history.replaceState(history.state, '', timelineLink(company, kind, reverse, index));
+    dispatchEvent(new HashChangeEvent('hashchange', { oldURL, newURL: location.href }));
+  }
   const years = Array.from(new Set(rows.map((r) => r[0].slice(0, 4))));
   const jump = (index: number) => {
     seek(index);
@@ -387,10 +397,7 @@ function Events({ q }: { q: URLSearchParams }) {
           <button
             key={s}
             aria-pressed={company === s}
-            onClick={() => {
-              setCompany(s);
-              seek(0);
-            }}
+            onClick={() => filter(s, kind, reverse)}
           >
             {s && <ProviderMark name={s} />}
             {s || 'All providers'}
@@ -402,31 +409,17 @@ function Events({ q }: { q: URLSearchParams }) {
           label="All events"
           values={[...new Set(milestones.map((m) => m[1]))].sort()}
           value={kind}
-          change={(v) => {
-            setKind(v);
-            seek(0);
-          }}
+          change={(v) => filter(company, v, reverse)}
         />
         <select
           aria-label="Oldest first"
           value={reverse ? 'desc' : 'asc'}
-          onChange={() => {
-            rev(!reverse);
-            seek(max - i);
-          }}
+          onChange={() => filter(company, kind, !reverse, max - i)}
         >
           <option value="asc">Oldest first</option>
           <option value="desc">Newest first</option>
         </select>
-        <button
-          className="src resetControl"
-          onClick={() => {
-            setCompany('');
-            setKind('');
-            rev(false);
-            seek(0);
-          }}
-        >
+        <button className="src resetControl" onClick={() => filter('', '', false)}>
           Reset
         </button>
       </div>
