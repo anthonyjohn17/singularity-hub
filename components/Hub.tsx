@@ -33,16 +33,47 @@ const sections: Record<string, string> = {
   Watch: 'Listen',
 };
 const primary = new Set(['Home', 'Listen', 'Forecasts', 'Watch', 'CatchUp', 'Updates']);
+// GitHub Pages uses a shared origin. Personal sessions and all writes belong on the application host.
+const appURL = process.env.NEXT_PUBLIC_HUB_APP_URL;
+const hosted = new Set([
+  'Account',
+  'Studio',
+  'Feedback',
+  'Contribute',
+  'Updates',
+  'Support',
+  'Removal',
+  'Unsubscribe',
+  'Request',
+  'Editions',
+  'Edition',
+  'Discussion',
+  'Predict',
+  'Readers',
+  'ReaderPrediction',
+]);
+function hostedPage(route: string) {
+  return !!appURL && hosted.has(route.split(/[?/]/)[0]);
+}
 function Page({ route }: { route: string }) {
   const [name, query] = route.split('?'),
     q = new URLSearchParams(query);
+  if (hostedPage(route))
+    return (
+      <div className="desk45">
+        <h2>Continue on Singularity Hub</h2>
+        <a className="src" href={appURL + '/#' + route}>
+          Open the full application →
+        </a>
+      </div>
+    );
   switch (name) {
     case 'Home':
       return <Home />;
     case 'Releases':
       return <Releases company={q.get('company') || q.get('lab') || ''} />;
     case 'Request':
-      return <Nominate standalone />;
+      return <Nominate standalone initialName={q.get('name')?.slice(0, 70)} />;
     case 'People':
     case 'Ideas':
     case 'Idea':
@@ -123,6 +154,10 @@ export default function Hub({ initialRoute = 'Home' }: { initialRoute?: string }
         (new URLSearchParams(location.search).get('auth') === 'account' && !hash)
           ? 'Account'
           : hash || initialRoute;
+      if (hostedPage(next)) {
+        window.location.replace(appURL + '/#' + next);
+        return;
+      }
       setOpen(false);
       setRoute(next);
       const stayOnCard =

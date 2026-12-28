@@ -6,7 +6,7 @@
 
 # Product thesis
 
-This is a much more sophisticated product than Astra Vault. It is an **AI intelligence platform, temporal knowledge base, editorial publication and research discovery engine.** Its apparent simplicity is deceptive. The frontend is relatively minimalist, but the underlying information architecture is extensive.
+This is a much more sophisticated product than SingularityPrompts. It is an **AI intelligence platform, temporal knowledge base, editorial publication and research discovery engine.** Its apparent simplicity is deceptive. The frontend is relatively minimalist, but the underlying information architecture is extensive.
 
 The platform revolves around six fundamental questions:
 
@@ -207,4 +207,4 @@ Preliminary product and visual requirements are documented. Authenticated featur
 
 The archive is a platform for organizing and discovering intelligence. An eventual Polymath OS — Intelligence Archive could combine AI intelligence, future intelligence, market intelligence, knowledge intelligence, agent intelligence and personal intelligence.
 
-Astra Vault would provide the reusable cognitive and agentic workflows. The Intelligence Archive would provide the structured, evolving knowledge those workflows operate on. That combination is considerably more valuable than either project independently.
+SingularityPrompts would provide the reusable cognitive and agentic workflows. The Intelligence Archive would provide the structured, evolving knowledge those workflows operate on. That combination is considerably more valuable than either project independently.

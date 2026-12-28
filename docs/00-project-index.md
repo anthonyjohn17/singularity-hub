@@ -1,8 +1,8 @@
 # Project index and status
 
 **Source of truth:** [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b)
-**Source repository:** [anthonyjohn17/singularity-hub](https://github.com/anthonyjohn17/singularity-hub) (private, main)
-**Phase:** [Private implementation and acceptance](09-preview.md).
+**Source repository:** [anthonyjohn17/singularity-hub](https://github.com/anthonyjohn17/singularity-hub) (main)
+**Phase:** Public release authorized. [Pre-release acceptance results](09-preview.md).
 
 ## Documentation hierarchy
 - [01 · Product Audit & Functional Specification](01-product-audit.md) — [Notion](https://app.notion.com/p/4446d16635bc8115a2f5ea9b141ac9a9)
@@ -21,7 +21,7 @@
 - Private source repository created.
 
 ## Approved configuration
-- Independent Singularity Hub branding; private GitHub, dedicated new Supabase project and controlled Vercel staging.
+- Independent Singularity Hub branding, public GitHub repository and Pages catalog, dedicated Supabase project and Vercel production app.
 - Authorized accessible content and non-brand assets, free tiers first; approval before paid commitments.
 - Parallel cloud agents and integrated cloud-browser QA; priority frontend, knowledge exploration, forecast tracker and editorial CMS.
 - [Figma design workspace](https://www.figma.com/design/I4yoLkbaQsq5NTWHlGrBUh) with editable Home and Forecast frames across five widths.

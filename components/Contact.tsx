@@ -34,14 +34,12 @@ export default function Contact({ route }: { route: string }) {
     set('');
     try {
       if (!client) throw Error();
-      const { error } = await client
-        .from('hub_feedback')
-        .insert({
-          kind,
-          record: String(f.get('record') || '').trim(),
-          email: String(f.get('email') || '').trim(),
-          message: email ? topics || 'Unsubscribe from all email' : String(f.get('message') || '').trim(),
-        });
+      const { error } = await client.from('hub_feedback').insert({
+        kind,
+        record: String(f.get('record') || '').trim(),
+        email: String(f.get('email') || '').trim(),
+        message: email ? topics || 'Unsubscribe from all email' : String(f.get('message') || '').trim(),
+      });
       if (error) throw error;
       finish(true);
       set(
@@ -62,8 +60,8 @@ export default function Contact({ route }: { route: string }) {
         {page === 'Terms' ? (
           <>
             <p>
-              Singularity Hub is a private preview. Keep access within the invited review group. Check
-              records against the linked sources before relying on them.
+              Singularity Hub collects AI research, interviews and forecasts. Check each record against its
+              linked sources before relying on it.
             </p>
             <h3>Contributions</h3>
             <p>
@@ -81,8 +79,8 @@ export default function Contact({ route }: { route: string }) {
             </p>
             <h3>Messages and subscriptions</h3>
             <p>
-              Feedback and subscription requests go to the editorial team. Email delivery is disabled in
-              this preview. You can{' '}
+              Feedback and subscription requests go to the editorial team. Newsletter delivery has not
+              started. You can{' '}
               <a className="src" href="#Unsubscribe">
                 withdraw your request
               </a>{' '}
@@ -90,7 +88,8 @@ export default function Contact({ route }: { route: string }) {
             </p>
             <h3>Connected services</h3>
             <p>
-              Vercel hosts the preview. Supabase handles accounts and stored records. Opening external
+              Vercel hosts the application. GitHub Pages hosts a separate catalog with browser-only
+              preferences. Supabase handles accounts and stored records on the main site. Opening external
               links, loading video thumbnails or playing an interview can share request information with
               third-party providers.
             </p>
@@ -118,7 +117,7 @@ export default function Contact({ route }: { route: string }) {
         <h1>{kind === 'subscription' ? 'Subscribe to Singularity Hub' : 'Unsubscribe'}</h1>
         <p>
           {kind === 'subscription'
-            ? 'Choose your topics. We’ll save your preferences during preview. Email delivery hasn’t started.'
+            ? 'Choose your topics. We’ll save your preferences for when the newsletter launches.'
             : 'Request removal from every email list.'}{' '}
           <a className="src" href="#Privacy">
             Privacy &amp; offers

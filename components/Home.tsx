@@ -78,9 +78,15 @@ export function Releases({ company }: { company: string }) {
     </div>
   );
 }
-export function Nominate({ standalone = false }: { standalone?: boolean }) {
+export function Nominate({
+  standalone = false,
+  initialName = '',
+}: {
+  standalone?: boolean;
+  initialName?: string;
+}) {
   const [message, set] = useState(''),
-    [name, enter] = useState('');
+    [name, enter] = useState(initialName);
   return (
     <div className={standalone ? 'story request12' : 'invite16'}>
       {standalone ? (
@@ -108,6 +114,14 @@ export function Nominate({ standalone = false }: { standalone?: boolean }) {
         onSubmit={async (e) => {
           e.preventDefault();
           if (!name.trim()) return;
+          if (process.env.NEXT_PUBLIC_HUB_APP_URL) {
+            window.location.assign(
+              process.env.NEXT_PUBLIC_HUB_APP_URL +
+                '/#Request?' +
+                new URLSearchParams({ name: name.trim() }),
+            );
+            return;
+          }
           try {
             if (!client) throw Error();
             const { error } = await client
@@ -131,7 +145,9 @@ export function Nominate({ standalone = false }: { standalone?: boolean }) {
           placeholder="Who do you have in mind?"
           autoComplete="off"
         />
-        <button className="mainAction">Nominate &amp; vote</button>
+        <button className="mainAction">
+          {process.env.NEXT_PUBLIC_HUB_APP_URL ? 'Continue nomination →' : 'Nominate'}
+        </button>
       </form>
       <p className="note">Nominations are reviewed before publication.</p>
       <div role="status" id="voteMessage12">

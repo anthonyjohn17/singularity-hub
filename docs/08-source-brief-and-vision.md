@@ -4,13 +4,13 @@
 
 **Primary project intent and decision record · Standalone specification, with approved brand and configuration**
 
-# Origin: Astra Vault as a precedent
+# Origin: SingularityPrompts as a precedent
 
 Initial request:
 
 > Lets build this exact site from scratch, pixel perfect. What does it take lets review
 
-Astra Vault was reviewed as a structured AI prompt library and discovery engine. The observed catalog was 512 modes across seven categories. Core features included homepage, prompt search, category filters, featured prompt, mode cards, detail routes, one-click copying, ChatGPT launch integration, sharing and anonymous analytics. It did not require an LLM API for the basic data-driven library.
+SingularityPrompts was reviewed as a structured AI prompt library and discovery engine. The observed catalog was 512 modes across seven categories. Core features included homepage, prompt search, category filters, featured prompt, mode cards, detail routes, one-click copying, ChatGPT launch integration, sharing and anonymous analytics. It did not require an LLM API for the basic data-driven library.
 
 Recommended initial stack: Next.js, TypeScript, Tailwind CSS, Fuse.js, static JSON or Markdown, GitHub and Vercel; Supabase becomes valuable for persistent accounts, private libraries, collaborative workspaces and dynamic content management.
 
@@ -43,7 +43,7 @@ interface AIMode {
 
 An original prompt compiler could transform this structure into Markdown, XML, JSON or natural-language instructions optimized for different models.
 
-Astra Vault and Singularity Hub are separate projects with distinct product goals and implementations.
+SingularityPrompts and Singularity Hub are separate projects with distinct product goals and implementations.
 
 # Singularity Hub — project direction
 
@@ -70,7 +70,7 @@ Singularity Hub is an interconnected, temporal AI intelligence and knowledge pla
 
 # Comparative product architecture
 
-| Dimension | Astra Vault | Singularity Hub |
+| Dimension | SingularityPrompts | Singularity Hub |
 | --- | --- | --- |
 | Core asset | Prompt catalog | Editorial knowledge graph |
 | Frontend complexity | Moderate | High |
@@ -83,11 +83,11 @@ Singularity Hub is an interconnected, temporal AI intelligence and knowledge pla
 | Editorial requirements | Prompt quality | Provenance and evidence verification |
 | Long-term opportunity | AI workflow toolkit | Intelligence infrastructure |
 
-**Astra Vault is primarily a tool for executing cognitive workflows. Singularity Hub is a platform for organizing and discovering intelligence.**
+**SingularityPrompts is primarily a tool for executing cognitive workflows. Singularity Hub is a platform for organizing and discovering intelligence.**
 
 # Polymath OS — Singularity Hub
 
-The ambition is an interconnected ecosystem extending AI orchestration, Astra Vault, Signalα², intellectual research and a flagship AI product portfolio.
+The ambition is an interconnected ecosystem extending AI orchestration, SingularityPrompts, Signalα², intellectual research and a flagship AI product portfolio.
 
 | Intelligence domain | Purpose |
 | --- | --- |
@@ -99,7 +99,7 @@ The ambition is an interconnected ecosystem extending AI orchestration, Astra Va
 | Personal Intelligence | Research collections, personalized feeds and synthesis |
 
 ```txt
-Astra Vault                 Singularity Hub
+SingularityPrompts                 Singularity Hub
 How to think and            What is happening
 execute with AI             and why it matters
             \             /
@@ -110,7 +110,7 @@ execute with AI             and why it matters
           Research · Decisions · Execution
 ```
 
-Astra Vault would provide the reusable cognitive and agentic workflows. Singularity Hub would provide the structured, evolving knowledge those workflows operate on.
+SingularityPrompts would provide the reusable cognitive and agentic workflows. Singularity Hub would provide the structured, evolving knowledge those workflows operate on.
 
 The intellectual principle underpinning the entire product is that knowledge must remain attributable, temporally coherent, and open to review. A statement is not equivalent to evidence; agreement is not equivalent to verification; interpretation must remain distinguishable from historical record. An intelligence system becomes more valuable when it connects sources and perspectives while preserving uncertainty and the provenance of each claim.
 

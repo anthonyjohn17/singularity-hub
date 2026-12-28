@@ -1,6 +1,6 @@
 # Development workflow
 
-This private project is in implementation and acceptance testing.
+Contributions to the public repository should be suitable for redistribution. Keep all test and user data private.
 
 1. Confirm the next approved milestone in [Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b).
 2. Review the relevant documentation and record open assumptions.

@@ -4,7 +4,7 @@
 Develop Singularity Hub, a high-fidelity AI intelligence and temporal knowledge platform. Use the independent Singularity Hub branding throughout. Follow the [Notion Project HQ](https://app.notion.com/p/4446d16635bc81ce9808c76ade31af5b) and [versioned specs](docs/). Forecast tracking is a first-class priority.
 
 ## Current phase
-Implementation and private acceptance testing were approved on December 28, 2026. Keep the dedicated Supabase project isolated. Use only protected Vercel previews and free infrastructure. Never enable billing or public publication without explicit approval.
+Public release was approved for this repository including its history, the GitHub Pages catalog and the Next.js application on Vercel. Keep the dedicated Supabase project isolated. Require explicit approval for billing changes or further distribution.
 
 ## Workstream conventions
 - Review the applicable specification and approved decision register before changing anything.
@@ -16,7 +16,7 @@ Implementation and private acceptance testing were approved on December 28, 2026
 - Create focused branches and small reviewable commits for implementation. Do not assume branch protection is enabled.
 - Test each page/state at 390×844, 768×1024, 1024×768, 1440×900, and 1920×1080. Use screenshot baselines, visual differences, functional tests, accessibility and error-state checks.
 - Record actual outcomes, failures, incomplete work and decisions; do not report functionality or visual parity without verification.
-- Stay within the authorized private repository and controlled staging scope. Ask before paid resources, public publication, or sharing changes.
+- Keep editor roles, credentials, subscriber records, draft content and personal account data private.
 
 ## Read first
 - [Product audit](docs/01-product-audit.md)
