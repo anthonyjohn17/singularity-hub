@@ -184,6 +184,12 @@
       "sha256": "5b031c56b481e43ef965404c29ab79452bbfe1fa2bf458cd6609d9eb17bd4c31"
     },
     {
+      "path": "data/related-books.json",
+      "category": "editorial data",
+      "bytes": 1440,
+      "sha256": "64adb650c59c14de4ad43fac78717ddf17b6646934879ef9e75d272f406b7a4b"
+    },
+    {
       "path": "data/releases.json",
       "category": "editorial data",
       "bytes": 6752,

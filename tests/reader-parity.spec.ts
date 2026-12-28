@@ -17,6 +17,8 @@ test('Daily archive opens an inclusive range and restores it from its URL', asyn
   await expect(page.locator('main')).toContainText('89 records on 7 dates');
   await page.reload();
   await expect(page.locator('.day44 .item44')).toHaveCount(89);
+  await expect(page.locator('.day44 .dayAction')).toHaveCount(89);
+  await expect(page.locator('.day44 .dayAction').first()).toHaveText('Watch this ↗');
 });
 
 test('Forecast corrections open in context and can be dismissed without submitting', async ({ page }) => {
@@ -49,4 +51,12 @@ test('Provider filtering works on a narrow technology timeline', async ({ page }
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
   ).toBeLessThanOrEqual(0);
+});
+
+test('Bookshelf includes the complete reading list and linked author works', async ({ page }) => {
+  await page.goto('/#Library?view=books');
+  await expect(page.locator('main .volume')).toHaveCount(12);
+  await expect(page.locator('main .hub44 a.item44')).toHaveCount(9);
+  await expect(page.getByRole('heading', { name: 'Probabilistic Logic Networks' })).toBeVisible();
+  await expect(page.locator('#out')).toHaveCSS('padding-top', '0px');
 });

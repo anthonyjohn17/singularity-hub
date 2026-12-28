@@ -5,6 +5,7 @@ import affiliations from '@/data/interview-affiliations.json';
 import portraits from '@/data/knowledge-portraits.json';
 import quotes from '@/data/lines.json';
 import books from '@/data/books.json';
+import relatedBooks from '@/data/related-books.json';
 import sourceData from '@/data/sources.json';
 import studies from '@/data/research.json';
 import notes from '@/data/notes.json';
@@ -486,17 +487,40 @@ export default function Library({ route }: { route: string }) {
   if (page === 'Book') return <Book id={q.get('id') || ''} />;
   if (page === 'Library' && view === 'books')
     return (
-      <div className="atlas">
-        <ShelfHeader all />
-        <h3 className="shelfTitle">Before It Happened</h3>
-        <p>
-          Twelve books, stories and plays about the future. Read the fiction as speculation and test the
-          forecasts against their original terms.
-        </p>
-        <Volumes all />
+      <>
+        <div className="atlas">
+          <ShelfHeader all />
+          <h3 className="shelfTitle">Before It Happened</h3>
+          <p>
+            Twelve books, stories and plays about the future. Read the fiction as speculation and test the
+            forecasts against their original terms.
+          </p>
+          <Volumes all />
+          <div className="hub44">
+            <h2>More books by people in the Hub</h2>
+            {relatedBooks.map(([author, publication, title, href]) => (
+              <a className="item44" key={href} href={href} {...out}>
+                <div className="portraits44">
+                  <Pic name={author} />
+                </div>
+                <div>
+                  <small>
+                    {author} · {publication}
+                  </small>
+                  <h3>{title}</h3>
+                </div>
+                <span>Source ↗</span>
+              </a>
+            ))}
+          </div>
+          <p className="note">
+            Select a title to read or buy the book. These are editorial selections. No endorsement by a
+            featured author is implied.
+          </p>
+        </div>
         <CTA />
         <Invitation />
-      </div>
+      </>
     );
   const sub = (
     <div className="secondary">
@@ -518,9 +542,9 @@ export default function Library({ route }: { route: string }) {
           <h2>How to read the record</h2>
           <h3>How we check a signature idea</h3>
           <p>
-            Start with the speaker’s words. Record the author, publication date, original link and passage
-            or timecode. Separate our explanation from direct quotes. A repeated interview can confirm what
-            a person said. It cannot independently prove a prediction.
+            Start with the speaker’s words. Record the author, publication date, original link and passage or
+            timecode. Separate our explanation from direct quotes. A repeated interview can confirm what a
+            person said. It cannot independently prove a prediction.
           </p>
           <p>
             <a className="src" href="#Idea?id=five-layers">
@@ -539,8 +563,8 @@ export default function Library({ route }: { route: string }) {
           <p>
             Check sources separately for supporting evidence and counterevidence. Inspect citations for
             overlap and verify each extract against the original text. Independent accounts of one interview
-            still describe a single event. Editors can review a draft, cite the evidence and record a
-            decision before publication. Only authorized editors can publish entries.
+            still describe a single event. Editors can review a draft, cite the evidence and record a decision
+            before publication. Only authorized editors can publish entries.
           </p>
           <p className="lead">
             Singularity Hub collects dated claims about AI and gives readers a way to test them.
@@ -565,12 +589,12 @@ export default function Library({ route }: { route: string }) {
           </p>
           <h3>Portraits and interviews</h3>
           <p>
-            The portraits are AI-generated illustrations. Interview headings are editorial paraphrases.
-            Video dates refer to publication. Year-only entries follow precisely dated releases from the
-            same year. We embed publisher players and link to the originals. We do not republish full
-            transcripts. We index terms in selected answers from Lex Fridman and Dwarkesh Patel interviews.
-            Timestamps follow transcripts or chapter outlines and can vary by edit. The full recordings
-            remain with their publishers.
+            The portraits are AI-generated illustrations. Interview headings are editorial paraphrases. Video
+            dates refer to publication. Year-only entries follow precisely dated releases from the same year.
+            We embed publisher players and link to the originals. We do not republish full transcripts. We
+            index terms in selected answers from Lex Fridman and Dwarkesh Patel interviews. Timestamps follow
+            transcripts or chapter outlines and can vary by edit. The full recordings remain with their
+            publishers.
           </p>
           <p>
             Library items include personal writing, talks, credited papers and company reporting. NVIDIA
@@ -581,16 +605,16 @@ export default function Library({ route }: { route: string }) {
           <p>
             OpenAlex supplies bibliographic metadata and keywords for a selection of papers, reports and
             preprints. Searches favor highly cited work. Topic labels are editorial, dates refer to the
-            indexed version and credits show up to three authors. DOI formats were checked. Individual
-            papers have not all been read.
+            indexed version and credits show up to three authors. DOI formats were checked. Individual papers
+            have not all been read.
           </p>
           <h3>Search and saved items</h3>
           <p>
-            Search matches words across topic headings, notes, titles and selected speech. The research
-            index supports partial matches. Signed-out readers can save entries in this browser when local
-            storage is available. You can copy your selection or download Markdown or JSON with links to
-            original sources. The timeline counts archive notes by publication year. Signature ideas include
-            source titles, shared research terms and editorial labels, identified on each page.
+            Search matches words across topic headings, notes, titles and selected speech. The research index
+            supports partial matches. Signed-out readers can save entries in this browser when local storage
+            is available. You can copy your selection or download Markdown or JSON with links to original
+            sources. The timeline counts archive notes by publication year. Signature ideas include source
+            titles, shared research terms and editorial labels, identified on each page.
           </p>
         </div>
         <CTA />

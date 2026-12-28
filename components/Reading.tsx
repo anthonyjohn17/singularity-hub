@@ -248,7 +248,7 @@ function WindowArchive({ from, to, page }: { from: string; to: string; page: num
       {results.slice(index * limit, (index + 1) * limit).map((d) => (
         <div className="day44" key={d}>
           <time>
-            <a href={'#Today?day=' + d}>{date(d)}</a>
+            <a href={'#Today?day=' + d}>{date(d)} ↗</a>
           </time>
           <div>
             {days[d].map(([n, title, href, kind], i) => (
@@ -256,11 +256,20 @@ function WindowArchive({ from, to, page }: { from: string; to: string; page: num
                 <div className="portraits44">{destinations.has(person(n)) && <Pic name={n} />}</div>
                 <div>
                   <small>
+                    {href.startsWith('https://x.com/') && (
+                      <span className="xStamp" aria-hidden dangerouslySetInnerHTML={{ __html: logo('x') }} />
+                    )}
                     {n} · {kind}
                   </small>
                   <h3>{title}</h3>
                 </div>
-                <span>Read source ↗</span>
+                <span className="dayAction">
+                  {href.startsWith('https://x.com/')
+                    ? 'Read the post ↗'
+                    : /^https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//.test(href)
+                      ? 'Watch this ↗'
+                      : 'Read source ↗'}
+                </span>
               </a>
             ))}
           </div>

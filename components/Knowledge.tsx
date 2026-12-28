@@ -192,7 +192,7 @@ function CTA({ request = false }: { request?: boolean }) {
         <span>
           {request
             ? 'Suggest another AI thinker or support a nomination.'
-            : 'Get the latest interviews, writing and predictions in your inbox. It’s free.'}
+            : 'Choose your topics for our upcoming newsletter. It’s free.'}
         </span>
       </div>
       <a href={request ? '#Request' : '#Updates'}>{request ? 'Cast your vote' : 'Subscribe'} →</a>

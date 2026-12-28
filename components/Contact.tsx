@@ -114,10 +114,10 @@ export default function Contact({ route }: { route: string }) {
           ))}
         </div>
         <small className="cap">Singularity Hub</small>
-        <h1>{kind === 'subscription' ? 'Subscribe to Singularity Hub' : 'Unsubscribe'}</h1>
+        <h1>{kind === 'subscription' ? 'Singularity Hub newsletter' : 'Unsubscribe'}</h1>
         <p>
           {kind === 'subscription'
-            ? 'Choose your topics. We’ll save your preferences for when the newsletter launches.'
+            ? 'Choose your topics for the upcoming newsletter. We’ll save your preferences.'
             : 'Request removal from every email list.'}{' '}
           <a className="src" href="#Privacy">
             Privacy &amp; offers
@@ -150,13 +150,9 @@ export default function Contact({ route }: { route: string }) {
                 </>
               )}
               <button className="go51" disabled={busy}>
-                {kind === 'subscription' ? 'Subscribe for free' : 'Unsubscribe'}
+                {kind === 'subscription' ? 'Save preferences' : 'Unsubscribe'}
               </button>
-              {kind === 'subscription' && (
-                <small>
-                  Singularity Hub records your choices. Email delivery is pending. Unsubscribe at any time.
-                </small>
-              )}
+              {kind === 'subscription' && <small>Delivery hasn’t started. Unsubscribe at any time.</small>}
             </form>
           )}
           <p role="status">{message}</p>

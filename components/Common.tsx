@@ -50,7 +50,7 @@ export function CTA() {
     <div className="post9 cta11">
       <div>
         <b>Stay up to date</b>
-        <span>Get the latest interviews, writing and predictions in your inbox. It’s free.</span>
+        <span>Choose your topics for our upcoming newsletter. It’s free.</span>
       </div>
       <a href="#Updates">Subscribe →</a>
     </div>
