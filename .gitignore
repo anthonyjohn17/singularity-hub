@@ -29,3 +29,7 @@ blob-report/
 .DS_Store
 .idea/
 .vscode/
+.qa-build/
+
+.codex/
+next-env.d.ts
