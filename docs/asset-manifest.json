@@ -48,8 +48,8 @@
     {
       "path": "data/forecasts.json",
       "category": "editorial data",
-      "bytes": 48554,
-      "sha256": "fbe381fdeb81ae0a0d816e8c3081273fe3174ccf6049dda49498d85d341865aa"
+      "bytes": 49542,
+      "sha256": "559a36b60b9cc0a28cb6a37572cb49b8324e50bdcb192a1466b7b409b333e601"
     },
     {
       "path": "data/interview-affiliations.json",
@@ -194,6 +194,12 @@
       "category": "editorial data",
       "bytes": 271397,
       "sha256": "8d374e02deef1a49c01da43a9e6c848913c930d647f7707a0327c4aaded82d05"
+    },
+    {
+      "path": "data/response-terms.json",
+      "category": "editorial data",
+      "bytes": 172123,
+      "sha256": "13d8ff15a67c6bf0e6e305886e48778cb9875f4f349398783d2d595d6630c868"
     },
     {
       "path": "data/shares.json",

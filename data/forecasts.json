@@ -25,7 +25,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "1003",
@@ -53,7 +54,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "1020",
@@ -81,7 +83,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "1002",
@@ -109,7 +112,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "1001",
@@ -137,7 +141,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "1005",
@@ -165,7 +170,8 @@
     "status": "Open estimate. Goertzel leaves room for unforeseen obstacles and gives no specific benchmark for human-level AGI.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "1008",
@@ -193,7 +199,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "1012",
@@ -221,7 +228,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "1009",
@@ -249,7 +257,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "1011",
@@ -277,7 +286,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "1015",
@@ -305,7 +315,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "36",
@@ -344,7 +355,8 @@
         "label": "December update ↗"
       }
     ],
-    "related": []
+    "related": [],
+    "outcome": "under_review"
   },
   {
     "id": "45",
@@ -379,7 +391,8 @@
         "label": "NVIDIA comparison ↗"
       }
     ],
-    "related": []
+    "related": [],
+    "outcome": "under_review"
   },
   {
     "id": "18",
@@ -409,7 +422,8 @@
     "status": "No long-term comparison with an intern under the same supervision is recorded here.",
     "wrapped": true,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "under_review"
   },
   {
     "id": "26",
@@ -439,7 +453,8 @@
     "status": "A short generated scene cannot settle a claim about an entire coherent game.",
     "wrapped": true,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "under_review"
   },
   {
     "id": "9",
@@ -481,7 +496,8 @@
         "url": "https://x.com/sama/status/2107623610483720463",
         "label": "Read on X ↗"
       }
-    ]
+    ],
+    "outcome": "under_review"
   },
   {
     "id": "10",
@@ -515,7 +531,8 @@
         "label": "See the demonstration ↗"
       }
     ],
-    "related": []
+    "related": [],
+    "outcome": "under_review"
   },
   {
     "id": "1021",
@@ -543,7 +560,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "1006",
@@ -571,7 +589,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "1010",
@@ -599,7 +618,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "6",
@@ -634,11 +654,12 @@
         "label": "METR study"
       },
       {
-        "url": "https://intake.invalid/#Entry?i=27",
+        "url": "#Entry?i=27",
         "label": "Simulation"
       }
     ],
-    "related": []
+    "related": [],
+    "outcome": "under_review"
   },
   {
     "id": "34",
@@ -668,7 +689,8 @@
     "status": "This was a possibility. Singularity Hub has no independent assessment covering the full set of abilities.",
     "wrapped": true,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "under_review"
   },
   {
     "id": "33",
@@ -698,7 +720,8 @@
     "status": "Singularity Hub has no agreed date for the arrival of powerful AI or baseline for a century of research.",
     "wrapped": true,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "under_review"
   },
   {
     "id": "5",
@@ -727,7 +750,8 @@
     "status": "No common definition or performance test was specified.",
     "wrapped": true,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "under_review"
   },
   {
     "id": "55",
@@ -763,7 +787,8 @@
         "url": "https://x.com/elonmusk/status/2136330436267622853",
         "label": "Read on X ↗"
       }
-    ]
+    ],
+    "outcome": "under_review"
   },
   {
     "id": "1007",
@@ -791,7 +816,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "1014",
@@ -819,7 +845,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "1016",
@@ -847,7 +874,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "1019",
@@ -875,7 +903,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "70",
@@ -909,7 +938,8 @@
         "label": "Read the transcript · 1:10:01 ↗"
       }
     ],
-    "related": []
+    "related": [],
+    "outcome": "under_review"
   },
   {
     "id": "51",
@@ -938,7 +968,8 @@
     "status": "A preference test against recommendations from friends is still missing.",
     "wrapped": true,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "under_review"
   },
   {
     "id": "1013",
@@ -966,7 +997,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "1018",
@@ -994,7 +1026,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "1017",
@@ -1022,7 +1055,8 @@
     "status": "Unscored. Singularity Hub has not evaluated the outcome.",
     "wrapped": false,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "pending"
   },
   {
     "id": "17",
@@ -1052,7 +1086,8 @@
     "status": "The target year has not arrived. There is no agreed measure of the share of tasks that still require a custom model.",
     "wrapped": true,
     "evidence": [],
-    "related": []
+    "related": [],
+    "outcome": "under_review"
   },
   {
     "id": "2",
@@ -1091,6 +1126,7 @@
         "label": "Contract review"
       }
     ],
-    "related": []
+    "related": [],
+    "outcome": "under_review"
   }
 ]

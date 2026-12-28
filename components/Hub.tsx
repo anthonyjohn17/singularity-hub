@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import parse from 'html-react-parser';
 import Home, { Releases, Nominate } from './Home';
 import { useCollection } from '@/lib/backend';
+import { ReaderFeedback } from './ReaderFeedback';
 import more from '@/data/more.json';
 import { NotFound, Search } from './Common';
 const Knowledge = dynamic(() => import('./Knowledge'));
@@ -80,6 +81,7 @@ function Page({ route }: { route: string }) {
     case 'Person':
     case 'Contributor':
     case 'Conversation':
+    case 'Entry':
     case 'Record':
     case 'Debates':
     case 'Exchanges':
@@ -111,6 +113,7 @@ function Page({ route }: { route: string }) {
     case 'CatchUp':
     case 'Inbox':
       return <Reading route={route} />;
+    case 'Explore':
     case 'Search':
     case 'Timeline':
     case 'Share':
@@ -174,16 +177,6 @@ export default function Hub({ initialRoute = 'Home' }: { initialRoute?: string }
       const el = e.target as Element;
       if (!toggle.current?.contains(el) && !menu.current?.contains(el)) setOpen(false);
       if (el.closest('#morePanel a')) setOpen(false);
-      const button = el.closest('[data-reader-note]');
-      if (button) {
-        e.preventDefault();
-        location.hash =
-          'Feedback?' +
-          new URLSearchParams({
-            kind: button.getAttribute('data-reader-note') || 'suggestion',
-            record: previous === 'Account' ? '#Account' : ('#' + previous).slice(0, 500),
-          });
-      }
       if (el.closest('a')?.getAttribute('href') === location.hash) window.scrollTo(0, 0);
     };
     const key = (e: KeyboardEvent) => {
@@ -219,7 +212,15 @@ export default function Hub({ initialRoute = 'Home' }: { initialRoute?: string }
   }, [open]);
   return (
     <>
-      <div id="top" className={primary.has(page) ? '' : 'mini'}>
+      <div
+        id="top"
+        className={
+          primary.has(page) ||
+          (page === 'Library' && new URLSearchParams(route.split('?')[1]).get('view') === 'books')
+            ? ''
+            : 'mini'
+        }
+      >
         <header>
           <a className="brand" aria-label="Singularity Hub · Home" href="#Home">
             <svg viewBox="0 0 36 36" id="seal" aria-hidden="true">
@@ -250,13 +251,7 @@ export default function Hub({ initialRoute = 'Home' }: { initialRoute?: string }
               More <span aria-hidden="true">···</span>
             </button>
             <a href="#Inbox" className="bell45" aria-label="Notifications">
-              <svg
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                fill="none"
-                strokeWidth="1.8"
-                aria-hidden="true"
-              >
+              <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.8" aria-hidden="true">
                 <path d="M3 17h18l-2-4V9A7 7 0 005 9v4zM10 20q2 3 4 0" />
               </svg>
               {alerts.ids.includes('followed') ? <AlertCount /> : <sup id="bell45" hidden />}
@@ -280,26 +275,26 @@ export default function Hub({ initialRoute = 'Home' }: { initialRoute?: string }
           ))}
         </div>
         <section>
-          <Search mini />
+          <Search
+            mini
+            key={route}
+            initial={
+              ['Search', 'Explore'].includes(page)
+                ? new URLSearchParams(route.split('?')[1]).get('q') || ''
+                : ''
+            }
+          />
         </section>
       </div>
       <main id="out">
         <Page route={route} key={route} />
       </main>
-      <div id="readerFeedback">
-        <section className="feedbackHome" aria-label="Reader feedback">
-          <h2>Help improve Singularity Hub</h2>
-          <button data-reader-note="suggestion">Suggest an improvement</button>
-          <button className="reportLink" data-reader-note="correction">
-            Report an inaccuracy
-          </button>
-        </section>
-      </div>
+      <ReaderFeedback route={route} key={route} />
       <footer>
         {[
-          ['Privacy', 'Privacy'],
+          ['Privacy', 'Privacy choices'],
           ['Feedback', 'Contact us'],
-          ['Contribute', 'Support'],
+          ['Contribute', 'Support the Hub'],
           ['Removal', 'Request removal'],
           ['Terms', 'Terms'],
           ['Account', 'Account'],
@@ -308,7 +303,7 @@ export default function Hub({ initialRoute = 'Home' }: { initialRoute?: string }
           ['Home', 'Singularity Hub'],
           ['Method', 'Sources & method'],
         ].map(([to, label]) => (
-          <a href={'#' + to} key={label}>
+          <a id={to === 'Contribute' ? 'giveFooter' : undefined} href={'#' + to} key={label}>
             {label}
           </a>
         ))}

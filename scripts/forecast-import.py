@@ -41,8 +41,8 @@ with sync_playwright() as playwright:
             statusTitle:details.querySelector(':scope > b')?.textContent || '',
             status:details.querySelector(':scope > p')?.textContent || '',
             wrapped:details!==status,
-            evidence:Array.from(details.querySelectorAll(':scope > a'),a=>({url:a.href,label:a.textContent})),
-            related:Array.from(status.querySelectorAll('.evidence12'),el=>({title:el.querySelector('b').textContent,body:el.querySelector('p').textContent,url:el.querySelector('a').href,label:el.querySelector('a').textContent}))
+            evidence:Array.from(details.querySelectorAll(':scope > a'),a=>({url:attr(a,'href'),label:a.textContent})),
+            related:Array.from(status.querySelectorAll('.evidence12'),el=>({title:el.querySelector('b').textContent,body:el.querySelector('p').textContent,url:attr(el.querySelector('a'),'href'),label:el.querySelector('a').textContent}))
         }
     })""")
     brands=page.evaluate("""Object.fromEntries([...document.querySelectorAll('.dated .firm')].map(a=>[a.innerText||a.textContent,{klass:a.className,paths:Array.from(a.querySelectorAll('path')).map(p=>p.getAttribute('d'))}]))""")
@@ -51,8 +51,14 @@ with sync_playwright() as playwright:
 
 assert len(rows) and len(set(r['id'] for r in rows)) == len(rows)
 for record in rows:
+    for item in record['evidence'] + record['related']:
+        # Internal anchor links must stay relative to the published app.
+        if not item['url'].startswith(('https://', '#')) or 'intake.invalid' in item['url']:
+            raise ValueError(f"Unsupported evidence link for forecast {record['id']}")
     for key in ('test', 'status', 'dateNote', 'body'):
         record[key]=record[key].replace('The Archive', 'Singularity Hub').replace('the Archive', 'Singularity Hub').replace('the archive','Singularity Hub').replace('The archive','Singularity Hub').replace('Archive test · ', '')
+    # Match the catalog seed. An editorial readout marks a review, not a resolution.
+    record['outcome'] = 'under_review' if record['statusTitle'] else 'pending'
     assert record['source'].startswith('https://')
 for filename, data in [('forecasts',rows), ('forecasts-options',dict(filters=filters,brands=brands))]:
     (out/f'{filename}.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')

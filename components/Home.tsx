@@ -1,10 +1,10 @@
 'use client';
-import { useState } from 'react';
+import { Nominate } from './Nominations';
 import { CTA, date, face, Firm, leaders, logo, person, Pic, Search } from './Common';
 import books from '@/data/books.json';
 import releases from '@/data/releases.json';
 import { ForecastCard } from './Forecasts';
-import { client, usePublished } from '@/lib/backend';
+import { usePublished } from '@/lib/backend';
 const companies = ['NVIDIA', 'xAI', 'Anthropic', 'OpenAI', 'Google DeepMind', 'Anthropic · May 2026'];
 const ideas = [
   ['The Gentle Singularity', 'gentle-singularity', 3],
@@ -40,7 +40,7 @@ export function ReleaseItem({ row }: { row: string[] }) {
 function ReleaseCTA() {
   return (
     <div className="releaseSignup">
-      <span>Follow AI releases through the Hub’s posts and interviews.</span>
+      <span>Keep up with AI releases through the Hub’s posts and interviews.</span>
       <a href="#Updates">Subscribe for free →</a>
     </div>
   );
@@ -78,89 +78,7 @@ export function Releases({ company }: { company: string }) {
     </div>
   );
 }
-export function Nominate({
-  standalone = false,
-  initialName = '',
-}: {
-  standalone?: boolean;
-  initialName?: string;
-}) {
-  const [message, set] = useState(''),
-    [name, enter] = useState(initialName);
-  return (
-    <div className={standalone ? 'story request12' : 'invite16'}>
-      {standalone ? (
-        <>
-          <h2>Who should we add next?</h2>
-          <p>Nominate an AI thinker for the directory.</p>
-        </>
-      ) : (
-        <>
-          <div className="label16">Reader nominations</div>
-          <h3>Who should we add next?</h3>
-          <label className="portraits74" htmlFor="nominee74" aria-label="Suggest someone">
-            {leaders.map((l, i) => (
-              <span
-                key={l}
-                aria-hidden
-                style={{ backgroundPosition: (i % 3) * 50 + '% ' + (i > 2 ? 100 : 0) + '%' }}
-              />
-            ))}
-          </label>
-        </>
-      )}
-      <form
-        id="nominate12"
-        onSubmit={async (e) => {
-          e.preventDefault();
-          if (!name.trim()) return;
-          if (process.env.NEXT_PUBLIC_HUB_APP_URL) {
-            window.location.assign(
-              process.env.NEXT_PUBLIC_HUB_APP_URL +
-                '/#Request?' +
-                new URLSearchParams({ name: name.trim() }),
-            );
-            return;
-          }
-          try {
-            if (!client) throw Error();
-            const { error } = await client
-              .from('hub_feedback')
-              .insert({ kind: 'nomination', message: name.trim() });
-            if (error) throw error;
-            set('Nomination sent for review.');
-            enter('');
-          } catch {
-            set('Could not submit. Please try again later.');
-          }
-        }}
-      >
-        <input
-          id="nominee74"
-          required
-          maxLength={70}
-          aria-label="Person’s name"
-          value={name}
-          onChange={(e) => enter(e.target.value)}
-          placeholder="Who do you have in mind?"
-          autoComplete="off"
-        />
-        <button className="mainAction">
-          {process.env.NEXT_PUBLIC_HUB_APP_URL ? 'Continue nomination →' : 'Nominate'}
-        </button>
-      </form>
-      <p className="note">Nominations are reviewed before publication.</p>
-      <div role="status" id="voteMessage12">
-        {message}
-      </div>
-      {!standalone && (
-        <a className="more16" href="#Request">
-          See all nominations →
-        </a>
-      )}
-    </div>
-  );
-}
+export { Nominate };
 function Highlights({
   title,
   link,
@@ -200,10 +118,9 @@ export default function Home() {
   return (
     <div className="landing15">
       <div className="home">
-        <h1>Singularity Hub</h1>
+        <h1>Singularity <span>Hub</span></h1>
         <p>
-          Keep up with what’s happening in AI today and explore the ideas, interviews and forecasts behind
-          it.
+          Keep up with what’s happening in AI today and explore the ideas, interviews and forecasts behind it.
         </p>
         <Search />
         <div className="faces">
@@ -286,6 +203,7 @@ export default function Home() {
           On X →
         </a>
         <button
+          data-start20=""
           className="foot21"
           onClick={() => document.getElementById('latestReleases')?.scrollIntoView({ behavior: 'smooth' })}
         >

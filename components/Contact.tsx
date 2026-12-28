@@ -66,8 +66,8 @@ export default function Contact({ route }: { route: string }) {
             <h3>Contributions</h3>
             <p>
               Submit material you have the right to share. Include a source and date for factual claims.
-              Editors can review, correct or remove submissions. Contact the team if a record needs
-              correction or removal.
+              Editors can review, correct or remove submissions. Contact the team if a record needs correction
+              or removal.
             </p>
           </>
         ) : (
@@ -144,12 +144,19 @@ export default function Contact({ route }: { route: string }) {
                     interviews
                   </label>
                   <label>
-                    <input type="checkbox" name="topics" value="collections" defaultChecked /> New people
-                    and collections
+                    <input type="checkbox" name="topics" value="collections" defaultChecked /> New people and
+                    collections
                   </label>
                 </>
               )}
-              <button disabled={busy}>{kind === 'subscription' ? 'Subscribe' : 'Unsubscribe'}</button>
+              <button className="go51" disabled={busy}>
+                {kind === 'subscription' ? 'Subscribe for free' : 'Unsubscribe'}
+              </button>
+              {kind === 'subscription' && (
+                <small>
+                  Singularity Hub records your choices. Email delivery is pending. Unsubscribe at any time.
+                </small>
+              )}
             </form>
           )}
           <p role="status">{message}</p>

@@ -8,7 +8,7 @@ type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 const sections =
-  'Home People Ideas Library Timeline Forecasts Listen Releases Today Research Archive Method Studio Account Saved CatchUp Updates Collections Inbox Lines Feedback Search Edition Editions Request Terms Privacy Contribute Watch Episode Predict Readers Book Discussion Unsubscribe Support'.split(
+  'Home People Ideas Library Timeline Forecasts Entry Explore Conversation Record Discussions Exchanges Debate Debates Contributor Topic ReaderPrediction Removal Share Video Collection Listen Releases Today Research Archive Method Studio Account Saved CatchUp Updates Collections Inbox Lines Feedback Search Edition Editions Request Terms Privacy Contribute Watch Episode Predict Readers Book Discussion Unsubscribe Support'.split(
     ' ',
   );
 

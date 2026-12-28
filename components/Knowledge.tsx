@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  Fragment,
   useEffect,
   useRef,
   useState,
@@ -10,6 +11,7 @@ import {
   type ReactNode,
 } from 'react';
 import parse from 'html-react-parser';
+import permalinks from '../data/permalinks.json';
 import peopleSeed from '../data/knowledge-people.json';
 import discussionSeed from '../data/knowledge-discussions.json';
 import recordSeed from '../data/knowledge-records.json';
@@ -23,7 +25,6 @@ import companySeed from '../data/knowledge-companies.json';
 import exchanges from '../data/knowledge-exchanges.json';
 import galleries from '../data/knowledge-gallery.json';
 import quotes from '../data/lines.json';
-import notes from '../data/notes.json';
 import releases from '../data/releases.json';
 import books from '../data/books.json';
 import episodes from '../data/episodes.json';
@@ -32,6 +33,7 @@ const { companies, aliases, publishers } = companySeed;
 import { configured, readLocal, writeLocal, useCollection, useVote, usePublished } from '../lib/backend';
 import { Folio, download, useShareLink } from './KnowledgeFolio';
 import { Firm } from './Common';
+import { Affiliation, Invitation, NoteRow, entries as notes, sourceVideo } from './Library';
 import { ForecastCard } from './Forecasts';
 import './knowledge.css';
 
@@ -102,7 +104,14 @@ const records = recordSeed.items as unknown as Entry[];
 const items = new Map(records.map((row) => [row.id, row]));
 const links = recordSeed.lists as Record<string, string[]>;
 const { threads, exchangeStart, legacyStart } = discussionSeed;
-const featured = ['Jensen Huang', 'Dario Amodei', 'Sam Altman', 'Demis Hassabis', 'Andrej Karpathy', 'Elon Musk'];
+const featured = [
+  'Jensen Huang',
+  'Dario Amodei',
+  'Sam Altman',
+  'Demis Hassabis',
+  'Andrej Karpathy',
+  'Elon Musk',
+];
 const speakers = (name: string) => threads.filter((t) => t.speakers.includes(name));
 const profile = (name: string, section?: string) =>
   routeFor('Person', { person: name, ...(section ? { section } : {}) });
@@ -259,7 +268,9 @@ function Directory({ section }: { section: string }) {
       </div>
       {entries
         .filter((entry) =>
-          words.every((w) => (entry.title + ' ' + entry.summary + ' ' + entry.topic).toLowerCase().includes(w)),
+          words.every((w) =>
+            (entry.title + ' ' + entry.summary + ' ' + entry.topic).toLowerCase().includes(w),
+          ),
         )
         .map((entry) => (
           <a className="folioPerson" key={entry.slug} href={'#Edition/' + entry.slug}>
@@ -311,8 +322,14 @@ function Directory({ section }: { section: string }) {
   );
 }
 
+// The profile index groups records by person. Keep the original editorial
+// order from the public record index when several moves share a source date.
+const editorialOrder = new Map(Object.keys(permalinks).map((path, index) => [path, index]));
+const sourceOrder = (row: Entry) => editorialOrder.get('/entries/' + row.id) ?? Number.MAX_SAFE_INTEGER;
+const moves = records
+  .filter((row) => row.event)
+  .sort((a, b) => b.date.localeCompare(a.date) || sourceOrder(a) - sourceOrder(b));
 function Moves() {
-  const moves = records.filter((r) => r.event).sort((a, b) => b.date.localeCompare(a.date));
   return (
     <div className="desk45 edReview">
       <h1>Departures &amp; moves</h1>
@@ -467,10 +484,10 @@ function Biography({ person }: { person: Person }) {
         {current.length ? 'Current' : expired ? 'Current role needs an update' : 'Current role unconfirmed'}
       </b>
       {[...byTeam].map(([org, titles], idx) => (
-        <span key={org}>
+        <Fragment key={org}>
           {idx > 0 && <br />}
           {titles.join(' · ')} · {org}
-        </span>
+        </Fragment>
       ))}
       {!current.length && detail && [detail + last[0], last[1]].filter(Boolean).join(' · ')}
     </div>
@@ -497,7 +514,8 @@ function Career({ person }: { person: Person }) {
           <Logo org={org} />
           <span className="pathCopy">
             <span className="pathDate">
-              <b>{states[state]}</b> · {date || (state === 'current' ? 'Start date unknown' : 'Dates unknown')}
+              <b>{states[state]}</b> ·{' '}
+              {date || (state === 'current' ? 'Start date unknown' : 'Dates unknown')}
             </span>
             <strong>{org}</strong>
             <span className="pathRole">{role}</span>
@@ -613,8 +631,9 @@ function Career({ person }: { person: Person }) {
 function Timecode({ seconds }: { seconds: number }) {
   return (
     <>
-      {Math.floor(seconds / 3600) ? Math.floor(seconds / 3600) + ':' : ''}
-      {String(Math.floor(seconds / 60) % 60).padStart(2, '0')}:{String(Math.floor(seconds % 60)).padStart(2, '0')}
+      {Math.floor(seconds / 3600) ? String(Math.floor(seconds / 3600)).padStart(2, '0') + ':' : ''}
+      {String(Math.floor(seconds / 60) % 60).padStart(2, '0')}:
+      {String(Math.floor(seconds % 60)).padStart(2, '0')}
     </>
   );
 }
@@ -650,7 +669,86 @@ function entryKind(row: Entry) {
   if (row.tags.includes('Ideas')) return 'Idea';
   return row.kind === 'Update' ? 'News' : 'Writing';
 }
-function EntryCard({ row, section = '', reply }: { row: Entry; section?: string; reply?: Reply }) {
+const broadTopics = new Set([
+  'Oversight',
+  'Work',
+  'Risk',
+  'Practice',
+  'Industry update',
+  'Limits',
+  'Training',
+  'Resignation',
+  'Departure',
+  'Arrival',
+  'Dismissal',
+  'Adoption',
+  'Timelines',
+  'Acceleration',
+  'Earlier departure revisited',
+]);
+
+function PostContext({ reply }: { reply: Reply }) {
+  const authors: Record<string, string> = {
+    DavidSacks: 'David Sacks',
+    METR_Evals: 'METR',
+    RichardHanania: 'Richard Hanania',
+    DanielZambrini: 'Daniel Zambrini',
+    BradSmi: 'Brad Smith',
+    DKokotajlo: 'Daniel Kokotajlo',
+    GuthmannR: 'Rafael R. Guthmann',
+    bot: 'Grok Bot',
+    ajeya_cotra: 'Ajeya Cotra',
+    EricSteinb: 'Eric Steinberger',
+    mehdirhasan: 'Mehdi Hasan',
+  };
+  const [question, opening, response] = reply.exchange || [];
+  const voice = (href: string, label: string, text: string) => (
+    <div className="voiceText">
+      <Source href={href}>
+        {label}
+        <span aria-hidden="true">↗</span>
+      </Source>
+      <p>{text}</p>
+    </div>
+  );
+  return (
+    <div className="conversation">
+      <Source className="edRef" href={reply.parent}>
+        {reply.relation} @{reply.handle} ↗
+      </Source>
+      {question && (
+        <details>
+          <summary>Read both sides</summary>
+          <article className="dialogueEntry">
+            <div className="dialogueDate">
+              {when(reply.date)}
+              <span> · </span>
+              {reply.relation === 'Reply to' ? 'Direct reply' : 'Quote post'}
+            </div>
+            <h2>{question}</h2>
+            <div className="voicePair">
+              {voice(reply.parent, authors[reply.handle] || '@' + reply.handle, opening)}
+              {voice(reply.source, reply.name, response)}
+            </div>
+            <a className="dialogueProfile" href={profile(reply.name)}>
+              <Face name={reply.name} />
+              <span>More from {reply.name} →</span>
+            </a>
+          </article>
+        </details>
+      )}
+    </div>
+  );
+}
+function EntryCard({
+  row,
+  section = '',
+  reply = row.name ? names.get(row.name)?.replies[row.id] : undefined,
+}: {
+  row: Entry;
+  section?: string;
+  reply?: Reply;
+}) {
   if (row.forecast != null && ['Latest', 'Predictions'].includes(section))
     return (
       <div className="profileForecast" data-entry={row.id}>
@@ -667,15 +765,20 @@ function EntryCard({ row, section = '', reply }: { row: Entry; section?: string;
       ? '@' + row.source!.split('/')[3]
       : row.type);
   let title = row.label?.title || row.topic || row.type;
+  if (row.id.startsWith('work/') && row.format !== 'Announcement')
+    title = title.replaceAll('$', '').replaceAll('\\pi_{0.5}', 'π0.5').replaceAll('\\pi_0', 'π0');
   let text = row.label?.summary || row.body;
+  const showText =
+    row.kind !== 'Source' ||
+    !!row.authors?.length ||
+    row.id.startsWith('work/') ||
+    (row.id.startsWith('coverage/') && !/-time-\d{4}$/.test(row.id));
   if (
     !row.label?.title &&
     text &&
     title !== text &&
     row.kind !== 'Source' &&
-    /^(On X · |Industry update|Agents|Safety|Work|Research|Predictions|Policy|AI and society|Scaling|Economics|Education|Public policy|Robotics|AI capabilities|Progress|AI safety)/.test(
-      title,
-    )
+    (broadTopics.has(title) || title.startsWith('On X · '))
   ) {
     pub = [pub, title.replace(/^On X · /, '')].filter(Boolean).join(' · ');
     const parts = text.match(/^(.{32,150}?[.!?]) (.+)$/);
@@ -688,10 +791,10 @@ function EntryCard({ row, section = '', reply }: { row: Entry; section?: string;
     ? 'Watch interview'
     : row.book
       ? 'Open book'
-      : isPost
-        ? 'View post'
+      : isPost && !local
+        ? 'View post on X'
         : local
-          ? 'Open entry'
+          ? 'Open in Hub'
           : 'Read original';
   return (
     <article className={'edRow' + (row.video ? ' edFilm' : '')} data-entry={row.id}>
@@ -718,23 +821,14 @@ function EntryCard({ row, section = '', reply }: { row: Entry; section?: string;
           <Source href={href}>{title}</Source>
         </h2>
         {!!row.authors?.length && <AuthorLine authors={row.authors} />}
-        {text && title !== text && <p>{text}</p>}
+        {showText && text && title !== text && <p>{text}</p>}
         {row.test && (
           <p>
-            <b>Test</b> · {row.test}
+            <strong>What to check</strong> {row.test}
           </p>
         )}
-        {reply && (
-          <details className="criteria">
-            <summary>{row.postLabel || reply.relation + ' · @' + reply.handle}</summary>
-            {reply.exchange?.map((line, i) => (
-              <p key={i}>{line}</p>
-            ))}
-            <Source className="edRef" href={reply.parent}>
-              {reply.relation} · @{reply.handle} ↗
-            </Source>
-          </details>
-        )}
+        {row.postLabel && <div className="postReason">{row.postLabel}</div>}
+        {reply && <PostContext reply={reply} />}
         <div className="edActions">
           {full ? (
             <>
@@ -795,6 +889,47 @@ function MoreFrom({ name, archive = false }: { name: string; archive?: boolean }
   const listen = routeFor('Listen', { person: name });
   const discussion = speakers(name).find((t) => t.id >= legacyStart && t.id < exchangeStart);
   const exchanges = speakers(name).filter((t) => t.id >= exchangeStart);
+  const spotlight = discussion ? (
+    <div className="spot">
+      <span className="pair">
+        {discussion.speakers.map((speaker) => (
+          <Face key={speaker} name={speaker} />
+        ))}
+      </span>
+      <a href={'#Debates?i=' + (discussion.id - legacyStart)}>
+        <small>
+          <svg
+            className="symbol sDebate"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M3 8h17l-4-4M21 16H4l4 4" />
+          </svg>{' '}
+          {discussion.subject}
+        </small>
+        <strong>{discussion.title}</strong>
+      </a>
+      <a className="src" href="#People?section=Discussions">
+        All discussions
+      </a>
+    </div>
+  ) : (
+    <div className="spot">
+      <Face name={name} />
+      <Face name="Sam Altman" />
+      <a href="#Exchanges?i=0">
+        <small>On X · Musk and Altman</small>
+        <strong>How restrictive should ChatGPT be?</strong>
+      </a>
+    </div>
+  );
   return (
     <>
       <div className="post9 cta11">
@@ -806,6 +941,11 @@ function MoreFrom({ name, archive = false }: { name: string; archive?: boolean }
         </div>
         <a href="#Updates">Subscribe →</a>
       </div>
+      {archive && name === 'Dario Amodei' && (
+        <a className="mainAction" href={routeFor('Library', { view: 'writing', person: name })}>
+          All seven essays &amp; posts →
+        </a>
+      )}
       <div className="watchHome">
         <a className="solid" href={listen}>
           Browse {videos.length} videos
@@ -834,20 +974,7 @@ function MoreFrom({ name, archive = false }: { name: string; archive?: boolean }
           </a>
         )}
       </div>
-      {archive && discussion && (
-        <div className="spot">
-          <span className="pair">
-            <Face name={name} />
-          </span>
-          <a href={'#Debates?i=' + (discussion.id - legacyStart)}>
-            <small>{discussion.label}</small>
-            <strong>{discussion.title}</strong>
-          </a>
-          <a className="src" href="#People?section=Discussions">
-            All discussions
-          </a>
-        </div>
-      )}
+      {archive && spotlight}
       {archive ? (
         <div className="columns">
           <div className="block signature">
@@ -889,20 +1016,7 @@ function MoreFrom({ name, archive = false }: { name: string; archive?: boolean }
       ) : (
         <VideoBlock name={name} />
       )}
-      {!archive && discussion && (
-        <div className="spot">
-          <span className="pair">
-            <Face name={name} />
-          </span>
-          <a href={'#Debates?i=' + (discussion.id - legacyStart)}>
-            <small>{discussion.label}</small>
-            <strong>{discussion.title}</strong>
-          </a>
-          <a className="src" href="#People?section=Discussions">
-            All discussions
-          </a>
-        </div>
-      )}
+      {!archive && spotlight}
     </>
   );
 }
@@ -995,7 +1109,10 @@ function Profile({ person, section }: { person: Person; section: string }) {
     if (tab === 'Archive')
       return row.id.startsWith('/notes/') || row.id.startsWith('/lines/') || row.id.startsWith('/sources/');
     if (tab === 'Works') return !!row.category;
-    if (tab === 'Discussions' && (person.replies[row.id] || ['Exchange on X', 'Discussion'].includes(row.type)))
+    if (
+      tab === 'Discussions' &&
+      (person.replies[row.id] || ['Exchange on X', 'Discussion'].includes(row.type))
+    )
       return true;
     return row.tags.includes(tab);
   };
@@ -1005,7 +1122,9 @@ function Profile({ person, section }: { person: Person; section: string }) {
     (row) =>
       overview &&
       row.tags.includes('Posts') &&
-      !person.replies[row.id] &&
+      !row.event &&
+      !person.replies[row.id]?.exchange &&
+      row.type !== 'Exchange on X' &&
       !person.views.some(([, id]) => id === row.id),
   );
   const discussions = speakers(name);
@@ -1041,10 +1160,15 @@ function Profile({ person, section }: { person: Person; section: string }) {
               <aside className="stance" key={id}>
                 <small>Point of view · {when(row.date)}</small>
                 <h2>{title}</h2>
-                <p>{row.body}</p>
-                <Source className="edRef" href={row.source || row.href}>
+                <p>
+                  {name === 'Jensen Huang'
+                    ? 'Huang cites rising radiologist employment alongside increased automation of image analysis. This example alone cannot establish how automation affects hiring.'
+                    : person.replies[id]?.exchange?.[2] || row.body}
+                </p>
+                <Source className="edRef" href={row.watch || row.source || row.href}>
                   Source ↗
                 </Source>
+                {person.replies[id] && <PostContext reply={person.replies[id]} />}
               </aside>
             );
           })}
@@ -1074,16 +1198,12 @@ function Profile({ person, section }: { person: Person; section: string }) {
       {section === 'Archive' && <h2>Archive notes</h2>}
       {visible.filter((row) => !supporting.includes(row)).map(renderRow)}
       {!!supporting.length && (
-        <details className="criteria">
+        <details className="criteria" open={supporting.length === visible.length}>
           <summary>Supporting posts ({supporting.length})</summary>
           {supporting.map(renderRow)}
         </details>
       )}
-      {!visible.length && (
-        <p>
-          No entries here yet. <a href={profile(name)}>Back to overview →</a>
-        </p>
-      )}
+      {!visible.length && <p>No published entries in this section.</p>}
       {original && overview && <MoreFrom name={name} />}
     </div>
   );
@@ -1211,7 +1331,10 @@ function Toggle({
           >
             <path className="iaGlass" d="M9 16c0-2.8-3-3.6-3-7a6 6 0 0 1 12 0c0 3.4-3 4.2-3 7Z" />
             <path d="M9.5 19h5M11 22h2" />
-            <path className="iaRays" d="M1 9h2m18 0h2M3 2l1.5 1.5M21 2l-1.5 1.5M3 16l1.5-1.5M21 16l-1.5-1.5" />
+            <path
+              className="iaRays"
+              d="M1 9h2m18 0h2M3 2l1.5 1.5M21 2l-1.5 1.5M3 16l1.5-1.5M21 16l-1.5-1.5"
+            />
           </svg>
           <span>{label}</span>
         </>
@@ -1224,7 +1347,9 @@ function Toggle({
   );
 }
 function FollowQuestion() {
-  return <Toggle kind="follow" href={threadLink(2)} label="Follow question" activeLabel="Following question" />;
+  return (
+    <Toggle kind="follow" href={threadLink(2)} label="Follow question" activeLabel="Following question" />
+  );
 }
 type Position = { date: string; text: string };
 function Question({ thread }: { thread: Thread }) {
@@ -1269,16 +1394,18 @@ function Question({ thread }: { thread: Thread }) {
         <summary>My position{position ? ' · ' + position : ''}</summary>
         <p>What do you expect as companies automate more tasks?</p>
         <div className="iaTools">
-          {['Fewer jobs', 'Different responsibilities', 'It depends on the field', 'Undecided'].map((value) => (
-            <button
-              key={value}
-              data-ia="position"
-              aria-pressed={value === position}
-              onClick={() => choose(value)}
-            >
-              {value}
-            </button>
-          ))}
+          {['Fewer jobs', 'Different responsibilities', 'It depends on the field', 'Undecided'].map(
+            (value) => (
+              <button
+                key={value}
+                data-ia="position"
+                aria-pressed={value === position}
+                onClick={() => choose(value)}
+              >
+                {value}
+              </button>
+            ),
+          )}
         </div>
         <div className="iaLocal" role="status">
           {error || 'Positions stay on this device.'}
@@ -1300,9 +1427,10 @@ function Conversation({ thread, point }: { thread: Thread; point: string | null 
     .filter(
       (t) =>
         t.id !== thread.id &&
+        t.id !== 19 &&
         (t.subject === thread.subject || t.speakers.some((s) => thread.speakers.includes(s))),
     )
-    .slice(0, 3);
+    .slice(0, 4);
   return (
     <div className="edReview depth argumentPage">
       <a className="edBack" href="#People?section=Discussions">
@@ -1349,6 +1477,11 @@ function Conversation({ thread, point }: { thread: Thread; point: string | null 
           </li>
         ))}
       </ol>
+      {thread.id >= exchangeStart && (
+        <a className="src" href={'#Exchanges?i=' + ((thread.id - exchangeStart + 1) % exchanges.length)}>
+          Next exchange →
+        </a>
+      )}
       {!!related.length && (
         <div className="hub44">
           <h2>Related discussions</h2>
@@ -1460,8 +1593,8 @@ function Poll({ idea, expanded = false }: { idea: Idea; expanded?: boolean }) {
           </>
         ) : (
           <div className="iaLocal">
-            {local ? 'Vote on this device or sign in to sync. ' : ''}Vote to see results. Only totals are shown to
-            other readers.
+            {local ? 'Vote on this device or sign in to sync. ' : ''}Vote to see results. Only totals are
+            shown to other readers.
           </div>
         )}
       </div>
@@ -1527,7 +1660,12 @@ function IdeaNote({ idea, single = false, vote = false }: { idea: Idea; single?:
         )}
         {single && (
           <div className="iaTools">
-            <Toggle kind="follow" href={topicLink(subject)} label="Follow topic" activeLabel="Following topic" />
+            <Toggle
+              kind="follow"
+              href={topicLink(subject)}
+              label="Follow topic"
+              activeLabel="Following topic"
+            />
             <a href={topicLink(subject)}>More in {subject} →</a>
           </div>
         )}
@@ -1659,19 +1797,28 @@ function IdeaFeed({ params, view }: { params: URLSearchParams; view: string }) {
   const rows = single
     ? [single]
     : ideaSeed.filter((row) =>
-        vote ? row.question : topic ? row.subject === topic : top ? think.ids.includes(ideaLink(row.id)) : true,
+        vote
+          ? row.question
+          : topic
+            ? row.subject === topic
+            : top
+              ? think.ids.includes(ideaLink(row.id))
+              : true,
       );
   const page = Math.max(
     1,
     Math.min(Math.ceil(rows.length / 12), Number.parseInt(params.get('page') || '1', 10) || 1),
   );
-  const jump = (index: number) => routeFor('Ideas', { view, ...(topic ? { topic } : {}), page: String(index) });
+  const jump = (index: number) =>
+    routeFor('Ideas', { view, ...(topic ? { topic } : {}), page: String(index) });
   if (view === 'topics' && !topic) return <IdeaGroups />;
   if (top && !rows.length)
     return (
       <>
         <p className="ideaInfo">
-          {think.loading ? 'Loading reader reactions…' : 'Ideas appear here when you select the lightbulb.'}
+          {think.loading
+            ? 'Loading reader reactions…'
+            : 'Ideas appear here when readers select the lightbulb.'}
         </p>
         <a className="src" href="#Ideas">
           Browse latest ideas →
@@ -1807,7 +1954,8 @@ function SavedIdeas() {
   const follows = groups.filter((g) => follow.ids.includes(topicLink(g.subject)));
   const question = follow.ids.includes(threadLink(2));
   const hasItems =
-    favourites.length + signatures.length + thoughts.length + follows.length + positions.length > 0 || question;
+    favourites.length + signatures.length + thoughts.length + follows.length + positions.length > 0 ||
+    question;
   const shelf = (ideas: Idea[]) =>
     ideas.map((idea) => (
       <div className="iaShelf" key={idea.id}>
@@ -1932,6 +2080,26 @@ function ShareIdea({ concept }: { concept: Concept }) {
     </button>
   );
 }
+function EssayPassage({ jobs = false }: { jobs?: boolean }) {
+  const anchor = jobs ? 'The labor required to support this buildout' : 'At the foundation is energy';
+  return (
+    <div className="passGuide">
+      <small>NVIDIA BLOG &nbsp; / &nbsp; AI AS INFRASTRUCTURE</small>
+      <h3>{jobs ? 'Who builds the data center?' : 'Why does Huang start with energy?'}</h3>
+      <Source
+        className="mainAction"
+        href={guides['five-layers'].primary + '#:~:text=' + encodeURIComponent(anchor)}
+      >
+        {jobs ? 'Read the passage on jobs ↗' : 'Read the energy passage ↗'}
+      </Source>
+      <p>
+        {jobs
+          ? 'Just after listing the five layers, Huang names trades involved in construction. He then turns to radiology to distinguish an individual task from the purpose of a profession.'
+          : 'In the opening paragraph under Energy, Huang connects every generated token to a physical demand for electricity and cooling.'}
+      </p>
+    </div>
+  );
+}
 function StackStory({ concept, guide }: { concept: Concept; guide: Guide }) {
   const [level, setLevel] = useState(-1);
   return (
@@ -2009,31 +2177,8 @@ function StackStory({ concept, guide }: { concept: Concept; guide: Guide }) {
           <i>AI as Infrastructure</i>.
         </p>
         <div className="pair8">
-          <div className="passGuide">
-            <small>NVIDIA BLOG &nbsp; / &nbsp; AI AS INFRASTRUCTURE</small>
-            <h3>Why does Huang start with energy?</h3>
-            <Source className="mainAction" href={guide.primary + '#:~:text=At%20the%20foundation%20is%20energy'}>
-              Read the energy passage ↗
-            </Source>
-            <p>
-              In the opening paragraph under Energy, Huang connects every generated token to a physical demand for
-              electricity and cooling.
-            </p>
-          </div>
-          <div className="passGuide">
-            <small>NVIDIA BLOG &nbsp; / &nbsp; AI AS INFRASTRUCTURE</small>
-            <h3>Who builds the data center?</h3>
-            <Source
-              className="mainAction"
-              href={guide.primary + '#:~:text=The%20labor%20required%20to%20support%20this%20buildout'}
-            >
-              Read the passage on jobs ↗
-            </Source>
-            <p>
-              Just after listing the five layers, Huang names trades involved in construction. He then turns to
-              radiology to distinguish an individual task from the purpose of a profession.
-            </p>
-          </div>
+          <EssayPassage />
+          <EssayPassage jobs />
         </div>
       </div>
       <div className="behind">
@@ -2041,15 +2186,15 @@ function StackStory({ concept, guide }: { concept: Concept; guide: Guide }) {
           <span className="figLabel">THE EVIDENCE</span>
           <h3>What did Huang say?</h3>
           <p>
-            In the section on infrastructure, Huang lists all five layers in this order. The World Economic Forum
-            published its Davos clip on February 9, a month before the essay. Both records feature the same
-            speaker.
+            In the section on infrastructure, Huang lists all five layers in this order. The World Economic
+            Forum published its Davos clip on February 9, a month before the essay. Both records feature the
+            same speaker.
           </p>
           <div className="reviewBox">
             <b>Source check</b>
             <p>
-              Excerpt matched to the NVIDIA essay. We joined two lines for readability. The diagram and driving
-              example are our interpretation.
+              Excerpt matched to the NVIDIA essay. We joined two lines for readability. The diagram and
+              driving example are our interpretation.
             </p>
             <p>Human review pending · Excluded from MCP</p>
             <a className="src" href="#Method">
@@ -2206,7 +2351,11 @@ function ConceptDetail({ concept }: { concept: Concept }) {
           SINGULARITY HUB &nbsp; / &nbsp; {String(concepts.indexOf(concept) + 1).padStart(2, '0')}
         </span>
       </div>
-      {cake ? <StackStory concept={concept} guide={guide} /> : <SourceStory concept={concept} guide={guide} />}
+      {cake ? (
+        <StackStory concept={concept} guide={guide} />
+      ) : (
+        <SourceStory concept={concept} guide={guide} />
+      )}
       {cake ? (
         bottom
       ) : (
@@ -2240,15 +2389,17 @@ function View({ route }: { route: string }) {
     return concept ? <ConceptDetail concept={concept} /> : <Missing />;
   }
   if (page === 'Saved') return <SavedIdeas />;
+  if (page === 'Entry') return <SourceEntry index={params.get('i')} />;
   if (page === 'Person' && person && section === 'Archive' && featured.includes(person.name))
     return <PersonalGallery person={person} />;
-  if (page === 'Person') return person ? <Profile person={person} section={section || 'Latest'} /> : <Missing />;
+  if (page === 'Person')
+    return person ? <Profile person={person} section={section || 'Latest'} /> : <Missing />;
   if (page === 'Record') {
     const row = items.get(id);
     return row ? (
-      <div className="edReview depth">
+      <div className="edReview story">
         <a className="edBack" href={row.name ? profile(row.name) : '#People'}>
-          ← {row.name || 'All people'}
+          {row.name || 'All people'}
         </a>
         <EntryCard row={row} section="Latest" />
       </div>
@@ -2270,7 +2421,9 @@ function View({ route }: { route: string }) {
   if (page === 'Topic')
     return (
       <Ideas
-        params={new URLSearchParams({ view: 'topics', topic: params.get('topic') || params.get('name') || id })}
+        params={
+          new URLSearchParams({ view: 'topics', topic: params.get('topic') || params.get('name') || id })
+        }
       />
     );
   if (['Conversation', 'Exchanges', 'Debates'].includes(page)) {
@@ -2302,6 +2455,7 @@ export default function Knowledge({ route }: { route: string }) {
         </p>
       )}
       <CTA request={request} />
+      {route.startsWith('Idea?') && <Invitation />}
     </Reader.Provider>
   );
 }
@@ -2522,7 +2676,11 @@ function CompanyBody({
         {families.length > 1 && (
           <nav className="scopeLinks" aria-label="Model families">
             {['', ...families].map((f) => (
-              <a key={f} href={companyURL(name, f || 'Models')} aria-current={family === f ? 'page' : undefined}>
+              <a
+                key={f}
+                href={companyURL(name, f || 'Models')}
+                aria-current={family === f ? 'page' : undefined}
+              >
                 {f || 'All models'}
               </a>
             ))}
@@ -2684,7 +2842,15 @@ function Keep({ href }: { href: string }) {
     </button>
   );
 }
-function Quote({ item }: { item: (typeof quotes)[number] }) {
+function Quote({ item, standalone = false }: { item: (typeof quotes)[number]; standalone?: boolean }) {
+  const video = sourceVideo(item.url);
+  const highlight = [
+    'gradual-change',
+    'learning-how-to-learn',
+    'ai-and-children',
+    'software-verification',
+    'more-ai',
+  ].includes(item.path.slice(7));
   const href = routeFor('Share', { item: item.path });
   const { copy, status } = useShareLink(href);
   const isPost = item.url.startsWith('https://x.com/');
@@ -2699,10 +2865,22 @@ function Quote({ item }: { item: (typeof quotes)[number] }) {
           <div className="who">
             <a href={person}>{item.name}</a>
             <time>{when(item.date)}</time>
+            <Affiliation name={item.name} day={item.date} id={video?.id} />
           </div>
         </div>
-        <span className="origin">Source · {isPost ? 'On X' : item.source}</span>
-        <div className="words">{item.body}</div>
+        <span className="origin">
+          {video ? 'Video source' : 'Source'} · {isPost ? 'On X' : item.source.split(' · ')[0]}
+          {video && item.url.includes('&t=')
+            ? ' · ' + new Date(video.t * 1000).toISOString().slice(11, 19)
+            : ''}
+        </span>
+        {standalone ? (
+          <div className="words">{item.body}</div>
+        ) : (
+          <a className="words" href={href}>
+            {item.body}
+          </a>
+        )}
         <a href="#Home" className="mark">
           <BrandMark />
         </a>
@@ -2722,7 +2900,7 @@ function Quote({ item }: { item: (typeof quotes)[number] }) {
             <span className="hint16">To quote it on X, choose Repost → Quote.</span>
             <output role="status">{status}</output>
           </div>
-          {item.context && (
+          {standalone && item.context && (
             <div className="postContext11">
               <p>{item.context}</p>
             </div>
@@ -2730,6 +2908,21 @@ function Quote({ item }: { item: (typeof quotes)[number] }) {
         </>
       ) : (
         <>
+          <div className="row quoteReference">
+            {video ? (
+              <a className="mainAction" href={video.href}>
+                ▶ Play video{video.t ? ' at ' + video.stamp : ''}
+              </a>
+            ) : highlight ? (
+              <Source className="quoteSource" href={item.url + '#:~:text=' + encodeURIComponent(item.body)}>
+                Read the passage in {item.source} ↗
+              </Source>
+            ) : (
+              <Source className="mainAction" href={item.url}>
+                {item.url.includes('ai-5-layer-cake') ? 'Read Jensen’s essay' : 'Open original source'} ↗
+              </Source>
+            )}
+          </div>
           <Folio
             embedded
             label={item.kind}
@@ -2739,14 +2932,7 @@ function Quote({ item }: { item: (typeof quotes)[number] }) {
             name={item.name}
             source={item.source}
             url={item.url}
-            before={
-              <>
-                <Source className="src" href={item.url}>
-                  Source ↗
-                </Source>
-                <Keep href={href} />
-              </>
-            }
+            before={<Keep href={href} />}
           />
         </>
       )}
@@ -2822,6 +3008,7 @@ function ExchangeBlock({ item }: { item: Exchange }) {
       <Folio
         embedded
         label={item.stance + ' on X'}
+        shareLabel="Share exchange on X"
         href={href}
         title={item.title}
         body={a.name + ' · ' + a.text + ' ' + b.name + ' · ' + b.text}
@@ -2848,7 +3035,9 @@ function ExchangeDirectory({ params }: { params: URLSearchParams }) {
   const person = params.get('person') || '';
   const direct = params.get('view') === 'exchanges';
   const rows = recentPosts.filter((post) => !person || post.name === person);
-  const selected = sortedExchanges.filter((item) => !person || item.posts.some((post) => post.name === person));
+  const selected = sortedExchanges.filter(
+    (item) => !person || item.posts.some((post) => post.name === person),
+  );
   const link = (name: string, threads: boolean) =>
     routeFor('Exchanges', { ...(name ? { person: name } : {}), ...(threads ? { view: 'exchanges' } : {}) });
   const people = ['', 'Elon Musk', 'Dario Amodei', 'Sam Altman', 'Demis Hassabis', 'Andrej Karpathy'];
@@ -2880,8 +3069,8 @@ function ExchangeDirectory({ params }: { params: URLSearchParams }) {
       {direct ? (
         <>
           <p>
-            Selected replies and quote posts, newest first. This collection is updated by hand. Select a date to
-            read the original.
+            Selected replies and quote posts, newest first. This collection is updated by hand. Select a date
+            to read the original.
           </p>
           {selected.map((item) => (
             <ExchangeBlock key={item.id} item={item} />
@@ -2890,11 +3079,11 @@ function ExchangeDirectory({ params }: { params: URLSearchParams }) {
       ) : (
         <>
           <p className="note">
-            {rows.length} selected excerpts, newest first. We check posts individually. Last reviewed December 26,
-            2026.
+            {rows.length} selected excerpts, newest first. We check posts individually. Last reviewed December
+            26, 2026.
           </p>
           {rows.map((post) => (
-            <Quote key={post.path} item={post} />
+            <Quote key={post.path} item={post} standalone />
           ))}
         </>
       )}
@@ -2906,64 +3095,70 @@ function ExchangeDirectory({ params }: { params: URLSearchParams }) {
     </div>
   );
 }
-function GalleryNote({ row, person }: { row: Entry; person: Person }) {
-  const entry = notes[Number(row.id.split('/').at(-1)) - 1];
-  const source = String(entry?.[3] || row.source || row.href);
-  const title = String(entry?.[2] || row.type);
-  const params = source.startsWith('http') ? new URL(source).searchParams : null;
-  const video = params?.get('v');
-  const seconds = Number.parseInt(params?.get('t') || '0', 10) || 0;
-  const href = video ? routeFor('Watch', { v: video, t: String(seconds) }) : source;
-  const tags = entry?.[6];
+function GalleryNote({ index }: { index: number }) {
+  const id = '/notes/' + (index + 1);
+  const forecast = items.get(id)?.forecast;
+  if (forecast != null) return <ForecastCard id={forecast} />;
+  const [name, date, title, url, , , tags] = notes[index];
+  if (url !== guides['five-layers'].primary) return <NoteRow row={notes[index]} />;
   return (
     <div className="sourceNote">
       <div className="authorLine">
-        <a href={profile(person.name)}>
-          <Face name={person.name} />
-          {person.name}
+        <a href={profile(name)}>
+          <Face name={name} />
+          {name}
         </a>
-        <small>{when(row.date)}</small>
+        <Affiliation name={name} day={date} />
+        <small>{when(date)}</small>
       </div>
       <h3>{title}</h3>
       <div className="row">
-        <Source className="mainAction" href={href}>
-          {video ? (
-            <>
-              ▶ Play video
-              {seconds > 0 && (
-                <>
-                  {' '}
-                  at <Timecode seconds={seconds} />
-                </>
-              )}
-            </>
-          ) : (
-            'Read original ↗'
-          )}
+        <Source className="mainAction" href={url}>
+          Read Jensen’s essay ↗
         </Source>
-        <Keep href={routeFor('Share', { item: row.id })} />
-        <Correction id={row.id} />
+        <Keep href={routeFor('Share', { item: id })} />
+        <Correction id={id} />
       </div>
-      <p className="note">Archive note · Editorial summary</p>
-      <b>{row.topic}</b>
-      <p>{row.body}</p>
-      {Array.isArray(tags) && (
+      <EssayPassage jobs={id === '/notes/48'} />
+      <a className="chip" href={conceptLink('five-layers')}>
+        Explore the five layers →
+      </a>
+      <div className="extras">
         <div className="row">
-          {tags.map((t) => (
-            <a className="chip" key={t} href={routeFor('Search', { q: t })}>
-              {t}
+          {tags.map((tag) => (
+            <a className="tag" key={tag} href={routeFor('Archive', { idea: tag })}>
+              {tag}
             </a>
           ))}
         </div>
-      )}
-      {row.forecast != null && (
-        <a className="src" href={'#Prediction?id=' + row.forecast}>
-          View forecast →
-        </a>
-      )}
+      </div>
     </div>
   );
 }
+
+function SourceEntry({ index }: { index: string | null }) {
+  if (!index || !/^\d+$/.test(index) || !notes[Number(index)]) return <Missing />;
+  const selected = Number(index);
+  const tags = new Set(notes[selected][6]);
+  const related = notes
+    .map((note, i) => ({ i, date: note[1], tags: note[6] }))
+    .filter((note) => note.i !== selected && note.tags.some((tag) => tags.has(tag)))
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
+  return (
+    <>
+      <a className="src" href="#Archive">
+        Browse archive
+      </a>
+      <GalleryNote index={selected} />
+      <h2>Related entries</h2>
+      {related.map(({ i }) => (
+        <GalleryNote key={i} index={i} />
+      ))}
+    </>
+  );
+}
+
 function PersonalGallery({ person }: { person: Person }) {
   const { name } = person;
   const record = galleries.find((g) => g.name === name)!;
@@ -3036,8 +3231,8 @@ function PersonalGallery({ person }: { person: Person }) {
               );
             })}
             <p className="note">
-              Selected milestones. Logos identify affiliations at publication where dates support them. Personal
-              views belong to the speaker.
+              Selected milestones. Logos identify affiliations at publication where dates support them.
+              Personal views belong to the speaker.
             </p>
           </details>
         </div>
@@ -3058,7 +3253,7 @@ function PersonalGallery({ person }: { person: Person }) {
         )}
       </div>
       {entries.map((row) => (
-        <GalleryNote key={row.id} row={row} person={person} />
+        <GalleryNote key={row.id} index={Number(row.id.slice(7)) - 1} />
       ))}
     </>
   );

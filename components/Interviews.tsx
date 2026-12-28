@@ -339,7 +339,7 @@ function Invitation() {
   );
 }
 
-function Overview({ item, catalog }: { item: Episode; catalog: Episode[] }) {
+function Overview({ item, catalog, start }: { item: Episode; catalog: Episode[]; start: number }) {
   const related = catalog.filter((e) => e.n === item.n);
   const next =
     related.length > 1
@@ -364,8 +364,8 @@ function Overview({ item, catalog }: { item: Episode; catalog: Episode[] }) {
         <p>{item.channel}</p>
         <Correction href={details(item)} />
         <div className="row between">
-          <a className="solid" href={watch(item)}>
-            ▶ Play video
+          <a className="solid" href={watch(item, start)}>
+            ▶ Play video{start ? ' at ' + stamp(start) : ''}
           </a>
           <a className="src" href={details(next)}>
             Next video details →
@@ -787,9 +787,9 @@ export default function Interviews({ route }: { route: string }) {
   const item = catalog.find((e) => e.id === params.get('v'));
   if (!item && loading) return <p role="status">Loading interview…</p>;
   if (!item) return <NotFound />;
-  if (page === 'Episode') return <Overview item={item} catalog={catalog} />;
   const seconds = Number(params.get('t') || 0);
   const start = Number.isSafeInteger(seconds) && seconds >= 0 && seconds < 86400 ? seconds : 0;
+  if (page === 'Episode') return <Overview item={item} catalog={catalog} start={start} />;
   return (
     <Watch key={route} catalog={catalog} item={item} start={start} autoplay={params.get('play') === '1'} />
   );

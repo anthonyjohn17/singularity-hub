@@ -129,3 +129,9 @@ body #hubSearch form button {
     max-width: 100%;
   }
 }
+
+@media (max-width: 360px) {
+  .landing15 .home h1 > span { display: block; }
+  #top header .brand { font-size: 19px; }
+  #top header .brand #seal { width: 32px; }
+}

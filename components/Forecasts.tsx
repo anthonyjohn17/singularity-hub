@@ -7,6 +7,7 @@ import options from '../data/forecasts-options.json';
 import {
   configured,
   submitPrediction,
+  useAccount,
   useCollection,
   useDiscussion,
   usePollTotals,
@@ -17,7 +18,6 @@ import {
 
 type BuiltIn = (typeof forecasts)[number];
 type Forecast = BuiltIn & {
-  outcome?: string;
   statement?: string;
   conditions?: string;
   reviewed?: string;
@@ -51,12 +51,18 @@ const text = (s: unknown) => (typeof s === 'string' ? s.trim() : '');
 const asDate = (s: string) => (Number.isFinite(Date.parse(s)) ? dateFormat.format(Date.parse(s)) : s);
 const cleanURL = (s: string) => (/^https?:\/\//i.test(s) ? s : '');
 const detail = (id: string) => '#Prediction?id=' + encodeURIComponent(id);
+// Use the app origin in the actual links too, so opening a new tab from Pages
+// reaches the account host without first loading a second copy of the catalog.
+const appOrigin = process.env.NEXT_PUBLIC_HUB_APP_URL;
+const appLink = (hash: string) => (appOrigin ? appOrigin + '/' : '') + hash;
 const plainDate = () => new Date().toISOString().slice(0, 10);
 
 function fromEditor(row: Entry): Forecast {
   const saved = byId.get(row.slug);
-  if (saved && row.version <= 2) return saved;
   const m = row.metadata || {};
+  if (saved && row.version <= 2) {
+    return { ...saved, outcome: text(m.outcome) || saved.outcome };
+  }
   const associated = row.author === saved?.name ? saved : null;
   const publisher = text(m.publisher) || associated?.publisher || row.author;
   const source = cleanURL(row.source_url);
@@ -320,7 +326,7 @@ function Poll({ row }: { row: Forecast }) {
           value={shareText}
         />
       )}
-      <a className="discuss45" href={'#Discussion?id=' + encodeURIComponent(row.id)}>
+      <a className="discuss45" href={appLink('#Discussion?id=' + encodeURIComponent(row.id))}>
         <svg
           aria-hidden="true"
           width={20}
@@ -364,7 +370,12 @@ function Status({ row }: { row: Forecast }) {
       {row.evidence.map((item, index) => (
         <Fragment key={index}>
           {index > 0 ? ' · ' : ''}
-          <a className="src" target="_blank" rel="noopener noreferrer" href={item.url}>
+          <a
+            className="src"
+            target={item.url.startsWith('#') ? undefined : '_blank'}
+            rel="noopener noreferrer"
+            href={item.url}
+          >
             {item.label}
           </a>
         </Fragment>
@@ -379,7 +390,12 @@ function Status({ row }: { row: Forecast }) {
         <div key={item.url} className="evidence12">
           <b>{item.title}</b>
           <p>{item.body}</p>
-          <a className="src" target="_blank" rel="noopener noreferrer" href={item.url}>
+          <a
+            className="src"
+            target={item.url.startsWith('#') ? undefined : '_blank'}
+            rel="noopener noreferrer"
+            href={item.url}
+          >
             {item.label}
           </a>
         </div>
@@ -487,11 +503,16 @@ function Card({
   href?: string;
 }) {
   const details = useRef<HTMLDetailsElement>(null);
+  const reveal = useRef(false);
   const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    if (expanded && reveal.current) details.current?.scrollIntoView({ block: 'nearest' });
+    reveal.current = false;
+  }, [expanded]);
   function toggle() {
     if (!details.current) return;
+    reveal.current = !details.current.open;
     details.current.open = !details.current.open;
-    if (details.current.open) details.current.scrollIntoView({ block: 'nearest' });
   }
   return (
     <div className="forecast11">
@@ -556,11 +577,11 @@ function TrackerTabs({ community = false }: { community?: boolean }) {
         <a aria-current={community ? undefined : 'page'} href="#Forecasts">
           Archive
         </a>
-        <a aria-current={community ? 'page' : undefined} href="#Readers">
+        <a aria-current={community ? 'page' : undefined} href={appLink('#Readers')}>
           Community
         </a>
       </div>
-      <a className="make50" href="#Predict">
+      <a className="make50" href={appLink('#Predict')}>
         + Make a prediction
       </a>
     </div>
@@ -574,7 +595,7 @@ function Subscribe() {
         <b>Stay up to date</b>
         <span>Get the latest interviews, writing and predictions in your inbox. It’s free.</span>
       </div>
-      <a href="#Updates">Subscribe →</a>
+      <a href={appLink('#Updates')}>Subscribe →</a>
     </div>
   );
 }
@@ -642,9 +663,7 @@ function Discussion({ row }: { row: Forecast }) {
         ) : (
           <div className="cols45">
             {['For', 'Against'].map((key) => {
-              const thread = comments.filter(
-                (c) => c.body.startsWith('[Against] ') === (key === 'Against'),
-              );
+              const thread = comments.filter((c) => c.body.startsWith('[Against] ') === (key === 'Against'));
               return (
                 <div key={key}>
                   <h2>
@@ -667,6 +686,36 @@ function Discussion({ row }: { row: Forecast }) {
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+function PredictionAccess({ drafts }: { drafts: boolean }) {
+  const { user, loading } = useAccount();
+  if (loading)
+    return (
+      <p className="note" role="status">
+        Checking your account…
+      </p>
+    );
+  if (user || drafts || !configured) return <Compose />;
+  return (
+    <div className="desk45 gate51">
+      <small>Singularity Hub</small>
+      <h1>Make a prediction</h1>
+      <p>Publish under your own name, set a deadline and see how readers vote.</p>
+      <div className="access78">
+        <a className="go51" href="#Account?next=Predict">
+          Log in
+        </a>
+        <a className="go51" href="#Account?method=new&next=Predict">
+          Sign up
+        </a>
+      </div>
+      <a href="#Readers">Browse reader predictions</a>
+      <a className="localDraft" href="#Predict?draft=1">
+        Draft privately on this device
+      </a>
     </div>
   );
 }
@@ -799,9 +848,7 @@ function Compose() {
             </>
           ) : (
             <>
-              <p>
-                Signed-in submissions go to editorial review. Guest predictions are saved on this device.
-              </p>
+              <p>Signed-in submissions go to editorial review. Guest predictions are saved on this device.</p>
               <button type="button" disabled={state === 'saving'} onClick={() => setState('compose')}>
                 Edit
               </button>
@@ -854,9 +901,7 @@ function Readers({
             </small>
             <h2>{s.title}</h2>
             <p>{s.summary}</p>
-            {text(s.metadata?.target_date) && (
-              <small>Deadline {asDate(text(s.metadata.target_date))}</small>
-            )}
+            {text(s.metadata?.target_date) && <small>Deadline {asDate(text(s.metadata.target_date))}</small>}
           </article>
         ))
       ) : !mine && rows.length ? (
@@ -883,8 +928,8 @@ function Readers({
         <div className="paper50">
           <h2>What do you see coming?</h2>
           <p>
-            Make a claim, set a deadline and tell readers how to check it. They can vote and make the case
-            for or against.
+            Make a claim, set a deadline and tell readers how to check it. They can vote and make the case for
+            or against.
           </p>
           <a href="#Predict" className="make50">
             Make a prediction →
@@ -941,18 +986,22 @@ function Filter({
   );
 }
 
+// The supplemental profile records have free-form subjects, not editorial
+// idea tags. Keep their subjects searchable without adding them to the menu.
+const ideaTags = (row: Forecast) => (!row.fromCMS && Number(row.id) >= 1000 ? [] : row.topics);
+
 function filterForecasts(rows: Forecast[], params: URLSearchParams, totals: Record<string, PollCounts>) {
   const read = (key: string) => params.get(key) || '';
   const spicy = read('order') === 'Spiciest';
   const list = read('view') === 'list';
-  const methods = unique([...options.filters.idea, ...rows.flatMap((r) => r.topics)]);
+  const methods = [...new Set([...options.filters.idea, ...unique(rows.flatMap(ideaTags))])];
   const idea = read('idea') || (methods.includes(read('filter')) ? read('filter') : '');
   const person = methods.includes(read('filter')) ? '' : read('filter');
   const keywords = read('q').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const filtered = rows.filter((r) => {
     if (
       (person && r.name !== person) ||
-      (idea && !r.topics.includes(idea)) ||
+      (idea && !ideaTags(r).includes(idea)) ||
       !r.date.startsWith(read('year'))
     )
       return false;
@@ -1023,8 +1072,7 @@ function Tracker({
         e.ctrlKey ||
         e.shiftKey ||
         e.metaKey ||
-        (e.target instanceof Element &&
-          e.target.closest('input,textarea,select,dialog,[contenteditable]')) ||
+        (e.target instanceof Element && e.target.closest('input,textarea,select,dialog,[contenteditable]')) ||
         document.querySelector('#morePanel:not([hidden]),dialog[open]')
       )
         return;
@@ -1037,8 +1085,11 @@ function Tracker({
     return () => window.removeEventListener('keydown', handle);
   });
   useEffect(() => {
-    if (list && index > 0) current.current?.scrollIntoView({ block: 'start' });
-    else if (deck.current && deck.current.getBoundingClientRect().top < 0)
+    if (list && index > 0 && current.current) {
+      // Account for the sticky navigation, including the shorter list toolbar.
+      const height = deck.current?.querySelector('.nav19')?.getBoundingClientRect().height || 0;
+      window.scrollBy({ top: current.current.getBoundingClientRect().top - height, behavior: 'instant' });
+    } else if (deck.current && deck.current.getBoundingClientRect().top < 0)
       deck.current.scrollIntoView({ block: 'start' });
   }, [list, index]);
   const fields = [
@@ -1068,7 +1119,7 @@ function Tracker({
           {fields.map(([key, label, values]) => (
             <Filter key={key} name={key} label={label} values={values} params={normalized} />
           ))}
-          <a className="src resetControl" href="#Forecasts">
+          <a className="src resetControl" href="#Forecasts" onClick={() => setMore(false)}>
             Reset
           </a>
           <button
@@ -1092,7 +1143,7 @@ function Tracker({
                 next.delete('pick');
                 if (e.target.value) next.set('status', e.target.value);
                 else next.delete('status');
-                location.hash = 'Forecasts?' + next;
+                location.hash = 'Forecasts' + (next.size ? '?' + next : '');
               }}
             >
               <option value="">All outcomes</option>
@@ -1125,7 +1176,7 @@ function Tracker({
         {!count ? (
           <p>
             No predictions match these filters.{' '}
-            <a className="src" href="#Forecasts">
+            <a className="src" href="#Forecasts" onClick={() => setMore(false)}>
               Clear filters
             </a>
           </p>
@@ -1187,7 +1238,7 @@ export default function Forecasts({ route }: { route: string }) {
   const community = all.filter((r) => r.community);
   const editorial = all.filter((r) => !r.community);
   if (page === 'Readers') return <Readers rows={community} mine={params.has('mine')} totals={totals} />;
-  if (page === 'Predict') return <Compose />;
+  if (page === 'Predict') return <PredictionAccess drafts={params.get('draft') === '1'} />;
   if (page === 'Forecasts') return <Tracker rows={editorial} params={params} totals={totals} />;
   const row = records.get(id || '');
   if (!row)
@@ -1210,7 +1261,7 @@ export default function Forecasts({ route }: { route: string }) {
     ? '#Readers'
     : scoped
       ? '#Forecasts?' + context + '&pick=' + encodeURIComponent(row.id)
-      : '#Forecasts';
+      : '#Forecasts?pick=' + encodeURIComponent(row.id);
   const index = list.indexOf(row);
   const previous = list[(index + list.length - 1) % list.length],
     next = list[(index + 1) % list.length];
@@ -1232,6 +1283,12 @@ export default function Forecasts({ route }: { route: string }) {
         <Card key={row.id} row={row} single />
       </div>
       <Subscribe />
+      {!row.community && (
+        <div className="archiveInvitation">
+          <span>Found something worth paying for?</span>{' '}
+          <a href={appLink('#Contribute')}>Support Singularity Hub →</a>
+        </div>
+      )}
     </>
   );
 }

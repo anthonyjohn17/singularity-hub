@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import parse from 'html-react-parser';
 import marks from '@/data/marks.json';
 import portraits from '@/data/knowledge-portraits.json';
 import { useCollection } from '@/lib/backend';
@@ -39,7 +40,7 @@ export function Firm({ name }: { name: string }) {
     .replace(/[^a-z]/g, '');
   return (
     <span className={'firm ' + id}>
-      {logo(id) && <span style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: logo(id) }} />}
+      {logo(id) && parse(logo(id))}
       <span>{name}</span>
     </span>
   );

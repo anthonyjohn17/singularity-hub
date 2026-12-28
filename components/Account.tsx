@@ -31,8 +31,13 @@ function AccountForm({ route }: { route: string }) {
     : method === 'new' || method === 'forgot' || method === 'link'
       ? method
       : 'password';
-  const next = params.get('next') === 'Studio' ? 'Studio' : 'Account';
-  const go = (m: Mode) => '#Account?method=' + m + '&next=' + next;
+  const requested = params.get('next') || '';
+  const next = ['Studio', 'Predict', 'Saved', 'Inbox', 'Saved?view=following', 'Readers', 'Request'].includes(
+    requested,
+  )
+    ? requested
+    : 'Account';
+  const go = (m: Mode) => '#Account?method=' + m + '&next=' + encodeURIComponent(next);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!client || busy) return;

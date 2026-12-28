@@ -6,6 +6,19 @@
 .tracker19 button.resetControl {
   margin-left: auto;
 }
+.forecast11 > small {
+  letter-spacing: 1.04px;
+}
+@media (max-width: 440px) {
+  .forecast11 > small {
+    letter-spacing: 0.99px;
+  }
+}
+.gate51 .localDraft {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+}
 .forecast11 .original11 blockquote {
   margin: 12px 0;
   padding-left: 14px;

@@ -41,9 +41,21 @@ export interface FolioProps {
   title: string;
   embedded?: boolean;
   before?: ReactNode;
+  shareLabel?: string;
 }
 
-export function Folio({ label, href, name, source, url, body, title, embedded = false, before }: FolioProps) {
+export function Folio({
+  label,
+  href,
+  name,
+  source,
+  url,
+  body,
+  title,
+  embedded = false,
+  before,
+  shareLabel = 'Share on X',
+}: FolioProps) {
   const { status, setStatus, absolute, copy } = useShareLink(href);
   const text = name + ' · ' + title + '\n\n' + body + '\n\n' + url;
   async function image(copyImage: boolean) {
@@ -109,7 +121,7 @@ export function Folio({ label, href, name, source, url, body, title, embedded = 
           )
         }
       >
-        Share on X
+        {shareLabel}
       </button>
       <button className="grab" onClick={() => image(true)}>
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">

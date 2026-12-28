@@ -64,8 +64,7 @@ const blank = (): Entry => ({
   updated_at: '',
   published_at: null,
 });
-const meta = (r: Entry, key: string) =>
-  typeof r.metadata[key] === 'string' ? String(r.metadata[key]) : '';
+const meta = (r: Entry, key: string) => (typeof r.metadata[key] === 'string' ? String(r.metadata[key]) : '');
 function validURL(url: string) {
   try {
     return /^https?:$/.test(new URL(url).protocol) && /^https?:\/\//.test(url);
@@ -269,9 +268,7 @@ async function persist(row: Entry, status: EntryStatus) {
     const { data, error } = await query.select(entryFields).maybeSingle();
     if (error)
       throw new Error(
-        error.code === '23505'
-          ? 'That title already has a permalink. Use a distinct title.'
-          : error.message,
+        error.code === '23505' ? 'That title already has a permalink. Use a distinct title.' : error.message,
       );
     if (!data) throw new Error('The entry changed in another session. Reopen it before saving.');
     return data as Entry;
@@ -428,11 +425,7 @@ function StudioForm({
         <div className="hub-fields">
           <label>
             Author or speaker
-            <input
-              value={row.author}
-              maxLength={200}
-              onChange={(e) => modify({ author: e.target.value })}
-            />
+            <input value={row.author} maxLength={200} onChange={(e) => modify({ author: e.target.value })} />
           </label>
           {optional('publisher', 'Publisher or affiliation')}
           <label>
@@ -681,6 +674,65 @@ type Feedback = {
   reviewed: boolean;
   created_at: string;
 };
+function NomineeControl({ name }: { name: string }) {
+  const [visible, setVisible] = useState<boolean | null>(null);
+  const [working, setWorking] = useState(false);
+  const [error, setError] = useState('');
+  const clean = name.trim();
+  const valid = !!clean && clean.length <= 70 && !/[<>@/\r\n]/.test(clean);
+  useEffect(() => {
+    let active = true;
+    if (client && valid)
+      void client
+        .from('hub_nominees')
+        .select('name')
+        .eq('name', clean)
+        .maybeSingle()
+        .then(({ data, error }) => {
+          if (!active) return;
+          if (error) setError('Could not read the public nominee list.');
+          else setVisible(!!data);
+        });
+    return () => {
+      active = false;
+    };
+  }, [clean, valid]);
+  async function change() {
+    if (!client || working || visible === null) return;
+    const prompt = visible
+      ? 'Remove “' + clean + '” from the public voting list?'
+      : 'Publish the name “' + clean + '” and its vote total for all readers?';
+    if (!window.confirm(prompt)) return;
+    setWorking(true);
+    setError('');
+    try {
+      const nominees = client.from('hub_nominees');
+      const { error } = await (
+        visible ? nominees.delete().eq('name', clean) : nominees.insert({ name: clean })
+      )
+        .select('name')
+        .single();
+      if (error) throw error;
+      setVisible(!visible);
+    } catch {
+      setError('Could not update the public list. Check the name and editorial access.');
+    } finally {
+      setWorking(false);
+    }
+  }
+  return (
+    <div className="hub-actions">
+      {valid && visible !== null && (
+        <button type="button" className="hub-ctl" disabled={working} onClick={() => void change()}>
+          {visible ? 'Remove public nominee' : 'Publish nominee for voting'}
+        </button>
+      )}
+      {!valid && <small>Only a single name of up to 70 characters can be published.</small>}
+      {error && <small role="alert">{error}</small>}
+    </div>
+  );
+}
+
 function FeedbackInbox() {
   const [items, setItems] = useState<Feedback[]>([]);
   const [reviewed, setReviewed] = useState(false);
@@ -770,6 +822,7 @@ function FeedbackInbox() {
             <p>{r.message}</p>
             {r.record && <p>{r.record}</p>}
             {r.email && <p>{r.email}</p>}
+            {r.kind === 'nomination' && <NomineeControl name={r.message} />}
             <button className="hub-ctl" onClick={() => void mark(r)}>
               {r.reviewed ? 'Reopen' : 'Mark reviewed'}
             </button>
@@ -840,11 +893,7 @@ function Editor() {
             </button>
           </div>
           <div className="hub-actions">
-            <button
-              className="hub-ctl"
-              aria-pressed={mode === 'entries'}
-              onClick={() => setMode('entries')}
-            >
+            <button className="hub-ctl" aria-pressed={mode === 'entries'} onClick={() => setMode('entries')}>
               Entries
             </button>
             {configured && (
