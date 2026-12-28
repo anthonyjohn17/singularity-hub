@@ -1,0 +1,11 @@
+.person22 .hubActions {
+  max-width: 360px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .smallArt9 canvas {
+    transition: none;
+  }
+  .careerNow .isCurrent:before {
+    animation: none;
+  }
+}

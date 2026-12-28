@@ -1,0 +1,20 @@
+@media (min-width: 671px) {
+  .tracker19 select[data-filter28='idea'] {
+    max-width: 189px;
+  }
+}
+.tracker19 button.resetControl {
+  margin-left: auto;
+}
+.forecast11 .original11 blockquote {
+  margin: 12px 0;
+  padding-left: 14px;
+  border-left: 2px solid #b54120;
+  white-space: pre-line;
+}
+.forecast11 .claim20,
+.forecast11 .original11,
+.forecast11 .status11,
+.paper50 {
+  overflow-wrap: anywhere;
+}

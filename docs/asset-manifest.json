@@ -1,0 +1,1861 @@
+{
+  "version": 1,
+  "permission": "Owner-authorized preview, December 2026",
+  "recordSources": "See record-level citations and the Supabase catalog manifest.",
+  "files": [
+    {
+      "path": "data/books.json",
+      "category": "editorial data",
+      "bytes": 8252,
+      "sha256": "670965375d11f962c6cee4745cea3082afc9c2fd8206bafc1d00329d1a6962e7"
+    },
+    {
+      "path": "data/companies.json",
+      "category": "editorial data",
+      "bytes": 449,
+      "sha256": "c97d9f07255bc30445f53d39739a7224792ffe5ac54529f8bbdf2c03e863cd48"
+    },
+    {
+      "path": "data/daily.json",
+      "category": "editorial data",
+      "bytes": 701,
+      "sha256": "a30ce863d7b1b1d21c5d3d152ead0f764af51a75eec79b7902bf016dba46d502"
+    },
+    {
+      "path": "data/days.json",
+      "category": "editorial data",
+      "bytes": 495574,
+      "sha256": "cc3fdc4018a99a2fe89f63c64652ae94163a5aaff3a45a4b78fadba3f283be15"
+    },
+    {
+      "path": "data/episodes.json",
+      "category": "editorial data",
+      "bytes": 151797,
+      "sha256": "4fe64792df4686a17f00ec0abc6070992df651749d0a45dfd413264bf7b2b67c"
+    },
+    {
+      "path": "data/feed.json",
+      "category": "editorial data",
+      "bytes": 407188,
+      "sha256": "d3cde8769387fc35f6681df5397f80798a1491238143abb1e96cd3dd2a6ad055"
+    },
+    {
+      "path": "data/forecasts-options.json",
+      "category": "editorial data",
+      "bytes": 5914,
+      "sha256": "cb1c7db87c1295cac5da706f8ea2d349335569adfe9c272f6a1dd0d76f6aebb9"
+    },
+    {
+      "path": "data/forecasts.json",
+      "category": "editorial data",
+      "bytes": 48554,
+      "sha256": "fbe381fdeb81ae0a0d816e8c3081273fe3174ccf6049dda49498d85d341865aa"
+    },
+    {
+      "path": "data/interview-affiliations.json",
+      "category": "editorial data",
+      "bytes": 2952,
+      "sha256": "70e3a30da7b08b1bb2969ab4078099ba60ec5ef49c01805ccd2f0201976e8191"
+    },
+    {
+      "path": "data/knowledge-art.json",
+      "category": "editorial data",
+      "bytes": 854,
+      "sha256": "cb8f50bd53d6faa8e08ac274136d2df8f8c72c28f762f3acf34e26596eeb49a1"
+    },
+    {
+      "path": "data/knowledge-companies.json",
+      "category": "editorial data",
+      "bytes": 269478,
+      "sha256": "2cd5cefe81fd2027aa534cebd09b85211a454567b9648e6797fb2df642e6f061"
+    },
+    {
+      "path": "data/knowledge-concepts.json",
+      "category": "editorial data",
+      "bytes": 8542,
+      "sha256": "2f7589579dd37c02d0efd1c0f41fd121131290ee2129397fe66ddfa9e129b6c2"
+    },
+    {
+      "path": "data/knowledge-details.json",
+      "category": "editorial data",
+      "bytes": 131975,
+      "sha256": "b2a7fd3cd9d271b114f5c0aca0b999466f88fdd162050ec12d08b6f9958cb845"
+    },
+    {
+      "path": "data/knowledge-discussions.json",
+      "category": "editorial data",
+      "bytes": 71542,
+      "sha256": "ec9fa5302a56db2045ab36913396bdc9413b26fe418fddeafe53a7334fa9fc9c"
+    },
+    {
+      "path": "data/knowledge-exchanges.json",
+      "category": "editorial data",
+      "bytes": 9077,
+      "sha256": "b31076ded40123a3f4977bc9b6d17737d45432d9bb5777b6577fb633b74c1465"
+    },
+    {
+      "path": "data/knowledge-gallery.json",
+      "category": "editorial data",
+      "bytes": 5689,
+      "sha256": "4a817f4d2dba4ebdca88879f8dd9effa4257dffef32879f104f03a34d49f63bd"
+    },
+    {
+      "path": "data/knowledge-icons.json",
+      "category": "editorial data",
+      "bytes": 47292,
+      "sha256": "15d934c3fd576900060944d3f04f5af8581eaa77ad9d6da3349043d17ea23697"
+    },
+    {
+      "path": "data/knowledge-ideas.json",
+      "category": "editorial data",
+      "bytes": 88704,
+      "sha256": "f99864e81eaff92499b0b1d79b9c58480a96232d36a51fe973325bb40938c738"
+    },
+    {
+      "path": "data/knowledge-people.json",
+      "category": "editorial data",
+      "bytes": 289320,
+      "sha256": "576f16327912cc26982ebfa07e90e42b8ddbe8de3092943fed319726da090e06"
+    },
+    {
+      "path": "data/knowledge-portraits.json",
+      "category": "editorial data",
+      "bytes": 10856,
+      "sha256": "ff7b9134341621cee1af935b1a88f966325e418dfb850ac5e7369ccba4f3e764"
+    },
+    {
+      "path": "data/knowledge-records.json",
+      "category": "editorial data",
+      "bytes": 799198,
+      "sha256": "1c96767dc33427227c4b44c7c707cdce4775364e449bc29c935bce904941efb1"
+    },
+    {
+      "path": "data/knowledge-search.json",
+      "category": "editorial data",
+      "bytes": 141006,
+      "sha256": "73ca522df51898c8351b02e412040cc86fa833d9682828b4372605e8a5596af2"
+    },
+    {
+      "path": "data/knowledge-stack.json",
+      "category": "editorial data",
+      "bytes": 729,
+      "sha256": "2f7baaf52f40658674fc4f5dd9051f804d66e7a1747e6abf42b2876c01bc4d9b"
+    },
+    {
+      "path": "data/latest.json",
+      "category": "editorial data",
+      "bytes": 14557,
+      "sha256": "d442e5cc4a9dd04442e271d0cc37fe7c0c3ecc9f799f1e392986fd7252533bc9"
+    },
+    {
+      "path": "data/lines.json",
+      "category": "editorial data",
+      "bytes": 19792,
+      "sha256": "70b792bab0649a7dc01612ec56e7870dca87e82763f2dd00154b01f669558f8a"
+    },
+    {
+      "path": "data/marks.json",
+      "category": "editorial data",
+      "bytes": 32783,
+      "sha256": "fcf78275d590354bde3caac99cfab1b8c92d22b9c62bc97448e81bd76489a734"
+    },
+    {
+      "path": "data/milestones.json",
+      "category": "editorial data",
+      "bytes": 15177,
+      "sha256": "b7ff58e1507ecb9fdbf7b6196a115c6b1fc8a5f9c912fa8f8c2f1ec3458a8793"
+    },
+    {
+      "path": "data/more.json",
+      "category": "editorial data",
+      "bytes": 5759,
+      "sha256": "49b3d8c624372588865d7d9197410ea47fbab990b7665b8e58481ef627dcd9b4"
+    },
+    {
+      "path": "data/notes.json",
+      "category": "editorial data",
+      "bytes": 31024,
+      "sha256": "91f3f48be785b2629f3f7b80b0b7513223a37ace518ffe66d5c9c0fbb024f106"
+    },
+    {
+      "path": "data/permalinks.json",
+      "category": "editorial data",
+      "bytes": 174963,
+      "sha256": "5b031c56b481e43ef965404c29ab79452bbfe1fa2bf458cd6609d9eb17bd4c31"
+    },
+    {
+      "path": "data/releases.json",
+      "category": "editorial data",
+      "bytes": 6752,
+      "sha256": "487c2a97c30a396f4dba52a3d7bfe3ab69c71bf6189348fd5e5f33e410c3d4c6"
+    },
+    {
+      "path": "data/research.json",
+      "category": "editorial data",
+      "bytes": 271397,
+      "sha256": "8d374e02deef1a49c01da43a9e6c848913c930d647f7707a0327c4aaded82d05"
+    },
+    {
+      "path": "data/shares.json",
+      "category": "editorial data",
+      "bytes": 483741,
+      "sha256": "882253ec941a1cb9bb6f1112b657909e1f8ea050499ce376f2d494dff913716a"
+    },
+    {
+      "path": "data/sources.json",
+      "category": "editorial data",
+      "bytes": 124225,
+      "sha256": "3aea8b843b18bb0d4d28bf4cfd4dddda18b780627c57e62b0df39fe7fa7218c2"
+    },
+    {
+      "path": "public/0.jpg",
+      "category": "0",
+      "bytes": 657828,
+      "sha256": "76075e9aaccc0cc1dd048ac9e454358d9257f8f924d95071a0e63b39302d738a"
+    },
+    {
+      "path": "public/1.jpg",
+      "category": "1",
+      "bytes": 685348,
+      "sha256": "4bf2f8d591428dfc058947e91df34eba2463b0456f4d0e1600326c5ae1c1ebe4"
+    },
+    {
+      "path": "public/2.jpg",
+      "category": "2",
+      "bytes": 642501,
+      "sha256": "641f21c5b8e511d6c1716791cde6c29969673c27c4087c8df1c1ab104e075960"
+    },
+    {
+      "path": "public/3.jpg",
+      "category": "3",
+      "bytes": 679486,
+      "sha256": "ca6022bdda8c9061dc3657ae831aba6eb8a4fe0a7f48250f0840df5b16601254"
+    },
+    {
+      "path": "public/4.jpg",
+      "category": "4",
+      "bytes": 611611,
+      "sha256": "9dbb1aa4f5ab2d894cc0dbe504ac9900fac1c1a5b6b145fb5575d1b8845908fe"
+    },
+    {
+      "path": "public/5.jpg",
+      "category": "5",
+      "bytes": 646721,
+      "sha256": "503c0981a499dfa33b8621650bc0f23d989bdfeeea25a50cd4bcceeb8349e703"
+    },
+    {
+      "path": "public/books/0.svg",
+      "category": "books",
+      "bytes": 1826,
+      "sha256": "18c06a0b94dd897c4a32667b4e23785957b10d24c05cef88b92f17404215bddd"
+    },
+    {
+      "path": "public/books/1.svg",
+      "category": "books",
+      "bytes": 2135,
+      "sha256": "ba32117f24b2a3cee684aaba0ff56514bdf1846da47c5552fa4208565f6f1504"
+    },
+    {
+      "path": "public/books/10.svg",
+      "category": "books",
+      "bytes": 1666,
+      "sha256": "03d0c1c556e80286100da3f1726ca1853fea2c6a3bcdae228a8b82ccf0ac012f"
+    },
+    {
+      "path": "public/books/11.svg",
+      "category": "books",
+      "bytes": 1979,
+      "sha256": "301409fd43f33c41d76a77e29fb15279e30ebf11beee1bd77cefc0d9bb00c390"
+    },
+    {
+      "path": "public/books/2.svg",
+      "category": "books",
+      "bytes": 1597,
+      "sha256": "3694ecf9029a719f86ff1cb946c82c1c3fbfea7de40a972b898b8c4237b7e063"
+    },
+    {
+      "path": "public/books/3.svg",
+      "category": "books",
+      "bytes": 2268,
+      "sha256": "d43f355939f19c510cf86d564da9d1495ef98b9de664f082d7ad641088bdb875"
+    },
+    {
+      "path": "public/books/4.svg",
+      "category": "books",
+      "bytes": 2015,
+      "sha256": "a088c994b185507d2b2339afd8691453fd8b4ab026b1aa9d5767494421f8044b"
+    },
+    {
+      "path": "public/books/5.svg",
+      "category": "books",
+      "bytes": 2033,
+      "sha256": "5e049f0c62e6e64eda995ceb3fa493d72814958ab647939c1323b7f36efa5144"
+    },
+    {
+      "path": "public/books/6.svg",
+      "category": "books",
+      "bytes": 2224,
+      "sha256": "0887be6fd6addd6a9689b9f2fd58abd76853d3be30c95ce337bbf784ac35f720"
+    },
+    {
+      "path": "public/books/7.svg",
+      "category": "books",
+      "bytes": 1741,
+      "sha256": "560e87d5faae247a2e1161bf625d618662ee0460437a825a74c1ad679cfbb95c"
+    },
+    {
+      "path": "public/books/8.svg",
+      "category": "books",
+      "bytes": 1441,
+      "sha256": "f03fd18996de2a7582651f0f6a291265a511449b8c1874ea0ff1eda312307ed6"
+    },
+    {
+      "path": "public/books/9.svg",
+      "category": "books",
+      "bytes": 1586,
+      "sha256": "57cf8bd70681c07f3f0f0576e0787dab41419a46c5142a645c191f10b7814551"
+    },
+    {
+      "path": "public/design/716e4ced.jpeg",
+      "category": "design",
+      "bytes": 143272,
+      "sha256": "97a9232e5fb6ef09d0aee04f5d5c5e2fdd38b071444d6238802ed7474bb00037"
+    },
+    {
+      "path": "public/design/editorial.css",
+      "category": "design",
+      "bytes": 184564,
+      "sha256": "25109f735cb460789ab25a386c93f070bc804ce273f35afd1fc2bee400a0a402"
+    },
+    {
+      "path": "public/knowledge/autoresearch.webp",
+      "category": "knowledge",
+      "bytes": 25334,
+      "sha256": "c60ac67e8d0160ba5257d163cf3ceb6b713948acc088aa6fe1b0d8dfba0807bc"
+    },
+    {
+      "path": "public/knowledge/bandwidth.webp",
+      "category": "knowledge",
+      "bytes": 79318,
+      "sha256": "ef7b8f95a919e422a9da900c68991c751c825e5ea19440c795f4142f3744e182"
+    },
+    {
+      "path": "public/knowledge/blind-test.webp",
+      "category": "knowledge",
+      "bytes": 17234,
+      "sha256": "4a961e378c451388984087db75e0e44a43d94c49a360daebdd3201c2aafb4118"
+    },
+    {
+      "path": "public/knowledge/compressed-century.webp",
+      "category": "knowledge",
+      "bytes": 63798,
+      "sha256": "6a6a4adf495cfd1d36c90a4455cdfd92316f0a206fe8aae15dd1882a404e9543"
+    },
+    {
+      "path": "public/knowledge/country-of-geniuses.webp",
+      "category": "knowledge",
+      "bytes": 7048,
+      "sha256": "3216b9afd0488f8adbf57440d5bf6d7fb69bace0f215017fc04da6ecc7dfad0c"
+    },
+    {
+      "path": "public/knowledge/decade-of-agents.webp",
+      "category": "knowledge",
+      "bytes": 10456,
+      "sha256": "7e85389a4bde5919499101a51eea1c8bcd7bfe55ee5034db66991bbfac9be044"
+    },
+    {
+      "path": "public/knowledge/digital-twins.webp",
+      "category": "knowledge",
+      "bytes": 29588,
+      "sha256": "ee066ce7eab79147e9d99b79fec3514a607bcaafbc5e5b10f821e891e1bddc60"
+    },
+    {
+      "path": "public/knowledge/five-layers.webp",
+      "category": "knowledge",
+      "bytes": 110840,
+      "sha256": "e40da0d68daec55a345ae23b8d9a4feff09159cb2a1339803889cb1f88017ce6"
+    },
+    {
+      "path": "public/knowledge/gentle-singularity.webp",
+      "category": "knowledge",
+      "bytes": 64826,
+      "sha256": "474fef16c063343c31009a7dc768e4eb6e12ea4aa3776703968967d5530cd048"
+    },
+    {
+      "path": "public/knowledge/microgpt.webp",
+      "category": "knowledge",
+      "bytes": 27368,
+      "sha256": "1113dd6717dbcb20f99d98b9eb85e9d8ea0a51b2721f1d8facd79107f960dad6"
+    },
+    {
+      "path": "public/knowledge/moores-law.webp",
+      "category": "knowledge",
+      "bytes": 10996,
+      "sha256": "5c5086afedfd7d107b36d7c4441ab5950fe1b4b04e39728a9fd4d51d20695fdd"
+    },
+    {
+      "path": "public/knowledge/orbital-compute.webp",
+      "category": "knowledge",
+      "bytes": 66938,
+      "sha256": "b60ad6241dd4a2b51b2cd3b00262b3b904217866e6b9d630128cebc39cd9a243"
+    },
+    {
+      "path": "public/knowledge/responsible-scaling.webp",
+      "category": "knowledge",
+      "bytes": 13450,
+      "sha256": "3f43ed01b607fa4ebba266cb5235ff3fefe8df3b0e7e041651bcfda4cd4714bb"
+    },
+    {
+      "path": "public/knowledge/self-play.webp",
+      "category": "knowledge",
+      "bytes": 13184,
+      "sha256": "347a7d13af266cc641fda5bbdc0f6eb12390ab21275249039c0636708303f841"
+    },
+    {
+      "path": "public/knowledge/sovereign-ai.webp",
+      "category": "knowledge",
+      "bytes": 56298,
+      "sha256": "56e01b29d7c661ae0dadd5cd4764661bc885d8c295d438d1d2dc02f079595579"
+    },
+    {
+      "path": "public/knowledge/stack-0.webp",
+      "category": "knowledge",
+      "bytes": 120514,
+      "sha256": "baccc516209a305bdef0b08323053d3cc80757db441e6b704ae32335ffcdc079"
+    },
+    {
+      "path": "public/knowledge/stack-1.webp",
+      "category": "knowledge",
+      "bytes": 172592,
+      "sha256": "e46dba6a5d6a017fd52ff3acba9340e30c3a91eb2ecd9ee5c4a65362d7b5cefc"
+    },
+    {
+      "path": "public/knowledge/stack-2.webp",
+      "category": "knowledge",
+      "bytes": 173396,
+      "sha256": "a31403fd66fab572a784ab44fce951949a9d99c3c333e604ee648df910effc5c"
+    },
+    {
+      "path": "public/knowledge/stack-3.webp",
+      "category": "knowledge",
+      "bytes": 172210,
+      "sha256": "3e806cb0feea3b3169b345cfd55a3d4e39ba3803d9adc17a8432909a2ed67ce9"
+    },
+    {
+      "path": "public/knowledge/stack-4.webp",
+      "category": "knowledge",
+      "bytes": 173044,
+      "sha256": "44ffc93bfc03c0cfdbcbbc38f8084a26d827d504e24ff69cec5ec849c346a59f"
+    },
+    {
+      "path": "public/knowledge/stack-5.webp",
+      "category": "knowledge",
+      "bytes": 177338,
+      "sha256": "5a594dcd14e2494b1d7641be08fca88e45e7d4154e1c4f306f04de4956cda7ed"
+    },
+    {
+      "path": "public/knowledge/the-merge.webp",
+      "category": "knowledge",
+      "bytes": 172260,
+      "sha256": "c5ce91793e555a43fdabe7fbaedd9e63b6a5f9b70b1acf0564104f598cbe709e"
+    },
+    {
+      "path": "public/knowledge/two-thresholds.webp",
+      "category": "knowledge",
+      "bytes": 15764,
+      "sha256": "95bd0b05e25b85f4e0acacb74acc83d2a1fd757590887887b68d814211c158d4"
+    },
+    {
+      "path": "public/knowledge/worlds.webp",
+      "category": "knowledge",
+      "bytes": 17540,
+      "sha256": "ba01068554a7e485258711b545968f77be691b9ff0ab21656559bee7531d2be9"
+    },
+    {
+      "path": "public/portraits/abril-herrlein.jpg",
+      "category": "portraits",
+      "bytes": 13783,
+      "sha256": "4fc8bf44eff281989b6dd4f139e85c1f8d61275e26dab6c70fc1c928eca1bfcb"
+    },
+    {
+      "path": "public/portraits/adam-presson.jpg",
+      "category": "portraits",
+      "bytes": 10975,
+      "sha256": "4dcf080c2d98bf787ddee898a4dd2a608323713ad4b3be8eeaa76877ef14543a"
+    },
+    {
+      "path": "public/portraits/adam-selipsky.jpg",
+      "category": "portraits",
+      "bytes": 69667,
+      "sha256": "2828d93a4001cae1f3ffe872a15930ad2dfc7e0c41ca1ae794ba5f7d4411e88e"
+    },
+    {
+      "path": "public/portraits/aditya-ramesh.jpg",
+      "category": "portraits",
+      "bytes": 55517,
+      "sha256": "fe6c09778a9bd42d6e2ceae153752712c50fb04755f5eb7a583d041da66d5062"
+    },
+    {
+      "path": "public/portraits/aidan-n-gomez.jpg",
+      "category": "portraits",
+      "bytes": 54144,
+      "sha256": "80f910558346d506dc952d7fc6ea67f87b1672c9092dfc7ba6c7345d3603bf27"
+    },
+    {
+      "path": "public/portraits/ajeya-cotra.jpg",
+      "category": "portraits",
+      "bytes": 12445,
+      "sha256": "65ad69afe366930bd00001b00445c743b68356d639418e6b382fe0580afd8abd"
+    },
+    {
+      "path": "public/portraits/alec-radford.jpg",
+      "category": "portraits",
+      "bytes": 15263,
+      "sha256": "b33c6eb68c1f05624176853b139ae692ccefbfc09780f5804367ba85e400c0e5"
+    },
+    {
+      "path": "public/portraits/alex-imas.jpg",
+      "category": "portraits",
+      "bytes": 11969,
+      "sha256": "4200663c1167d9f244af846bc41769a879cecd603bafabaa25729bf9da947229"
+    },
+    {
+      "path": "public/portraits/alexander-kirillov.jpg",
+      "category": "portraits",
+      "bytes": 61975,
+      "sha256": "db0ece991d077649c48e6a9e0a3a2bfe786f926e67066043b722b9cf765a028b"
+    },
+    {
+      "path": "public/portraits/alexandr-wang.jpg",
+      "category": "portraits",
+      "bytes": 56194,
+      "sha256": "5d05590b400ffd697b5459b5fa1373bc1f27c28501dbc7d7049ac311b44ff5c8"
+    },
+    {
+      "path": "public/portraits/ali-ghodsi.jpg",
+      "category": "portraits",
+      "bytes": 60484,
+      "sha256": "d4a28b7d31d1e16ba10dcd76bcbd39f0d0643390e18d0bdd95298bc8a1f4932a"
+    },
+    {
+      "path": "public/portraits/alvaro-reneses.jpg",
+      "category": "portraits",
+      "bytes": 10908,
+      "sha256": "a68a375224e6761bfa2a8d9975f19654e3c234ecd16dcf96d553f1d0b2d19bef"
+    },
+    {
+      "path": "public/portraits/aman-sanger.jpg",
+      "category": "portraits",
+      "bytes": 11014,
+      "sha256": "f791abdfbb4766924816b58fcb68274e48cc087357cf32766be9811cf852ab6b"
+    },
+    {
+      "path": "public/portraits/amanda-askell.jpg",
+      "category": "portraits",
+      "bytes": 12340,
+      "sha256": "e92fd44e623052f39bddd5f3561db01e1f0fcf50327e571660155e6ba662866a"
+    },
+    {
+      "path": "public/portraits/andreas-kirsch.jpg",
+      "category": "portraits",
+      "bytes": 10010,
+      "sha256": "36dfc1a1ed3e9a67608ae43470d5f4ee5d4ade8c2c3527a6f309fd156a58ebb3"
+    },
+    {
+      "path": "public/portraits/andrej-karpathy.jpg",
+      "category": "portraits",
+      "bytes": 611611,
+      "sha256": "9dbb1aa4f5ab2d894cc0dbe504ac9900fac1c1a5b6b145fb5575d1b8845908fe"
+    },
+    {
+      "path": "public/portraits/andrew-feldman.jpg",
+      "category": "portraits",
+      "bytes": 57628,
+      "sha256": "396d0b35cfb25ad896d49c7ec0427e5f1fe40b1eb6b4442f339c5fa0df613b53"
+    },
+    {
+      "path": "public/portraits/andrew-ng.jpg",
+      "category": "portraits",
+      "bytes": 10937,
+      "sha256": "d5ec6225fc63ae010cfc9d21addefdc0f08c5595e25629c5a849a4a9fecd77ad"
+    },
+    {
+      "path": "public/portraits/andrew-sohrabi.jpg",
+      "category": "portraits",
+      "bytes": 10894,
+      "sha256": "0d7e3d0df6c3346433b31e5c52dec739bacade0653c7ec9dc6e8baf65a772211"
+    },
+    {
+      "path": "public/portraits/andrew-zisserman.jpg",
+      "category": "portraits",
+      "bytes": 66916,
+      "sha256": "454e06ef6d14d76b6cfb7ff6d32b55a15ae19a9e8b929b8fee424e25ae269732"
+    },
+    {
+      "path": "public/portraits/andy-jassy.jpg",
+      "category": "portraits",
+      "bytes": 51243,
+      "sha256": "1b9a26bc901b42c056c7fc4cd8cd2422615fe28bf21531bdaadb7c4ffc4024ec"
+    },
+    {
+      "path": "public/portraits/anima-anandkumar.jpg",
+      "category": "portraits",
+      "bytes": 80820,
+      "sha256": "49af418505d4643b7e3493427aa30bce019cfb06e1a55f2fac058e5937c249ae"
+    },
+    {
+      "path": "public/portraits/anna-goldie.jpg",
+      "category": "portraits",
+      "bytes": 70313,
+      "sha256": "27f00e4ecf9e25d1faa664aa5034e3ef44c47011b02428f1104a3e9c05c00860"
+    },
+    {
+      "path": "public/portraits/anthony-morris.jpg",
+      "category": "portraits",
+      "bytes": 13903,
+      "sha256": "41ca1030fa1f5b0eb42610e09de013dae67c81be300332f1acaf4943f7df533c"
+    },
+    {
+      "path": "public/portraits/aravind-srinivas.jpg",
+      "category": "portraits",
+      "bytes": 12984,
+      "sha256": "3d7e34ad20eba5222329101ff1734c18dcb1958648a723c49284aab1c73b497d"
+    },
+    {
+      "path": "public/portraits/arthur-mensch.jpg",
+      "category": "portraits",
+      "bytes": 23626,
+      "sha256": "257b0a275cc2f1731a024b800ef769e3044edf648a7b9d85cd6297a8110866e7"
+    },
+    {
+      "path": "public/portraits/arvid-lunnemark.jpg",
+      "category": "portraits",
+      "bytes": 13848,
+      "sha256": "08ff898ec93903335b49abb483ffc66b56f1eb4ed4eedb9522e1114901bc023d"
+    },
+    {
+      "path": "public/portraits/arvind-krishna.jpg",
+      "category": "portraits",
+      "bytes": 63895,
+      "sha256": "e7e7522ccf407c50a791f5e5c6dc2a18d9d9b889746681c02403fd08776a0fe8"
+    },
+    {
+      "path": "public/portraits/ashish-vaswani.jpg",
+      "category": "portraits",
+      "bytes": 60270,
+      "sha256": "05e329786c97fbd8402865d931d0e196de97ae531f79b043a784733303c702f0"
+    },
+    {
+      "path": "public/portraits/azalia-mirhoseini.jpg",
+      "category": "portraits",
+      "bytes": 60419,
+      "sha256": "a761e14ad19b6721cc7e5a68f37e505fead426205de89c77dfa96b78791960d3"
+    },
+    {
+      "path": "public/portraits/ben-goertzel.jpg",
+      "category": "portraits",
+      "bytes": 27900,
+      "sha256": "a6260962d503ab1f25fca590970ec18c0cadac021b9a70583dedcffc738885e3"
+    },
+    {
+      "path": "public/portraits/beth-barnes.jpg",
+      "category": "portraits",
+      "bytes": 54446,
+      "sha256": "7fdc54473025051cd7001ba55beed8547ecb595053ed02e23a4096cedbd071b2"
+    },
+    {
+      "path": "public/portraits/bilal-chughtai.jpg",
+      "category": "portraits",
+      "bytes": 11459,
+      "sha256": "46243daba4f6ac3bf63ac8527ed4ab6d805071cbdad7187e1dc7cf6c18ea7c84"
+    },
+    {
+      "path": "public/portraits/bill-dally.jpg",
+      "category": "portraits",
+      "bytes": 59022,
+      "sha256": "98c6eb7ce1d6ea3e5025f65a525f815c04e8e126da222437ccde6eebf28e37ed"
+    },
+    {
+      "path": "public/portraits/bill-gates.jpg",
+      "category": "portraits",
+      "bytes": 13171,
+      "sha256": "5e61322c100835c4b1ce032b9b8f146590f8b97dbe32afe16f52bfca60ca7ad7"
+    },
+    {
+      "path": "public/portraits/bill-peebles.jpg",
+      "category": "portraits",
+      "bytes": 11081,
+      "sha256": "49ae7055a4b6208810b209275c87c65077fc9b136009f9931559353d56077a6c"
+    },
+    {
+      "path": "public/portraits/boaz-barak.jpg",
+      "category": "portraits",
+      "bytes": 12975,
+      "sha256": "53923f24a4533b3acdcf3c6b43f9788bc8a25486dabf4f44574c313191d0ed45"
+    },
+    {
+      "path": "public/portraits/boris-cherny.jpg",
+      "category": "portraits",
+      "bytes": 9270,
+      "sha256": "8754333b1c31de88e205b19851a32ecb2d3153c2fad417e7e4826e8927475fad"
+    },
+    {
+      "path": "public/portraits/brett-adcock.jpg",
+      "category": "portraits",
+      "bytes": 59939,
+      "sha256": "a26138ac1e1f0f75588d2886cba6fe63a48efd868210e87a97e533766814ca0f"
+    },
+    {
+      "path": "public/portraits/c-c-wei.jpg",
+      "category": "portraits",
+      "bytes": 61294,
+      "sha256": "fd42f2aa4099e18fdf7f263605240d55bc2cdb8c5c2e52392d88491488d92933"
+    },
+    {
+      "path": "public/portraits/carl-shulman.jpg",
+      "category": "portraits",
+      "bytes": 11880,
+      "sha256": "b0e68cdc475c7dd90a7ae4bce4ca67fc86c857da3e4b1e6bd64a210d867847bf"
+    },
+    {
+      "path": "public/portraits/cat-wu.jpg",
+      "category": "portraits",
+      "bytes": 10829,
+      "sha256": "b7ad8e9cd826faf4fb2ab264bf7ee0a2cf8477270de1a90506dd80be025b80e9"
+    },
+    {
+      "path": "public/portraits/chelsea-finn.jpg",
+      "category": "portraits",
+      "bytes": 63460,
+      "sha256": "0428bde5c7988ee1cddbf9f0edadf5e1fae1dfc2632378350991edffa81cbd38"
+    },
+    {
+      "path": "public/portraits/chris-li.jpg",
+      "category": "portraits",
+      "bytes": 12934,
+      "sha256": "ed52378c77ffd0549fb3cd3c83cc7e5415d2306d61ef0b92a8d39773e08feb58"
+    },
+    {
+      "path": "public/portraits/chris-olah.jpg",
+      "category": "portraits",
+      "bytes": 10259,
+      "sha256": "8dce8b324f8ee9b2a6154f1b245c6478f54fa912a62cb4ea4093279cc25434dd"
+    },
+    {
+      "path": "public/portraits/christian-szegedy.jpg",
+      "category": "portraits",
+      "bytes": 61304,
+      "sha256": "83c87e13cb5394c4e14568d8e10553595e58f1e2adb8b454ab2cfec24f4a0edf"
+    },
+    {
+      "path": "public/portraits/christophe-fouquet.jpg",
+      "category": "portraits",
+      "bytes": 58778,
+      "sha256": "a167a17a922e55b4a9b8b3a6ce5be64aad47ac887d53da773cf4198e04a37816"
+    },
+    {
+      "path": "public/portraits/dan-hendrycks.jpg",
+      "category": "portraits",
+      "bytes": 9352,
+      "sha256": "78f2cec96b4d7ee7aa34cdb8d91ab5c1b2b4b8d460697ac143f4ad21bb510d6e"
+    },
+    {
+      "path": "public/portraits/daniel-kokotajlo.jpg",
+      "category": "portraits",
+      "bytes": 10873,
+      "sha256": "feb7041b0e813d19a9ea94c85bba5e919b1c6e7a97673babd0df93f4f8092af5"
+    },
+    {
+      "path": "public/portraits/daniela-amodei.jpg",
+      "category": "portraits",
+      "bytes": 11481,
+      "sha256": "00ef56804f9f91c0c2beb71a75991f3f3deae3a4de23ace119c19cdcefc13507"
+    },
+    {
+      "path": "public/portraits/daphne-koller.jpg",
+      "category": "portraits",
+      "bytes": 67922,
+      "sha256": "f38d4b9d71876a21c1c7f787a72416f0ec813dded7c9137d3fcca67e83b29993"
+    },
+    {
+      "path": "public/portraits/dario-amodei.jpg",
+      "category": "portraits",
+      "bytes": 685348,
+      "sha256": "4bf2f8d591428dfc058947e91df34eba2463b0456f4d0e1600326c5ae1c1ebe4"
+    },
+    {
+      "path": "public/portraits/dave-brown.jpg",
+      "category": "portraits",
+      "bytes": 53631,
+      "sha256": "a7ba7c4383c32a400e9d5a02149869e813841fc54a34f5aa2f73206593196f65"
+    },
+    {
+      "path": "public/portraits/dave-treadwell.jpg",
+      "category": "portraits",
+      "bytes": 52567,
+      "sha256": "f095ed034c22a86b53e86bd2f117f37331137c1fb6fb67df5b6d0ba074791465"
+    },
+    {
+      "path": "public/portraits/david-autor.jpg",
+      "category": "portraits",
+      "bytes": 10870,
+      "sha256": "82b6328e7ae2fed8ef40cb72cbbe447b8aaf932a47fcda3b6c8b6169fbd9107d"
+    },
+    {
+      "path": "public/portraits/david-ha.jpg",
+      "category": "portraits",
+      "bytes": 60885,
+      "sha256": "03bc44c041be605a113757e738f7fe08c318bbf1a1d60054250ce55383a3f069"
+    },
+    {
+      "path": "public/portraits/david-heinemeier-hansson.jpg",
+      "category": "portraits",
+      "bytes": 10317,
+      "sha256": "63d8f3539cbdbb36a9e95858683481ff8f1281b16552bf85d85c4e3bc416856e"
+    },
+    {
+      "path": "public/portraits/david-robinson.jpg",
+      "category": "portraits",
+      "bytes": 11195,
+      "sha256": "26b4d695dcf0c9fa1b609555d977454ffdc31be53487b97952ab8ff7d203beb9"
+    },
+    {
+      "path": "public/portraits/david-silver.jpg",
+      "category": "portraits",
+      "bytes": 57618,
+      "sha256": "29765a312216b2cf585ceadd0e943cdb751951e08436ea6ecabab9333fd0abe6"
+    },
+    {
+      "path": "public/portraits/dedy-kredo.jpg",
+      "category": "portraits",
+      "bytes": 13325,
+      "sha256": "d142b6ec716c4d64fbb671e56021587ed4849419e71a4ea5bf8a264d518a475d"
+    },
+    {
+      "path": "public/portraits/demis-hassabis.jpg",
+      "category": "portraits",
+      "bytes": 679486,
+      "sha256": "ca6022bdda8c9061dc3657ae831aba6eb8a4fe0a7f48250f0840df5b16601254"
+    },
+    {
+      "path": "public/portraits/diederik-p-kingma.jpg",
+      "category": "portraits",
+      "bytes": 61354,
+      "sha256": "978fc1c7f187053ae4ee3ac2cf4a8adfe108fb96af6e1d93c417f824ce96ce36"
+    },
+    {
+      "path": "public/portraits/divyansh-kaushik.jpg",
+      "category": "portraits",
+      "bytes": 12523,
+      "sha256": "02808488d32e4e256a6e68d1ad89acd19de6c8b8de4e03c4ca3ea531f2dbb629"
+    },
+    {
+      "path": "public/portraits/dwarkesh-patel.jpg",
+      "category": "portraits",
+      "bytes": 47068,
+      "sha256": "a7ffd23f622d91bfcc05b0543ebf3bc6ad7fdba5a1937162d8177e4180e620be"
+    },
+    {
+      "path": "public/portraits/dylan-patel.jpg",
+      "category": "portraits",
+      "bytes": 12370,
+      "sha256": "7e55774ce2c4fcdc993b8cffe40b8bc6096499416935058d4d7d330a0e8b8518"
+    },
+    {
+      "path": "public/portraits/eddie-wu.jpg",
+      "category": "portraits",
+      "bytes": 55885,
+      "sha256": "588ff0e9ab4417c54626a9b5c8b29e021ba99bd57820d02223052c998ea33cbd"
+    },
+    {
+      "path": "public/portraits/ege-erdil.jpg",
+      "category": "portraits",
+      "bytes": 12791,
+      "sha256": "5b1189fe636879bb323896dd35d14dcbec7e9174d49d3433051d0d4e690cf82e"
+    },
+    {
+      "path": "public/portraits/elad-gil.jpg",
+      "category": "portraits",
+      "bytes": 10850,
+      "sha256": "e7b3dc84a66f57c6fc2120083ea9541ba0ca055f5e09cae16ecae67038aba269"
+    },
+    {
+      "path": "public/portraits/eli-lifland.jpg",
+      "category": "portraits",
+      "bytes": 9517,
+      "sha256": "e0b53bfa85f744e930ced244436701ef29687eb8d58af2b60e730455ef700f0a"
+    },
+    {
+      "path": "public/portraits/eliezer-yudkowsky.jpg",
+      "category": "portraits",
+      "bytes": 10616,
+      "sha256": "53167f794746f13691b9239ca4590fd44c885461b41f27ed5d2924caead627c3"
+    },
+    {
+      "path": "public/portraits/elizabeth-reid.jpg",
+      "category": "portraits",
+      "bytes": 65873,
+      "sha256": "2cdef4a66ec319ed09337dcb537208ceee31e598b1d733dd83ea528e494e61b0"
+    },
+    {
+      "path": "public/portraits/elon-musk.jpg",
+      "category": "portraits",
+      "bytes": 646721,
+      "sha256": "503c0981a499dfa33b8621650bc0f23d989bdfeeea25a50cd4bcceeb8349e703"
+    },
+    {
+      "path": "public/portraits/emily-m-bender.jpg",
+      "category": "portraits",
+      "bytes": 14270,
+      "sha256": "eb5275cf2ea96d184130ca2c311d4f6c435290be7684bac922f55503923e951c"
+    },
+    {
+      "path": "public/portraits/emma-abele.jpg",
+      "category": "portraits",
+      "bytes": 20857,
+      "sha256": "2f6ca1404d19f84b1ec0dfb06adc03d03767214f818c2544516799c6129acb6c"
+    },
+    {
+      "path": "public/portraits/eric-jang.jpg",
+      "category": "portraits",
+      "bytes": 10833,
+      "sha256": "a5e58ac2b19d46dfef151cd2d06caf2c48ba4090c24b51f37a00417a663f6b8a"
+    },
+    {
+      "path": "public/portraits/ethan-mollick.jpg",
+      "category": "portraits",
+      "bytes": 12243,
+      "sha256": "e99bd4d91d84f2861e10cdf60eefdaaa6b399c601ab40b73e36c8deefbf96640"
+    },
+    {
+      "path": "public/portraits/ethan-perez.jpg",
+      "category": "portraits",
+      "bytes": 58326,
+      "sha256": "9c6bf212a2f87b179fcd8c9c4cf5ec215e2f9e54f4cf9df2d2186fa6738b7f51"
+    },
+    {
+      "path": "public/portraits/eva-lyubich.jpg",
+      "category": "portraits",
+      "bytes": 15412,
+      "sha256": "535af24cf70d47b05588b6244bfcac526c652cf62f6d1719f80910796e40bb09"
+    },
+    {
+      "path": "public/portraits/fangyu-liu.jpg",
+      "category": "portraits",
+      "bytes": 10959,
+      "sha256": "3cf21df8f2a35ba50e2dcfdda37a43cbfe22bb8e6be3a128dee3851f5591c81f"
+    },
+    {
+      "path": "public/portraits/fei-fei-li.jpg",
+      "category": "portraits",
+      "bytes": 13490,
+      "sha256": "d2f1d91d76a24a724b91f91e611c6c5dd77ce3eaa021c62a77b92e8b65e150e8"
+    },
+    {
+      "path": "public/portraits/fidji-simo.jpg",
+      "category": "portraits",
+      "bytes": 69606,
+      "sha256": "1cf77307ffcebbb14272173368ae2c8317aae89324a1e03b1540f8d344dba2da"
+    },
+    {
+      "path": "public/portraits/francesco-mosconi.jpg",
+      "category": "portraits",
+      "bytes": 8660,
+      "sha256": "e9aae4914ade6418249db2e7a19b420cafe5bd7f3f86291bebbfb4f801f019ff"
+    },
+    {
+      "path": "public/portraits/francois-chollet.jpg",
+      "category": "portraits",
+      "bytes": 9352,
+      "sha256": "c8c788ebf762fc17f7afa21139af6723876858b68fb9eb234479bd3e7b8c6556"
+    },
+    {
+      "path": "public/portraits/gavin-weinberg.jpg",
+      "category": "portraits",
+      "bytes": 10516,
+      "sha256": "0d84c5c8cc95face97b627a3b11e0b948b22ce4b2be5d5f02986df6223c5e349"
+    },
+    {
+      "path": "public/portraits/geoffrey-hinton.jpg",
+      "category": "portraits",
+      "bytes": 12216,
+      "sha256": "bc6caeb3b83129293e2ea814fc22ed7c57a4798c371763910b464a5d8211191e"
+    },
+    {
+      "path": "public/portraits/george-hotz.jpg",
+      "category": "portraits",
+      "bytes": 11495,
+      "sha256": "cc9b5496f7402b823c2d5c7af1cb7a6044e28387297a61ff8955c98c001e370f"
+    },
+    {
+      "path": "public/portraits/grant-sanderson.jpg",
+      "category": "portraits",
+      "bytes": 11145,
+      "sha256": "f0e75402e821bf6797e3cb2ba53e1df7545d2443ac30174908b2d6299549d713"
+    },
+    {
+      "path": "public/portraits/greg-brockman.jpg",
+      "category": "portraits",
+      "bytes": 9580,
+      "sha256": "3015d85cf2830cba8949622948d7344b250c8a881d74c337bbf0a0cde04e4dba"
+    },
+    {
+      "path": "public/portraits/guillaume-lample.jpg",
+      "category": "portraits",
+      "bytes": 50679,
+      "sha256": "92d48a4448d5de1249cf05559ca34302f669d87cc857f37273a78efd521029e1"
+    },
+    {
+      "path": "public/portraits/guillaume-verdon.jpg",
+      "category": "portraits",
+      "bytes": 12504,
+      "sha256": "f73977b52b9e7cf85205a5d61475a06144c5f060718930c033fbd4a3862d7ceb"
+    },
+    {
+      "path": "public/portraits/gwern-branwen.jpg",
+      "category": "portraits",
+      "bytes": 39440,
+      "sha256": "4bfd73bc2d93fddd279548bd1498e5e71b67a01a7f95acb4dd6bc88381683c7e"
+    },
+    {
+      "path": "public/portraits/hao-zhu.jpg",
+      "category": "portraits",
+      "bytes": 11304,
+      "sha256": "7d378eda63038a4d35e07d7e8cf552301dec0e671b193eea7cde74dbb38801af"
+    },
+    {
+      "path": "public/portraits/hock-tan.jpg",
+      "category": "portraits",
+      "bytes": 64447,
+      "sha256": "ee2e7bb5e1dc1c8350c215725edc2000d31c2a1f3b8cbed13324a0807c9fc16d"
+    },
+    {
+      "path": "public/portraits/holden-karnofsky.jpg",
+      "category": "portraits",
+      "bytes": 14507,
+      "sha256": "da28e04bea54fcb18d84174bf53bc44ff8d5e102a53f8bd45d0bc99e3155da23"
+    },
+    {
+      "path": "public/portraits/hugo-touvron.jpg",
+      "category": "portraits",
+      "bytes": 56195,
+      "sha256": "c280128e1d72a5c84a5369074024e2890f5ccf88fc59a01ac0e74180f0d1f854"
+    },
+    {
+      "path": "public/portraits/ian-buck.jpg",
+      "category": "portraits",
+      "bytes": 57538,
+      "sha256": "86825fe67cacf28d519569f9822b132e1673172b706b0b082f0bc33959503bb9"
+    },
+    {
+      "path": "public/portraits/ian-goodfellow.jpg",
+      "category": "portraits",
+      "bytes": 61432,
+      "sha256": "137bd4b929a702f983bea7cba6d87eb2c1b840f6f761638b55c97498f96c5137"
+    },
+    {
+      "path": "public/portraits/illia-polosukhin.jpg",
+      "category": "portraits",
+      "bytes": 55805,
+      "sha256": "1b1a22f0c43eb6d2f8d492bf41fb2eb9d3066663ad8c38730d60ca8e2d122aa2"
+    },
+    {
+      "path": "public/portraits/ilya-sutskever.jpg",
+      "category": "portraits",
+      "bytes": 11585,
+      "sha256": "2bff3b20249754baf2cca6e37215845d2ccfaf117f86eef8c478813686a89578"
+    },
+    {
+      "path": "public/portraits/jacob-coxon.jpg",
+      "category": "portraits",
+      "bytes": 11371,
+      "sha256": "a82a6b3f087ea71c9579cc143c8fd9c592a2f42e8bf521b109f4b1788160045f"
+    },
+    {
+      "path": "public/portraits/jacob-devlin.jpg",
+      "category": "portraits",
+      "bytes": 14107,
+      "sha256": "b3858d04a5b6ee93fcbc9a85e4b6a1dc44a81b18d7eb542894e14242aeb00825"
+    },
+    {
+      "path": "public/portraits/jakob-uszkoreit.jpg",
+      "category": "portraits",
+      "bytes": 55435,
+      "sha256": "6d09cfb3ac5f6a5350ae1d898f2f71f5b200f3527c618d966523b614e9c0acf6"
+    },
+    {
+      "path": "public/portraits/jakub-pachocki.jpg",
+      "category": "portraits",
+      "bytes": 9706,
+      "sha256": "d6268c5a9fd609b08dd636be0959fb9da4f674999eb1aad2deb1a92e03277d52"
+    },
+    {
+      "path": "public/portraits/jan-leike.jpg",
+      "category": "portraits",
+      "bytes": 11433,
+      "sha256": "fbb7c4dfc576ba4518d6113eac39b480e363f1f4d0c02c0b19d7437c188ff996"
+    },
+    {
+      "path": "public/portraits/jared-kaplan.jpg",
+      "category": "portraits",
+      "bytes": 11175,
+      "sha256": "8b5afc63b864412e2da1499cdef6c357f7d5babb2d5e49ecfa4114190ac7c6cc"
+    },
+    {
+      "path": "public/portraits/jasmine-wang.jpg",
+      "category": "portraits",
+      "bytes": 11156,
+      "sha256": "487602b3c39d46976f435bdb92aad5261e1ace162eb83a4df31fb561e189db9a"
+    },
+    {
+      "path": "public/portraits/jeff-bezos.jpg",
+      "category": "portraits",
+      "bytes": 51522,
+      "sha256": "ddbea9e98a9145c6e9b9644598c6a9a79c5c804025aab36b11acfe2a67164f45"
+    },
+    {
+      "path": "public/portraits/jeff-dean.jpg",
+      "category": "portraits",
+      "bytes": 11640,
+      "sha256": "4a8a532a6770ff61c4f4406c79f64512fb6cd5447bafe047038cbc490586903f"
+    },
+    {
+      "path": "public/portraits/jeff-klingner.jpg",
+      "category": "portraits",
+      "bytes": 11587,
+      "sha256": "f94a6bb92ca5cfabec15b8c209d64e820d362a37bab4319be4824093d9677f29"
+    },
+    {
+      "path": "public/portraits/jensen-huang.jpg",
+      "category": "portraits",
+      "bytes": 657828,
+      "sha256": "76075e9aaccc0cc1dd048ac9e454358d9257f8f924d95071a0e63b39302d738a"
+    },
+    {
+      "path": "public/portraits/joe-benton.jpg",
+      "category": "portraits",
+      "bytes": 10120,
+      "sha256": "40924a0a3c25cc3cfc266b29c5aea78611526e417a570b77b4f1a0bd78c13872"
+    },
+    {
+      "path": "public/portraits/joe-carlsmith.jpg",
+      "category": "portraits",
+      "bytes": 12057,
+      "sha256": "75f40848e326bbb93ad68e4ae550e9be1d098dead7c2e7cac6201c28479d6aa5"
+    },
+    {
+      "path": "public/portraits/joelle-pineau.jpg",
+      "category": "portraits",
+      "bytes": 60399,
+      "sha256": "2fe2ec442f12f3e2c46cf394789f089b7bb95fb42190c964e710b417964f81ae"
+    },
+    {
+      "path": "public/portraits/john-jumper.jpg",
+      "category": "portraits",
+      "bytes": 61067,
+      "sha256": "6d57e068b85bb86989fb5a12b1c84c4ebd254407d57e56ee8c2cbebe84536086"
+    },
+    {
+      "path": "public/portraits/john-schulman.jpg",
+      "category": "portraits",
+      "bytes": 10779,
+      "sha256": "0be1ca7132808483e5981c3c7afe2172f5decf187f57e5d7647123d8e53977ff"
+    },
+    {
+      "path": "public/portraits/jonathan-ho.jpg",
+      "category": "portraits",
+      "bytes": 13843,
+      "sha256": "a0cd6e9e22a5b58a9fc47d76823416584c086365c70567c6c8c9e3a3775bd497"
+    },
+    {
+      "path": "public/portraits/jonathan-ross.jpg",
+      "category": "portraits",
+      "bytes": 57486,
+      "sha256": "7a1c9f4d66d7d807d2318f6f9c7fc2364fc83bcc113d2c96cc0963af7a81149d"
+    },
+    {
+      "path": "public/portraits/joscha-bach.jpg",
+      "category": "portraits",
+      "bytes": 11763,
+      "sha256": "b75f77110d5ab74e5fd3486c1cce201d0278f7d56992aa3626eb2cf1c879504b"
+    },
+    {
+      "path": "public/portraits/josh-engels.jpg",
+      "category": "portraits",
+      "bytes": 11879,
+      "sha256": "ef6be25d7610687b81ebf2df2e8ec40d8d43f3562b5a639681f2178d2dacf5ba"
+    },
+    {
+      "path": "public/portraits/joshua-achiam.jpg",
+      "category": "portraits",
+      "bytes": 10056,
+      "sha256": "d48e1118cd6a0cb793024dae09383eb1b6a515310932bbebadc689f1d97f1757"
+    },
+    {
+      "path": "public/portraits/joy-buolamwini.jpg",
+      "category": "portraits",
+      "bytes": 11165,
+      "sha256": "c6901bae6b911223d59430cda66ece31654c96eac61cf1e303a93613be0bce03"
+    },
+    {
+      "path": "public/portraits/jun-shern-chan.jpg",
+      "category": "portraits",
+      "bytes": 10991,
+      "sha256": "fa293a0a37d71a1e32e80f114c8a14d774d6fb45b429d95e521135363423b0d8"
+    },
+    {
+      "path": "public/portraits/justin-ankrom.jpg",
+      "category": "portraits",
+      "bytes": 12844,
+      "sha256": "7769e86f5923822b2d99e88774063c2cab0b9377a603243d189bdb12315575d3"
+    },
+    {
+      "path": "public/portraits/kaiming-he.jpg",
+      "category": "portraits",
+      "bytes": 64020,
+      "sha256": "173501879aa5cc5f83ac03d4b12b1418120b5cfd8095d5a90e9754308324d7e3"
+    },
+    {
+      "path": "public/portraits/karen-simonyan.jpg",
+      "category": "portraits",
+      "bytes": 15389,
+      "sha256": "3490a6f4ec74c7ee1e8ac4faa809b5afe21b3dda8ba84e7da7f9134f102c30e2"
+    },
+    {
+      "path": "public/portraits/katelyn-lesse.jpg",
+      "category": "portraits",
+      "bytes": 11352,
+      "sha256": "0eab42907c28f1494c879a0117cdab44fa433aed2cb1adb525133e665b6e51f9"
+    },
+    {
+      "path": "public/portraits/kath-korevec.jpg",
+      "category": "portraits",
+      "bytes": 14582,
+      "sha256": "24c25db075e79cd8f748be23fe58fa537888e60cba12d1f80cea9507a189bc95"
+    },
+    {
+      "path": "public/portraits/kaylee-george.jpg",
+      "category": "portraits",
+      "bytes": 11952,
+      "sha256": "0abf261d57662476c1ba2f88485fa363d61208d9e2e35a7905087fd232603880"
+    },
+    {
+      "path": "public/portraits/kevin-scott.jpg",
+      "category": "portraits",
+      "bytes": 60063,
+      "sha256": "166a365bb8a49338375e2704e710d44672dfd5730f6ae06f3a8bacfe21d5a366"
+    },
+    {
+      "path": "public/portraits/koray-kavukcuoglu.jpg",
+      "category": "portraits",
+      "bytes": 50422,
+      "sha256": "4c79fc6a0223d77dce4b275e93ebd2cbc98f030cc170137b12a5ed0b7c2c8a7e"
+    },
+    {
+      "path": "public/portraits/kristalina-georgieva.jpg",
+      "category": "portraits",
+      "bytes": 10926,
+      "sha256": "b9e9cb57c3d15e2df02e7f35808cfbf40902a0cdc5ec73eea5f61ea0e6e40c4c"
+    },
+    {
+      "path": "public/portraits/larry-ellison.jpg",
+      "category": "portraits",
+      "bytes": 61798,
+      "sha256": "6324212a40cf90482ba51a304a61ea42e0822931f02ab3330cff19e35269bd9a"
+    },
+    {
+      "path": "public/portraits/leopold-aschenbrenner.jpg",
+      "category": "portraits",
+      "bytes": 11682,
+      "sha256": "f4b2ebb2a91298c2de565c402c8f6fbc541d92b18339d6ecb061eeb79cfc926f"
+    },
+    {
+      "path": "public/portraits/liang-wenfeng.jpg",
+      "category": "portraits",
+      "bytes": 56248,
+      "sha256": "790d7e81f805e804077b357a7be948849796bb4d86773dc3dc68fc62317f0c5a"
+    },
+    {
+      "path": "public/portraits/lila-ibrahim.jpg",
+      "category": "portraits",
+      "bytes": 81067,
+      "sha256": "ec5a2fbd24f413201f3be19a28b7b2e2e0df063b0cb7d4991210ad45abea4981"
+    },
+    {
+      "path": "public/portraits/lisa-su.jpg",
+      "category": "portraits",
+      "bytes": 58009,
+      "sha256": "f98ab788454c201803852aa9b96c98fad7ddba97f917cf3da70445fa536538b6"
+    },
+    {
+      "path": "public/portraits/llion-jones.jpg",
+      "category": "portraits",
+      "bytes": 45097,
+      "sha256": "df8f56b536e6b1b9ad7ba3760f3a9ecb7821f4591008d437e8a0d345db37c887"
+    },
+    {
+      "path": "public/portraits/logan-kilpatrick.jpg",
+      "category": "portraits",
+      "bytes": 11875,
+      "sha256": "50f39c53ed0c2b73fbf6f281e9800c540702ba7b3b4413e6d281ba699820668d"
+    },
+    {
+      "path": "public/portraits/long-ouyang.jpg",
+      "category": "portraits",
+      "bytes": 53825,
+      "sha256": "bdd838a7a371dfffe44e8db1109d675b4847d4d6ab9713683d08df71614e31ec"
+    },
+    {
+      "path": "public/portraits/lukasz-kaiser.jpg",
+      "category": "portraits",
+      "bytes": 53683,
+      "sha256": "69fa736051be9a5459b172fc1a14eae7d8b4f58305e51eb177bee575b1736298"
+    },
+    {
+      "path": "public/portraits/marc-andreessen.jpg",
+      "category": "portraits",
+      "bytes": 10976,
+      "sha256": "33a4c0d5e34a6c1bc79ea7998edf3e275c02c0515ccb17c5fbeb514d0dcd21d2"
+    },
+    {
+      "path": "public/portraits/margaret-mitchell.jpg",
+      "category": "portraits",
+      "bytes": 68973,
+      "sha256": "e0a7ee5301aff0005de57e6689559ae0e39618aad9d84fe266a244b27ca45cd9"
+    },
+    {
+      "path": "public/portraits/mark-chen.jpg",
+      "category": "portraits",
+      "bytes": 11059,
+      "sha256": "74d63cd36683dac6c2c5549ed117b6ca766f774c2e38d2c7c302de5e582efb50"
+    },
+    {
+      "path": "public/portraits/mark-o-donnell.jpg",
+      "category": "portraits",
+      "bytes": 10496,
+      "sha256": "ac152b6f0aaede745a25397f321f567ea1d6c49856b92b7c5b975e608e59a0f9"
+    },
+    {
+      "path": "public/portraits/mark-zuckerberg.jpg",
+      "category": "portraits",
+      "bytes": 10328,
+      "sha256": "17a70aac962d56497aed90993305e27d5540c092c5c5be0e8fab58437e27fb1a"
+    },
+    {
+      "path": "public/portraits/masayoshi-son.jpg",
+      "category": "portraits",
+      "bytes": 60301,
+      "sha256": "91588b1bf5212d96b5a471605b3297007894c251494ae92f6c265c5403119ca8"
+    },
+    {
+      "path": "public/portraits/mati-staniszewski.jpg",
+      "category": "portraits",
+      "bytes": 58731,
+      "sha256": "857bcc0d1312665bbda91b375371df61314c27698280a5ba7f77e536734da661"
+    },
+    {
+      "path": "public/portraits/matt-carey.jpg",
+      "category": "portraits",
+      "bytes": 9777,
+      "sha256": "2bc8214d9f34d2208d223633b250b714b1d8fa879735e0b2eb6495b825cbf756"
+    },
+    {
+      "path": "public/portraits/matt-garman.jpg",
+      "category": "portraits",
+      "bytes": 59967,
+      "sha256": "956289d920ca311a5f3d3e22ae7ab7f65cc130301a80d08ae8b69780d1febf65"
+    },
+    {
+      "path": "public/portraits/matthew-prince.jpg",
+      "category": "portraits",
+      "bytes": 65444,
+      "sha256": "b7c65f5facf3fe462b33e70ff0ff67c8993e2b802bcdd7e55ccfd5ce933b5eaf"
+    },
+    {
+      "path": "public/portraits/maxim-massenkoff.jpg",
+      "category": "portraits",
+      "bytes": 11867,
+      "sha256": "dfc037541863f72d9fe50345ace6031165ce21646eb013f30edb8a796d3c1080"
+    },
+    {
+      "path": "public/portraits/melvin-johnson.jpg",
+      "category": "portraits",
+      "bytes": 11558,
+      "sha256": "c15b1876c3bd848d6bcf67b01281a9974dee22b98c27c74e85c1e9284e9b0343"
+    },
+    {
+      "path": "public/portraits/michael-douglas.jpg",
+      "category": "portraits",
+      "bytes": 9137,
+      "sha256": "2b315009d81cfa67753d00cd3fa5b7bf8f1b314251fc7f82e9756df9056962b7"
+    },
+    {
+      "path": "public/portraits/michael-intrator.jpg",
+      "category": "portraits",
+      "bytes": 58146,
+      "sha256": "eaf523d3215e48963a31c38ace112e64095acf7453063185531855412cf09400"
+    },
+    {
+      "path": "public/portraits/michael-truell.jpg",
+      "category": "portraits",
+      "bytes": 9676,
+      "sha256": "a96c95fcd739bdf028a6906175c6e88b696303ed6a7c7fbcd69d198d5770c1ee"
+    },
+    {
+      "path": "public/portraits/mike-knoop.jpg",
+      "category": "portraits",
+      "bytes": 11179,
+      "sha256": "20b283e296ce6bbc5436dea411ff4a19a0b122395a0f628ec1474c9ab0dd7283"
+    },
+    {
+      "path": "public/portraits/mike-krieger.jpg",
+      "category": "portraits",
+      "bytes": 60363,
+      "sha256": "576a49ece2f76e854e2d5aaf657f365b9c0f298fbf3d6fc61c78efe21c4c78c9"
+    },
+    {
+      "path": "public/portraits/mikita-balesni.jpg",
+      "category": "portraits",
+      "bytes": 9892,
+      "sha256": "7054f7e06cbbf4af839f129e52439e9631649b2a23f651be557747e6a1e09a80"
+    },
+    {
+      "path": "public/portraits/mira-murati.jpg",
+      "category": "portraits",
+      "bytes": 14593,
+      "sha256": "2c176c75583507bebfc4e5cb0739b2a4d770a67e286cfa28fb05875eaec45082"
+    },
+    {
+      "path": "public/portraits/moustapha-cisse.jpg",
+      "category": "portraits",
+      "bytes": 60548,
+      "sha256": "be526976cdd4793a04ca006679d60b20a67b83ffd6879256897affc3724fe5d8"
+    },
+    {
+      "path": "public/portraits/mrinank-sharma.jpg",
+      "category": "portraits",
+      "bytes": 14772,
+      "sha256": "5761655c120881b79e552960cd64ea3bd74ce8dcbc876f892ad9fd642013412f"
+    },
+    {
+      "path": "public/portraits/mustafa-suleyman.jpg",
+      "category": "portraits",
+      "bytes": 12330,
+      "sha256": "c7e9373472d28205f37c39636d0f3625b86a1096f01a7dfa6a995d314b5322a3"
+    },
+    {
+      "path": "public/portraits/nat-friedman.jpg",
+      "category": "portraits",
+      "bytes": 9721,
+      "sha256": "e496b23d6222e5a6422535a170d85e24a78b6d67a57a10f4499c03033b8b81c4"
+    },
+    {
+      "path": "public/portraits/nathan-lambert.jpg",
+      "category": "portraits",
+      "bytes": 10142,
+      "sha256": "b2cb4b708cb7db1ad4d88be68d253f168f5d22f1e9c545db77cb483a7767b06a"
+    },
+    {
+      "path": "public/portraits/neel-nanda.jpg",
+      "category": "portraits",
+      "bytes": 14845,
+      "sha256": "33b6af5423930ab02d6424655f6a9a0f0247f40f48f803cdd920cb49435d52d8"
+    },
+    {
+      "path": "public/portraits/niki-parmar.jpg",
+      "category": "portraits",
+      "bytes": 55678,
+      "sha256": "48cdb45b0b27c5b0cb4b771bb76bf2b48be1bad2b7d8fd42af77c486ab668450"
+    },
+    {
+      "path": "public/portraits/noam-brown.jpg",
+      "category": "portraits",
+      "bytes": 10411,
+      "sha256": "ef1f83894e29f5eabf662da8914c63cec4c8438cf76619bbc2364a589df27a1b"
+    },
+    {
+      "path": "public/portraits/noam-shazeer.jpg",
+      "category": "portraits",
+      "bytes": 10827,
+      "sha256": "8c785489293268788f1c12d862ba59568fd307b6ce5dcfe070eddcede5d8574b"
+    },
+    {
+      "path": "public/portraits/oriol-vinyals.jpg",
+      "category": "portraits",
+      "bytes": 55873,
+      "sha256": "3246d5fe0001525d697923fc37806a670885b06c0a69505fdb1ab5c8e31a64b3"
+    },
+    {
+      "path": "public/portraits/panos-panay.jpg",
+      "category": "portraits",
+      "bytes": 61874,
+      "sha256": "4daaca30857f06232e639d3615ed2514f6b86e39f2a838cf51306cd714526e95"
+    },
+    {
+      "path": "public/portraits/paul-christiano.jpg",
+      "category": "portraits",
+      "bytes": 12654,
+      "sha256": "ca152441537ea6bb1030f413f52ba79ceeba3d85179f7645eef2f8700257187e"
+    },
+    {
+      "path": "public/portraits/percy-liang.jpg",
+      "category": "portraits",
+      "bytes": 54106,
+      "sha256": "66bc4513d17e36407b40bd413ca005c89790b6095e251e70cb09aaa70ea44aba"
+    },
+    {
+      "path": "public/portraits/peter-desantis.jpg",
+      "category": "portraits",
+      "bytes": 62481,
+      "sha256": "dc5e84fd14a8c675facda590ed8a90ca55b83f25678704cd74b7b725f0c4fb65"
+    },
+    {
+      "path": "public/portraits/peter-diamandis.jpg",
+      "category": "portraits",
+      "bytes": 54942,
+      "sha256": "0ba7c8b5c43eea3c53ce7ac2f219ba42d0af56eaaa2d19e5e4f0f3b22c8ebd38"
+    },
+    {
+      "path": "public/portraits/peter-mccrory.jpg",
+      "category": "portraits",
+      "bytes": 12646,
+      "sha256": "1611f07557b1d81ad3516e85e5cd08429eb3982ab83e80cbaead761feba5829b"
+    },
+    {
+      "path": "public/portraits/peter-steinberger.jpg",
+      "category": "portraits",
+      "bytes": 10918,
+      "sha256": "efd4899794a012ae9ae274b3ba43d8fee059828f8cc56eb4029225667cf1d821"
+    },
+    {
+      "path": "public/portraits/phil-trammell.jpg",
+      "category": "portraits",
+      "bytes": 9757,
+      "sha256": "0e6beeb03b8c782645ac3b8a4d984b035030a2d3b116576552d284f093e4446a"
+    },
+    {
+      "path": "public/portraits/pieter-abbeel.jpg",
+      "category": "portraits",
+      "bytes": 57750,
+      "sha256": "7fa92bf317814f68a4ba459b7347f8ba8ef5b8f68d95692f4ea36691c7f3ce6e"
+    },
+    {
+      "path": "public/portraits/piotr-dabkowski.jpg",
+      "category": "portraits",
+      "bytes": 57119,
+      "sha256": "60bf72885f8d3a377bae2dc8669063f762d431cd6a083434d643b96aa77de76a"
+    },
+    {
+      "path": "public/portraits/pratyay-suvarnapathaki.jpg",
+      "category": "portraits",
+      "bytes": 34454,
+      "sha256": "69b6fd167f9c7b3ab64c81dbe6d32db11065cb512850ebb28064e90cea1d85cb"
+    },
+    {
+      "path": "public/portraits/priya-donti.jpg",
+      "category": "portraits",
+      "bytes": 70339,
+      "sha256": "0ce7387aa7338a83a0f8226e72e71f114d8d7078290e7a4df7511b59c59d044a"
+    },
+    {
+      "path": "public/portraits/pushmeet-kohli.jpg",
+      "category": "portraits",
+      "bytes": 10675,
+      "sha256": "3e7c302f318400ef0da9942518eadfa8de554bbbacf05008308e6a95b23747c5"
+    },
+    {
+      "path": "public/portraits/quoc-v-le.jpg",
+      "category": "portraits",
+      "bytes": 57391,
+      "sha256": "aff70e9bf07377ae3b3fc80957a61a04e95bcc340286fd9dc50e4019bd8f1718"
+    },
+    {
+      "path": "public/portraits/ray-kurzweil.jpg",
+      "category": "portraits",
+      "bytes": 12318,
+      "sha256": "e6d55c7ac1652e34c54ae6fa8ee1c87b4f233784a51a585991541b3c38fab528"
+    },
+    {
+      "path": "public/portraits/reid-hoffman.jpg",
+      "category": "portraits",
+      "bytes": 10958,
+      "sha256": "0e5cd7f97af4d0d2ba1ef1e117ba1ffd0281682729a04f7df851008615e5ad8a"
+    },
+    {
+      "path": "public/portraits/richard-sutton.jpg",
+      "category": "portraits",
+      "bytes": 12149,
+      "sha256": "a3a1b881997a341e652917ce907115f82ddbf9fef6cd0bb45d87d5f9c967995c"
+    },
+    {
+      "path": "public/portraits/rishi-bommasani.jpg",
+      "category": "portraits",
+      "bytes": 53137,
+      "sha256": "1004d974949c077c7274f5b705d31ff43902c6b26ef538b908dee3053d4d3379"
+    },
+    {
+      "path": "public/portraits/robin-rombach.jpg",
+      "category": "portraits",
+      "bytes": 56921,
+      "sha256": "8dc108d749da593a9d648d5ca919d4d49083e0c478d972ddf6d4e24980db0b82"
+    },
+    {
+      "path": "public/portraits/rohit-prasad.jpg",
+      "category": "portraits",
+      "bytes": 60920,
+      "sha256": "045e1894ee7e9d1087e4fb56f5150603f1439f8de55d72dcc3297755cee87c1d"
+    },
+    {
+      "path": "public/portraits/roman-yampolskiy.jpg",
+      "category": "portraits",
+      "bytes": 11326,
+      "sha256": "9b7b451c8dbcee59a07965509ebeb3636d988faec2a7aac4e791d2514e482813"
+    },
+    {
+      "path": "public/portraits/ross-girshick.jpg",
+      "category": "portraits",
+      "bytes": 57652,
+      "sha256": "abd394d3a581dc30321032d7d91bf2c1708abb32762915e4a33dec65b755e4f0"
+    },
+    {
+      "path": "public/portraits/russell-legate-yang.jpg",
+      "category": "portraits",
+      "bytes": 11273,
+      "sha256": "c516214b409df63daf74704ddd3f0873228acd16b4fecf250750bf11ad603701"
+    },
+    {
+      "path": "public/portraits/ryan-greenblatt.jpg",
+      "category": "portraits",
+      "bytes": 14519,
+      "sha256": "938d07001245dc758d8d32f0e5a1cbcf2803ebb4830cd34e4ba69f6488bcc54d"
+    },
+    {
+      "path": "public/portraits/saleema-amershi.jpg",
+      "category": "portraits",
+      "bytes": 12241,
+      "sha256": "e463720d0704558256f468b3c69c4067a1653df6d7f3b5ca02e9bff9bab928db"
+    },
+    {
+      "path": "public/portraits/sam-altman.jpg",
+      "category": "portraits",
+      "bytes": 642501,
+      "sha256": "641f21c5b8e511d6c1716791cde6c29969673c27c4087c8df1c1ab104e075960"
+    },
+    {
+      "path": "public/portraits/sanjay-mehrotra.jpg",
+      "category": "portraits",
+      "bytes": 56304,
+      "sha256": "8dc4fa5d074d645b9e44944bee378656cbcd511e827e49ef851ee90d9c0d1692"
+    },
+    {
+      "path": "public/portraits/sarah-guo.jpg",
+      "category": "portraits",
+      "bytes": 14018,
+      "sha256": "8ddfe8dbf3ef2aa48d2886267ace2cdfb0eaf51c770afa33fab3a59a8d0b84dc"
+    },
+    {
+      "path": "public/portraits/sasha-luccioni.jpg",
+      "category": "portraits",
+      "bytes": 71306,
+      "sha256": "def70fe34e17b899d82c15759f3be5bf0c4852af04f91f76025ffaeabefb1a40"
+    },
+    {
+      "path": "public/portraits/satya-nadella.jpg",
+      "category": "portraits",
+      "bytes": 10897,
+      "sha256": "83e83eaea70d6bbb9bff4bfb5ed34cf93b5620297097b402216f688ca04f864f"
+    },
+    {
+      "path": "public/portraits/scott-alexander.jpg",
+      "category": "portraits",
+      "bytes": 36926,
+      "sha256": "9c6c9d03e27a0124abfb65d8cd0a7cdb04e54075d8ad278df999eb1d6fdf8133"
+    },
+    {
+      "path": "public/portraits/sebastian-raschka.jpg",
+      "category": "portraits",
+      "bytes": 12312,
+      "sha256": "00503b535448e852ff079c1ebd3bee9027675b5d54f04d5cf866b0f3113d9061"
+    },
+    {
+      "path": "public/portraits/sergey-ioffe.jpg",
+      "category": "portraits",
+      "bytes": 13932,
+      "sha256": "8c26abfff948d332fa4b3760257926b6ad16822b09366ffe4b04698c2a3e0eb8"
+    },
+    {
+      "path": "public/portraits/sergey-levine.jpg",
+      "category": "portraits",
+      "bytes": 12226,
+      "sha256": "9904bfd471eb79d66d9912b961ad52e6dbe20ce48fbc457b812243e573ff2ed4"
+    },
+    {
+      "path": "public/portraits/shane-legg.jpg",
+      "category": "portraits",
+      "bytes": 11034,
+      "sha256": "76c469a57ac659a479ee595a749d7e62d4bbf46e100555eae9fba4b4b6a9d665"
+    },
+    {
+      "path": "public/portraits/shaya-zarkesh.jpg",
+      "category": "portraits",
+      "bytes": 10588,
+      "sha256": "1a19b4245b1cde39343aef90f0eae4aa0024e4398783b5b445d7898bfbc89873"
+    },
+    {
+      "path": "public/portraits/sholto-douglas.jpg",
+      "category": "portraits",
+      "bytes": 10291,
+      "sha256": "7dcf475ba42a0b7816489c8586b9571473e13681f5372c4702b87b13da07926b"
+    },
+    {
+      "path": "public/portraits/soumith-chintala.jpg",
+      "category": "portraits",
+      "bytes": 10474,
+      "sha256": "48a944abb8d4754bfeadc9b75b6543a24dc01b4f7120b3f1fc2df7365983f5d5"
+    },
+    {
+      "path": "public/portraits/stuart-russell.jpg",
+      "category": "portraits",
+      "bytes": 9754,
+      "sha256": "74ea05446be1bb92319bdd7a34c2b009ce1bd8dd32a8f8acb9aa5e0d9390346c"
+    },
+    {
+      "path": "public/portraits/sualeh-asif.jpg",
+      "category": "portraits",
+      "bytes": 13456,
+      "sha256": "f78973a7d2ec6c97cc085880a3d7deb19dfff5e2300e8e956c30ef8f7869930e"
+    },
+    {
+      "path": "public/portraits/suchi-saria.jpg",
+      "category": "portraits",
+      "bytes": 59578,
+      "sha256": "5a621ede1492d44d133e88d8a68b13ca5ff02a4158a9aabfc17013061f7b21a9"
+    },
+    {
+      "path": "public/portraits/sundar-pichai.jpg",
+      "category": "portraits",
+      "bytes": 11825,
+      "sha256": "f442e5b37e4326e73ca6352298ffcca75366111ecb5d09a8a6c78cc715b9f9ca"
+    },
+    {
+      "path": "public/portraits/swami-sivasubramanian.jpg",
+      "category": "portraits",
+      "bytes": 61387,
+      "sha256": "830bf964016ae62d8f0f771c8acd5e3153c9733a64462dec7c48fa5c7213af0f"
+    },
+    {
+      "path": "public/portraits/tekedra-mawakana.jpg",
+      "category": "portraits",
+      "bytes": 84891,
+      "sha256": "e4b76a30463e0898e373bb697360b3a5c63bae0208e2fb2e9d23b154086edd6c"
+    },
+    {
+      "path": "public/portraits/terence-tao.jpg",
+      "category": "portraits",
+      "bytes": 10442,
+      "sha256": "af92e3cdf36e92ab50c35280d357ad9c56271092d5c637b6ed3a477425fb1192"
+    },
+    {
+      "path": "public/portraits/thariq-shihipar.jpg",
+      "category": "portraits",
+      "bytes": 11532,
+      "sha256": "9bb77f6a5dbdd25a23c4a285c8df3f349cc234c69c45929ab71f48125c2a0a1d"
+    },
+    {
+      "path": "public/portraits/theprimeagen.jpg",
+      "category": "portraits",
+      "bytes": 15650,
+      "sha256": "ba35c9314c66fe42b4361eb62e9378965610c8e9fa920e38035ad333f835482a"
+    },
+    {
+      "path": "public/portraits/timnit-gebru.jpg",
+      "category": "portraits",
+      "bytes": 13987,
+      "sha256": "26fbd1cf4e3a784f8068fb42ac988ad96fb395b2bd86beb9bacddd88c662da44"
+    },
+    {
+      "path": "public/portraits/timothee-lacroix.jpg",
+      "category": "portraits",
+      "bytes": 57671,
+      "sha256": "7f2c4a82ce586ee99b2ee56137e6fae3f80962313e1566445f9ba22aad8448b3"
+    },
+    {
+      "path": "public/portraits/tom-b-brown.jpg",
+      "category": "portraits",
+      "bytes": 57592,
+      "sha256": "50246c9350d9f0cad0c7f091149e5633d9fdef8427bc9d0cffdc082e8fcf8c08"
+    },
+    {
+      "path": "public/portraits/tomek-korbak.jpg",
+      "category": "portraits",
+      "bytes": 11774,
+      "sha256": "b01f753b91da593928160c377984574d5e38a46f33f6b2631aea28cb54db99b3"
+    },
+    {
+      "path": "public/portraits/trenton-bricken.jpg",
+      "category": "portraits",
+      "bytes": 13032,
+      "sha256": "79be60d2cdbe72e56bc58e049ce9417123e91ddcea69028b83775654d56f5ada"
+    },
+    {
+      "path": "public/portraits/vie-mccoy.jpg",
+      "category": "portraits",
+      "bytes": 40467,
+      "sha256": "4e33e9e5e38c487d57bec7b3a5504d6ad1d23d3d4995db2dbfd4219d171f7c15"
+    },
+    {
+      "path": "public/portraits/vinu-sankar-sadasivan.jpg",
+      "category": "portraits",
+      "bytes": 10111,
+      "sha256": "4b53dcddc821aad9855b944598857631b844617f4fe2f0266d79561ecaaf77b0"
+    },
+    {
+      "path": "public/portraits/volodymyr-mnih.jpg",
+      "category": "portraits",
+      "bytes": 52722,
+      "sha256": "d989cbce161f2667493f21546f2aaab4a9e158f2a00e064bc7c9afc2d1fcc4c1"
+    },
+    {
+      "path": "public/portraits/wang-xingxing.jpg",
+      "category": "portraits",
+      "bytes": 62007,
+      "sha256": "bb453f34aafc13dd0ed74e0577bb6600d3afb5a15e53e203dc3b4b2d2341ae44"
+    },
+    {
+      "path": "public/portraits/william-saunders.jpg",
+      "category": "portraits",
+      "bytes": 8878,
+      "sha256": "d16b738267e51aace97d940e40cfdb53fcae118740f7df54b236057cdab5a694"
+    },
+    {
+      "path": "public/portraits/yann-lecun.jpg",
+      "category": "portraits",
+      "bytes": 13188,
+      "sha256": "4b262f2a92c3e3de65d356694c36c265c7e03e12f20024a74966748f8393c97d"
+    },
+    {
+      "path": "public/portraits/yoshua-bengio.jpg",
+      "category": "portraits",
+      "bytes": 13249,
+      "sha256": "9325c2c73f40d4f181dcf4ddd55db238d692368440c56e4cd623b28074acb900"
+    },
+    {
+      "path": "public/portraits/yuhuai-wu.jpg",
+      "category": "portraits",
+      "bytes": 10382,
+      "sha256": "747520df21dad8f2972235a986ab67ab5c90c96786eafdb28d73a0c959dd3430"
+    },
+    {
+      "path": "public/portraits/yuval-noah-harari.jpg",
+      "category": "portraits",
+      "bytes": 10437,
+      "sha256": "3210e9794eba48ff59b18d92d132fbf5e77d8efc332e5f061c3b564fdd0ee7b3"
+    },
+    {
+      "path": "public/portraits/zhengdong-wang.jpg",
+      "category": "portraits",
+      "bytes": 12707,
+      "sha256": "00299809987164fd2c6f46400b706a8b33201f323e0b348feb44a862505da0fe"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@source "../components";
+body .hubStatus {
+  font-size: 14px;
+  color: #75340f;
+  margin: 8px 0;
+}
+body :focus-visible {
+  outline: 2px solid #b43d1e;
+  outline-offset: 4px;
+}
+body .hubActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 15px 0;
+}
+body .hubCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 24px;
+}
+body .hubNote {
+  display: block;
+  border-top: 1px solid #ddd;
+  padding: 18px 0;
+  overflow-wrap: anywhere;
+}
+body .hubNote small,
+.hubNote time {
+  color: #70675e;
+  font-size: 13px;
+}
+body .hubNote h3 {
+  margin: 7px 0;
+  font-size: 26px;
+}
+body .hubNote p {
+  margin: 6px 0;
+  max-width: 72ch;
+  font-size: 16px;
+  line-height: 1.45;
+}
+body .hubStack {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  max-width: 690px;
+  align-items: start;
+}
+body .hubStack input:not([type='checkbox']),
+body .hubStack textarea,
+body .hubStack select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid #bfbab3;
+  border-radius: 6px;
+  padding: 11px;
+  background: white;
+  color: #191919;
+  font:
+    16px/1.4 Arial,
+    sans-serif;
+}
+body .hubStack button {
+  justify-self: start;
+}
+body .hubEmpty {
+  margin: 26px auto;
+  font-size: 18px;
+}
+body .hubLink {
+  color: #a63616;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body .hubPicker {
+  border: 1px solid #cec6bd;
+  max-width: min(520px, 92vw);
+  padding: 24px;
+  background: #fff;
+  color: #181713;
+}
+body .hubPicker::backdrop {
+  background: #17171655;
+}
+body .hubPicker button {
+  padding: 8px 11px;
+}
+body .hubPicker button:disabled {
+  opacity: 0.3;
+}
+body #hubSearch form {
+  width: 100%;
+  max-width: 700px;
+  border: 1px solid #cfc5b7;
+  background: white;
+  border-radius: 12px;
+  padding: 6px 6px 6px 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 28px;
+}
+body #hubSearch form input {
+  flex: 1;
+  width: 0;
+  font-size: 16px;
+  border: none;
+  min-width: 0;
+}
+body #hubSearch form button {
+  border-radius: 7px;
+  color: #fff;
+  background: #191919;
+  padding: 12px 20px;
+}
+.hubFlow {
+  min-height: 52vh;
+}
+@media (max-width: 600px) {
+  body .hubActions {
+    gap: 8px;
+  }
+  body .hubActions select {
+    max-width: 100%;
+  }
+}

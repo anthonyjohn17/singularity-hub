@@ -1,0 +1,17 @@
+{
+  "sha256": {
+    "knowledge-people": "576f16327912cc26982ebfa07e90e42b8ddbe8de3092943fed319726da090e06",
+    "knowledge-records": "1c96767dc33427227c4b44c7c707cdce4775364e449bc29c935bce904941efb1",
+    "knowledge-ideas": "f99864e81eaff92499b0b1d79b9c58480a96232d36a51fe973325bb40938c738",
+    "forecasts": "fbe381fdeb81ae0a0d816e8c3081273fe3174ccf6049dda49498d85d341865aa"
+  },
+  "counts": {
+    "hub_people": 231,
+    "hub_sources": 1650,
+    "hub_organizations": 320,
+    "hub_affiliations": 679,
+    "hub_works": 1537,
+    "hub_ideas": 219
+  },
+  "batches": 23
+}
